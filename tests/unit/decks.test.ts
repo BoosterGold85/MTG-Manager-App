@@ -1,3 +1,4 @@
+import { version as packageVersion } from '../../package.json';
 import { it, expect } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
 import {
@@ -282,7 +283,7 @@ it("backup includes decks, commander and stable printing references; removal/cle
   const { decks, state, repo } = await setup();
   const s = await create(state, decks);
   const backup = JSON.parse(await collectionBackup(repo));
-  expect(backup.applicationVersion).toBe("0.6.14");
+  expect(backup.applicationVersion).toBe(packageVersion); // Was pinned to the hardcoded 0.6.14 defect.
   expect(backup.collection.decks).toEqual(s.decks);
   expect(backup.collection.items).toEqual(s.items);
   await expect(changeCollection(repo, s, { type: "clear" })).rejects.toThrow(

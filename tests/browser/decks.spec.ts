@@ -1,3 +1,4 @@
+import packageJson from '../../package.json' with { type: 'json' };
 import { test, expect } from "@playwright/test";
 import { section } from "./workspaceHelpers";
 import type { Page } from "@playwright/test";
@@ -284,7 +285,7 @@ test("actual ManaBox re-import preserves assignments, exposes shortages and expo
   const chunks: Buffer[] = [];
   for await (const chunk of stream!) chunks.push(chunk);
   const backup = JSON.parse(Buffer.concat(chunks).toString());
-  expect(backup.applicationVersion).toBe("0.6.14");
+  expect(backup.applicationVersion).toBe(packageJson.version); // Was pinned to the hardcoded 0.6.14 defect.
   expect(backup.collection.decks[0].name).toBe("Persistent Deck");
   expect(backup.collection.decks[0].assignments[0].quantity).toBe(1);
   expect(backup.collection.decks[0].commanders[0].itemId).toBeTruthy();
