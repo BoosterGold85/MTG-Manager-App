@@ -1,3 +1,4 @@
+import { version as applicationVersion } from '../../package.json';
 import { emptyCollection } from '../models/collection';
 import type { CollectionRepository, CollectionState } from '../models/collection';
 
@@ -30,9 +31,13 @@ export async function changeCollection(repository: CollectionRepository, base: C
   return next;
 }
 
+// formatVersion 2 marks backups written with the restore-capable envelope. Older 0.6.x backups
+// have the same `collection` payload without it and remain restorable.
+export const BACKUP_FORMAT_VERSION = 2;
+
 export async function collectionBackup(repository: CollectionRepository) {
   const state = await repository.load() || emptyCollection();
-  return JSON.stringify({ application: 'MTG Manager', applicationVersion: '0.6.14',
-    exportedAt: new Date().toISOString(), schemaVersion: state.schemaVersion,
-    collection: state }, null, 2);
+  return JSON.stringify({ application: 'MTG Manager', applicationVersion,
+    formatVersion: BACKUP_FORMAT_VERSION, exportedAt: new Date().toISOString(),
+    schemaVersion: state.schemaVersion, collection: state }, null, 2);
 }
