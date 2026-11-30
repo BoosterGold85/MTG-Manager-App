@@ -1,0 +1,800 @@
+{
+  "application": "MTG Manager",
+  "applicationVersion": "0.6.14",
+  "exportedAt": "2026-11-30T14:37:10.383Z",
+  "schemaVersion": 1,
+  "collection": {
+    "schemaVersion": 1,
+    "revision": 1,
+    "items": [
+      {
+        "id": "blink-owned",
+        "scryfallId": "standard-card-11",
+        "setCode": "tst",
+        "collectorNumber": "11",
+        "finish": "nonfoil",
+        "language": "en",
+        "condition": "nm",
+        "binderName": "Main",
+        "binderType": "binder",
+        "quantityOwned": 6,
+        "quantityAssigned": 2,
+        "quantityUnassigned": 4,
+        "sourceRows": []
+      },
+      {
+        "id": "weak-owned",
+        "scryfallId": "standard-card-10",
+        "setCode": "tst",
+        "collectorNumber": "10",
+        "finish": "nonfoil",
+        "language": "en",
+        "condition": "nm",
+        "binderName": "Main",
+        "binderType": "binder",
+        "quantityOwned": 3,
+        "quantityAssigned": 3,
+        "quantityUnassigned": 0,
+        "sourceRows": []
+      }
+    ],
+    "metadata": {
+      "standard-card-1": {
+        "name": "Test Plains",
+        "typeLine": "Basic Land — Plains",
+        "oracleText": "{T}: Add {W}.",
+        "manaValue": 0,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-1",
+        "oracleId": "standard-oracle-1",
+        "setCode": "tst",
+        "collectorNumber": "1",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z",
+        "producedMana": [
+          "W"
+        ]
+      },
+      "standard-card-2": {
+        "name": "Test value body 0",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-2",
+        "oracleId": "standard-oracle-2",
+        "setCode": "tst",
+        "collectorNumber": "2",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-3": {
+        "name": "Test value body 1",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-3",
+        "oracleId": "standard-oracle-3",
+        "setCode": "tst",
+        "collectorNumber": "3",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-4": {
+        "name": "Test value body 2",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-4",
+        "oracleId": "standard-oracle-4",
+        "setCode": "tst",
+        "collectorNumber": "4",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-5": {
+        "name": "Test value body 3",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-5",
+        "oracleId": "standard-oracle-5",
+        "setCode": "tst",
+        "collectorNumber": "5",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-6": {
+        "name": "Test value body 4",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-6",
+        "oracleId": "standard-oracle-6",
+        "setCode": "tst",
+        "collectorNumber": "6",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-7": {
+        "name": "Test value body 5",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-7",
+        "oracleId": "standard-oracle-7",
+        "setCode": "tst",
+        "collectorNumber": "7",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-8": {
+        "name": "Test value body 6",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-8",
+        "oracleId": "standard-oracle-8",
+        "setCode": "tst",
+        "collectorNumber": "8",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-9": {
+        "name": "Test value body 7",
+        "typeLine": "Creature — Soldier",
+        "oracleText": "When this creature enters, draw a card.",
+        "manaValue": 2,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-9",
+        "oracleId": "standard-oracle-9",
+        "setCode": "tst",
+        "collectorNumber": "9",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-10": {
+        "name": "Test slow spell",
+        "typeLine": "Sorcery",
+        "oracleText": "Scry 1.",
+        "manaValue": 5,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-10",
+        "oracleId": "standard-oracle-10",
+        "setCode": "tst",
+        "collectorNumber": "10",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      },
+      "standard-card-11": {
+        "name": "Test reusable blink",
+        "typeLine": "Enchantment",
+        "oracleText": "At the beginning of your end step, exile target creature you control, then return that card to the battlefield under its owner's control.",
+        "manaValue": 3,
+        "colorIdentity": [
+          "W"
+        ],
+        "manaCost": "{1}{W}",
+        "rarity": "common",
+        "scryfallId": "standard-card-11",
+        "oracleId": "standard-oracle-11",
+        "setCode": "tst",
+        "collectorNumber": "11",
+        "imageUrl": "/cards/46ca0b66-a000-4483-b916-f5b89e710244-large.jpg",
+        "legalities": {
+          "standard": "legal"
+        },
+        "legalityCheckedAt": "2026-11-30T14:37:07.617Z"
+      }
+    },
+    "nameMatches": {},
+    "unresolved": [],
+    "lastImport": null,
+    "decks": [
+      {
+        "id": "standard-test",
+        "name": "Standard test",
+        "format": "standard",
+        "commanders": [],
+        "entries": [
+          {
+            "id": "land",
+            "board": "main",
+            "quantity": 24,
+            "name": "Test Plains",
+            "cardIdentity": "standard-oracle-1",
+            "scryfallId": "standard-card-1",
+            "basicLand": true
+          },
+          {
+            "id": "body-0",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 0",
+            "cardIdentity": "standard-oracle-2",
+            "scryfallId": "standard-card-2"
+          },
+          {
+            "id": "body-1",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 1",
+            "cardIdentity": "standard-oracle-3",
+            "scryfallId": "standard-card-3"
+          },
+          {
+            "id": "body-2",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 2",
+            "cardIdentity": "standard-oracle-4",
+            "scryfallId": "standard-card-4"
+          },
+          {
+            "id": "body-3",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 3",
+            "cardIdentity": "standard-oracle-5",
+            "scryfallId": "standard-card-5"
+          },
+          {
+            "id": "body-4",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 4",
+            "cardIdentity": "standard-oracle-6",
+            "scryfallId": "standard-card-6"
+          },
+          {
+            "id": "body-5",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 5",
+            "cardIdentity": "standard-oracle-7",
+            "scryfallId": "standard-card-7"
+          },
+          {
+            "id": "body-6",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 6",
+            "cardIdentity": "standard-oracle-8",
+            "scryfallId": "standard-card-8"
+          },
+          {
+            "id": "body-7",
+            "board": "main",
+            "quantity": 4,
+            "name": "Test value body 7",
+            "cardIdentity": "standard-oracle-9",
+            "scryfallId": "standard-card-9"
+          },
+          {
+            "id": "weak",
+            "board": "main",
+            "quantity": 3,
+            "name": "Test slow spell",
+            "cardIdentity": "standard-oracle-10",
+            "scryfallId": "standard-card-10"
+          },
+          {
+            "id": "blink-main",
+            "board": "main",
+            "quantity": 1,
+            "name": "Test reusable blink",
+            "cardIdentity": "standard-oracle-11",
+            "scryfallId": "standard-card-11"
+          },
+          {
+            "id": "blink-side",
+            "board": "sideboard",
+            "quantity": 1,
+            "name": "Test reusable blink",
+            "cardIdentity": "standard-oracle-11",
+            "scryfallId": "standard-card-11"
+          }
+        ],
+        "assignments": [
+          {
+            "itemId": "blink-owned",
+            "entryId": "blink-main",
+            "quantity": 1
+          },
+          {
+            "itemId": "blink-owned",
+            "entryId": "blink-side",
+            "quantity": 1
+          },
+          {
+            "itemId": "weak-owned",
+            "entryId": "weak",
+            "quantity": 3
+          }
+        ],
+        "createdAt": "2026-11-30T14:37:07.617Z",
+        "modifiedAt": "2026-11-30T14:37:07.617Z"
+      }
+    ],
+    "intelligence": {
+      "auto": {
+        "standard-oracle-1": {
+          "inputFingerprint": "ceaa588b",
+          "cardIdentity": "standard-oracle-1",
+          "rulesetVersion": "0.3.9",
+          "assignments": [],
+          "creatureTypes": {
+            "own": [],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-2": {
+          "inputFingerprint": "1b3fae3b",
+          "cardIdentity": "standard-oracle-2",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-2",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-2",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-3": {
+          "inputFingerprint": "aa74d154",
+          "cardIdentity": "standard-oracle-3",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-3",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-3",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-4": {
+          "inputFingerprint": "2d1460a9",
+          "cardIdentity": "standard-oracle-4",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-4",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-4",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-5": {
+          "inputFingerprint": "a4c01cf2",
+          "cardIdentity": "standard-oracle-5",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-5",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-5",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-6": {
+          "inputFingerprint": "2988e1ff",
+          "cardIdentity": "standard-oracle-6",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-6",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-6",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-7": {
+          "inputFingerprint": "31504608",
+          "cardIdentity": "standard-oracle-7",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-7",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-7",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-8": {
+          "inputFingerprint": "7832377d",
+          "cardIdentity": "standard-oracle-8",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-8",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-8",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-9": {
+          "inputFingerprint": "661dccc6",
+          "cardIdentity": "standard-oracle-9",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-9",
+              "tagId": "card-draw",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "draw a card.",
+                  "reason": "A positive instruction draws cards; restrictions are excluded."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            },
+            {
+              "cardIdentity": "standard-oracle-9",
+              "tagId": "etb",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "When this creature enters,",
+                  "reason": "Has or rewards an enters-the-battlefield trigger."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [
+              "Soldier"
+            ],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-10": {
+          "inputFingerprint": "a5feb1d0",
+          "cardIdentity": "standard-oracle-10",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-10",
+              "tagId": "topdeck",
+              "source": "rule",
+              "confidence": 1,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "Scry",
+                  "reason": "Scries, surveils or arranges cards on top of the library."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [],
+            "referenced": [],
+            "synergy": []
+          }
+        },
+        "standard-oracle-11": {
+          "inputFingerprint": "b38f010f",
+          "cardIdentity": "standard-oracle-11",
+          "rulesetVersion": "0.3.9",
+          "assignments": [
+            {
+              "cardIdentity": "standard-oracle-11",
+              "tagId": "blink",
+              "source": "derived",
+              "confidence": 0.95,
+              "evidence": [
+                {
+                  "field": "oracleText",
+                  "snippet": "exile target creature you control, then return that card to the battlefield",
+                  "reason": "Exiles a permanent and returns it to the battlefield."
+                }
+              ],
+              "rulesetVersion": "0.3.9"
+            }
+          ],
+          "creatureTypes": {
+            "own": [],
+            "referenced": [],
+            "synergy": []
+          }
+        }
+      },
+      "overrides": {}
+    }
+  }
+}

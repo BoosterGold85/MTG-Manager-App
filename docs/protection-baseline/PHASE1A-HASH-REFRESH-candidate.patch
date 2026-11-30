@@ -1,0 +1,44 @@
+diff --git a/tests/data/analyzer-protected-baseline.json b/tests/data/analyzer-protected-baseline.json
+index df2596d..1955c8a 100644
+--- a/tests/data/analyzer-protected-baseline.json
++++ b/tests/data/analyzer-protected-baseline.json
+@@ -2,7 +2,7 @@
+   "src/storage/deckRepository.ts": "46203a094c784a06ef966140c509ab64155355aeb7f35cb2b3eec515bc7b0f7a",
+   "src/storage/scryfallCache.ts": "2035a9185003660505acc48b62059c54c1edcf894b5bf0ab45cabd3549641f44",
+   "src/storage/collectionSync.ts": "dc582cd9f15e3c278da7a70918e672b1ba536977950f0b93e20e4ae183319ca6",
+-  "src/storage/collectionManagement.ts": "319510f515b3b0460c5e862771570da1b84fda3452683473a9e6a38cf26354a2",
++  "src/storage/collectionManagement.ts": "5f054073067351ff8d7cd645163497af70b830263624ca5f19d9b30ecda626c0",
+   "src/storage/collectionRepository.ts": "cb8c4e5f0ab375b20a7b1b4f8e8067b2d96db29ebc62c52c7808178f4cc29869",
+   "src/upgrades/blueprint.ts": "b45a6768ad3897865d604e8c3e33b9bf03502a7cd80e84ac447c62c856a88719",
+   "src/upgrades/counterSupply.ts": "c933b7a5a4ddc6b92915b9740afe94fef091ec37a701eea4749cb0467bfff472",
+diff --git a/research/universal/data/protected-sha256.json b/research/universal/data/protected-sha256.json
+index 13d2d58..9044a0b 100644
+--- a/research/universal/data/protected-sha256.json
++++ b/research/universal/data/protected-sha256.json
+@@ -81,7 +81,7 @@
+   "src/standard/engine.ts": "5b97cf8c4cef673c4f029b41b90a77f20a3df69c6be7b39ed97f527de047360a",
+   "src/standard/useAnalysis.ts": "dac4f0e97e154f9758a040c692038e7b957f5ad4a271bc13fb5abaa866cbdcfd",
+   "src/standard/worker.ts": "3a7967caf932eed4765f9a61845b56991143faf5f197cd58f97b332809bb5034",
+-  "src/storage/collectionManagement.ts": "319510f515b3b0460c5e862771570da1b84fda3452683473a9e6a38cf26354a2",
++  "src/storage/collectionManagement.ts": "5f054073067351ff8d7cd645163497af70b830263624ca5f19d9b30ecda626c0",
+   "src/storage/collectionRepository.ts": "cb8c4e5f0ab375b20a7b1b4f8e8067b2d96db29ebc62c52c7808178f4cc29869",
+   "src/storage/collectionSync.ts": "dc582cd9f15e3c278da7a70918e672b1ba536977950f0b93e20e4ae183319ca6",
+   "src/storage/deckRepository.ts": "46203a094c784a06ef966140c509ab64155355aeb7f35cb2b3eec515bc7b0f7a",
+@@ -222,7 +222,7 @@
+   "tests/browser/deckImport.spec.ts": "5325677d51b7336108bbe380a1a3c08bc42c479e548033756ee3d419914651cb",
+   "tests/browser/deckIntelligence.spec.ts": "f44437290b94fa7a90860a9f48b5c73dc615aaab93f7746a9114100c13e23300",
+   "tests/browser/deckNavigation.spec.ts": "f3f5bf144c175299ea9bcfa1f9065daa2c96429e07935a0566f1102565088988",
+-  "tests/browser/decks.spec.ts": "444610696fd52f878991a8301e35e1424793aee31addd3a4da66be4848dfede0",
++  "tests/browser/decks.spec.ts": "7fe7f53a266b67686a5cd358389b28b7a2560d490d8c64020c25f9da714b6854",
+   "tests/browser/formats.spec.ts": "a5abcd27c97a017198e2487217e086257868aa7f128b3cea80ca76e97bd720f7",
+   "tests/browser/import.spec.ts": "179aad6e80e1877ccdaffb2c9b085e71498c7df91a9bf5aeaae207a23eb4d34b",
+   "tests/browser/importReliability.spec.ts": "b3492934974250070e2fd0777ff1f619140e00d1b4a75abcf535c9c4b26ec7a4",
+@@ -294,7 +294,7 @@
+   "tests/unit/deckDna.test.ts": "c2cb0b908dd9dd7730be00b35b6ef002ce79bb9567d69e950f783af25e081e4f",
+   "tests/unit/deckImport.test.ts": "5ce1dfcad45a4bb6b4665f1f1e379351a992c7dbe8061e925efaf858ea584b7a",
+   "tests/unit/deckIntelligence.test.ts": "5d1cdc7807344ef2e9973e3ba20db7fda3d4f9376775e77415db8d36fde106be",
+-  "tests/unit/decks.test.ts": "d7521035aa8048a498d6866acec9b7dfcd204d4811e2e08e1324222453c0c0fb",
++  "tests/unit/decks.test.ts": "65fb73320ca8945c97170589f03715a46d88aa0b8b687bf4eee419803b0e9667",
+   "tests/unit/factsScope.test.ts": "5026e331f944ef27ddd7c2b5d5b64750810a2dec68272b7417182f4915677219",
+   "tests/unit/formats.test.ts": "fb9d15a1abbb981c36b460d0b6ddf2c30c42f230a6b3f7a607a0890c004f71f5",
+   "tests/unit/hurskaResources.test.ts": "0ca985c1140c2e77d58749549aa12af7907700d017f8421360af3766e3baf8cb",

@@ -1,0 +1,515 @@
+{
+  "screen": "collection-card-detail-dialog",
+  "runs": [
+    {
+      "run": 1,
+      "immediateViolatingNodes": 4,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".type-line",
+        "h4",
+        "details:nth-child(1) > summary > small",
+        "details:nth-child(2) > summary > small"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".type-line",
+          "html": "<p class=\"type-line\">Artifact</p>",
+          "violation": "color-contrast",
+          "ratio": "4.35",
+          "fg": "#7e837b",
+          "bg": "#1b1e18"
+        },
+        {
+          "target": "h4",
+          "html": "<h4>role</h4>",
+          "violation": "color-contrast",
+          "ratio": "4.05",
+          "fg": "#7e837b",
+          "bg": "#22241d"
+        },
+        {
+          "target": "details:nth-child(1) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "4.1",
+          "fg": "#7e837b",
+          "bg": "#20231d"
+        },
+        {
+          "target": "details:nth-child(2) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "4.1",
+          "fg": "#7e837b",
+          "bg": "#20231d"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".type-line",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 721.953125,
+            "y": 295.125,
+            "width": 401.046875,
+            "height": 19.1875,
+            "top": 295.125,
+            "right": 1123,
+            "bottom": 314.3125,
+            "left": 721.953125
+          }
+        },
+        {
+          "selector": "h4",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "color(srgb 0.815686 0.752941 0.596078 / 0.05)",
+            "from": "section.intelligence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 737.953125,
+            "y": 708.46875,
+            "width": 369.046875,
+            "height": 16,
+            "top": 708.46875,
+            "right": 1107,
+            "bottom": 724.46875,
+            "left": 737.953125
+          }
+        },
+        {
+          "selector": "details:nth-child(1) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 818.984375,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 840.96875,
+            "bottom": 759.46875,
+            "left": 818.984375
+          }
+        },
+        {
+          "selector": "details:nth-child(2) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 912.671875,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 934.65625,
+            "bottom": 759.46875,
+            "left": 912.671875
+          }
+        }
+      ],
+      "settledInspect": []
+    },
+    {
+      "run": 2,
+      "immediateViolatingNodes": 5,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".type-line",
+        ".intelligence-note",
+        "h4",
+        "details:nth-child(1) > summary > small",
+        "details:nth-child(2) > summary > small"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".type-line",
+          "html": "<p class=\"type-line\">Artifact</p>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".intelligence-note",
+          "html": "<p class=\"intelligence-note\">Local rules · 0.3.9 · confidence is a heuristic, not a probability. Open a tag for its evidence.</p>",
+          "violation": "color-contrast",
+          "ratio": "3.46",
+          "fg": "#72776f",
+          "bg": "#21231c"
+        },
+        {
+          "target": "h4",
+          "html": "<h4>role</h4>",
+          "violation": "color-contrast",
+          "ratio": "3.46",
+          "fg": "#72776f",
+          "bg": "#21231c"
+        },
+        {
+          "target": "details:nth-child(1) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "3.51",
+          "fg": "#72776f",
+          "bg": "#1f221c"
+        },
+        {
+          "target": "details:nth-child(2) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "3.51",
+          "fg": "#72776f",
+          "bg": "#1f221c"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".type-line",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 721.953125,
+            "y": 295.125,
+            "width": 401.046875,
+            "height": 19.1875,
+            "top": 295.125,
+            "right": 1123,
+            "bottom": 314.3125,
+            "left": 721.953125
+          }
+        },
+        {
+          "selector": ".intelligence-note",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "color(srgb 0.815686 0.752941 0.596078 / 0.05)",
+            "from": "section.intelligence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 737.953125,
+            "y": 653.28125,
+            "width": 369.046875,
+            "height": 35.1875,
+            "top": 653.28125,
+            "right": 1107,
+            "bottom": 688.46875,
+            "left": 737.953125
+          }
+        },
+        {
+          "selector": "h4",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "color(srgb 0.815686 0.752941 0.596078 / 0.05)",
+            "from": "section.intelligence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 737.953125,
+            "y": 708.46875,
+            "width": 369.046875,
+            "height": 16,
+            "top": 708.46875,
+            "right": 1107,
+            "bottom": 724.46875,
+            "left": 737.953125
+          }
+        },
+        {
+          "selector": "details:nth-child(1) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 818.984375,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 840.96875,
+            "bottom": 759.46875,
+            "left": 818.984375
+          }
+        },
+        {
+          "selector": "details:nth-child(2) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 912.671875,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 934.65625,
+            "bottom": 759.46875,
+            "left": 912.671875
+          }
+        }
+      ],
+      "settledInspect": []
+    },
+    {
+      "run": 3,
+      "immediateViolatingNodes": 4,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".type-line",
+        "h4",
+        "details:nth-child(1) > summary > small",
+        "details:nth-child(2) > summary > small"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".type-line",
+          "html": "<p class=\"type-line\">Artifact</p>",
+          "violation": "color-contrast",
+          "ratio": "4.35",
+          "fg": "#7e837b",
+          "bg": "#1b1e18"
+        },
+        {
+          "target": "h4",
+          "html": "<h4>role</h4>",
+          "violation": "color-contrast",
+          "ratio": "4.05",
+          "fg": "#7e837b",
+          "bg": "#22241d"
+        },
+        {
+          "target": "details:nth-child(1) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "4.1",
+          "fg": "#7e837b",
+          "bg": "#20231d"
+        },
+        {
+          "target": "details:nth-child(2) > summary > small",
+          "html": "<small>Auto</small>",
+          "violation": "color-contrast",
+          "ratio": "4.1",
+          "fg": "#7e837b",
+          "bg": "#20231d"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".type-line",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 721.953125,
+            "y": 295.125,
+            "width": 401.046875,
+            "height": 19.1875,
+            "top": 295.125,
+            "right": 1123,
+            "bottom": 314.3125,
+            "left": 721.953125
+          }
+        },
+        {
+          "selector": "h4",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "color(srgb 0.815686 0.752941 0.596078 / 0.05)",
+            "from": "section.intelligence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 737.953125,
+            "y": 708.46875,
+            "width": 369.046875,
+            "height": 16,
+            "top": 708.46875,
+            "right": 1107,
+            "bottom": 724.46875,
+            "left": 737.953125
+          }
+        },
+        {
+          "selector": "details:nth-child(1) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 818.984375,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 840.96875,
+            "bottom": 759.46875,
+            "left": 818.984375
+          }
+        },
+        {
+          "selector": "details:nth-child(2) > summary > small",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(35, 39, 32)",
+            "from": "details.tag-evidence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 912.671875,
+            "y": 743.46875,
+            "width": 21.984375,
+            "height": 16,
+            "top": 743.46875,
+            "right": 934.65625,
+            "bottom": 759.46875,
+            "left": 912.671875
+          }
+        }
+      ],
+      "settledInspect": []
+    }
+  ]
+}

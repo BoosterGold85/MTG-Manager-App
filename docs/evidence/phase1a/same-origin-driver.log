@@ -1,0 +1,16 @@
+PASS original-seeded-state-stored 2 records
+PASS historical-backup-from-original applicationVersion=0.6.14 (original hardcoded value), formatVersion absent
+PASS historical-backup-equals-stored-state backup collection equals stored state excluding revision
+PASS update-stored-state-identical authoritative record byte-equal after update
+PASS update-decks-and-assignments-preserved 
+PASS update-candidates-and-corrections-preserved 
+PASS update-sentinels-unchanged 
+PASS update-app-opens 2 tiles rendered
+PASS historical-restore-strict-equality restored authoritative state equals the original-build backup excluding revision
+PASS historical-restore-revision-once 1 -> 2
+PASS rollback-stored-state-identical restored state read unchanged by original build
+PASS rollback-decks-assignments-candidates-preserved 
+PASS rollback-sentinels-unchanged 
+PASS rollback-app-opens 
+
+14/14 checks passed

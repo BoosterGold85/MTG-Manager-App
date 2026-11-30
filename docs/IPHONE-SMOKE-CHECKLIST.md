@@ -14,3 +14,16 @@ Use a test export, not your only copy of real data. Record iOS version, Safari/h
 8. **Second tab:** with the site open in two Safari tabs, import in one. The other shows "Your collection changed in another tab" when it is brought forward; Load latest shows the new data.
 9. **Backup:** Manage Collection → Export Backup. The JSON downloads (Files app) and contains `collection.decks`.
 10. **Storage persistence:** wait a day without opening the app, then reopen. Data is still present. If it isn't, record the iOS version and whether the app was used from the home screen.
+
+## Large backup and restore memory (Directive 009 §3)
+
+Run only after the owner's size check (`docs/OWNER-COLLECTION-SIZE-CHECK.md`) is recorded.
+
+- [ ] Export a backup from the owner's real collection on the iPhone. Record the size shown in Files (MiB).
+- [ ] Confirm the export button stays responsive and the file downloads.
+- [ ] Choose that file in Manage Collection and wait for the preview. Record the time to preview and whether Safari reloads or shows a memory warning.
+- [ ] Complete a restore only with a verified copy of the backup and the ManaBox export in hand. Record whether the reload shows the restored binder.
+- [ ] Note any page reload, tab crash, or "could not read" message, with the file size.
+- [ ] Repeat once with the iPhone's other apps closed. Record whether the result changes.
+
+**Limitation:** Chromium emulation is not iPhone evidence. Physical iPhone Safari results are required for release.

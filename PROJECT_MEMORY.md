@@ -1,6 +1,24 @@
 # MTG Manager — compact handoff
 
-Updated 2026-11-08 (America/Chicago). Start with AGENTS.md. Latest user instructions are authoritative.
+Updated 2026-11-29 (Phase 1A checkpoint added above). Previous entries follow. Start with AGENTS.md. Latest user instructions are authoritative.
+
+## Checkpoint 2026-11-29 — Phase 1A (backup and restore)
+
+- Branch `claude/phase1a-backup-restore` (local only, not pushed, no PR). Based on audited baseline `2a665f0`.
+- Implemented: backup version fix (from package.json, formatVersion 2); full JSON restore via existing validateState and revision-checked save (no schema change); preview; required pre-restore safeguard; explicit confirmation. Evidence: `docs/PHASE1A-BACKUP-RESTORE.md`. Recovery: `docs/RESTORE-RECOVERY.md`.
+- Management record (charter, PD-001–006, AUD register status, roadmap, approvals): `docs/MANAGEMENT-RECORD.md`. Read it first.
+- Validation: lint pass; typecheck pass; build pass; unit 1015/1016; prototype 186/188 (both failures are protection-hash checks); browser 582/620 passed, 23 failed (10 environmental, 5 Brew Lab target mismatch, 8 contrast), 15 skipped.
+- OPEN: protection-hash refresh (five entries) was denied and NOT applied. Corrupted-store restore is unreachable (Phase 1E, escalated). AUD-002–014 register missing from repo. Same-origin old-to-new build check not performed.
+- Do not merge or deploy without management approval.
+
+## Checkpoint 2026-11-30 — Management Directive 007
+
+- Branch pushed to origin (no merge). Draft PR requested; see `docs/MANAGEMENT-RECORD.md` §10 for the blocker.
+- Protection-hash refresh PROPOSED (5 entries), NOT applied: `docs/PROTECTION-HASH-PROPOSAL-PHASE1A.md`.
+- Same-origin update and rollback plus historical 0.6.26 backup restore: 14/14 (`docs/evidence/phase1a/`).
+- Acceptance matrix: `docs/ACCEPTANCE-MATRIX-PHASE1A.md`. Audit register: `docs/AUDIT-REGISTER.md`.
+- ENG-016 (corrupted-store recovery, P0) design only: `docs/ENG-016-CORRUPTED-STORAGE-RECOVERY.md`.
+- Phase 1B (accessibility) prepared, not started: `docs/PHASE1B-ACCESSIBILITY-PREP.md`.
 
 ## Current work
 
