@@ -56,3 +56,26 @@ test('closing, cancelling and timing out a worker leaves all storage intact',asy
  await lab.getByRole('button',{name:'Analyze selected scenario'}).click();await expect(lab.getByRole('alert')).toContainText('timed out',{timeout:12000});
  await lab.getByRole('button',{name:'Analyze selected scenario'}).click();await lab.getByRole('button',{name:'Close Brew Lab',exact:true}).click();await lab.getByRole('button',{name:'Open Brew Lab',exact:true}).click();await expect(lab.getByRole('alert')).toHaveCount(0);expect(await allStorage(page)).toEqual(before);
 });
+
+test('Commander: Brew Lab rule citations keep the page within the phone viewport',async({page,baseURL})=>{
+ const f=reignOfDragonsFixture();
+ const body={...oracleCard('Lab Visitor','{1}',1,'Creature — Bear','',[]),power:'2',toughness:'2'};
+ const witness={...oracleCard('Lab Observer','{W}',1,'Creature — Human','Whenever another creature enters, you gain 1 life.',['W']),power:'1',toughness:'1'};
+ for(const c of [body,witness]){f.state.metadata[c.scryfallId]=c;f.deck.entries!.push({id:c.name,board:'main',quantity:1,name:c.name,cardIdentity:c.oracleId!,scryfallId:c.scryfallId});}
+ const origin=baseURL!;await baseline(page,origin);
+ await seed(page,f.state,f.deck.name,'Upgrades');await page.unroute(origin+'/**');await page.reload();await section(page,'Upgrades');
+ const lab=page.getByRole('region',{name:'Experimental Brew Lab',exact:true});
+ await lab.getByRole('button',{name:'Open Brew Lab',exact:true}).click();
+ await lab.getByRole('combobox',{name:'Brew Lab card',exact:true}).selectOption(body.scryfallId);
+ await lab.getByText('Choose a targeted hypothetical scenario',{exact:true}).click();
+ await lab.getByRole('checkbox',{name:'Lab Observer',exact:true}).check();
+ await lab.getByRole('combobox',{name:'Starting zone for Lab Observer'}).selectOption('battlefield');
+ await lab.getByRole('spinbutton',{name:'C mana',exact:true}).fill('1');
+ await lab.getByRole('button',{name:'Analyze selected scenario'}).click();
+ const proof=lab.getByText(/Provisional mechanical evidence within this hypothetical supported subset — path/).first();await expect(proof).toBeVisible();await proof.click();
+ await expect(lab).toContainText('Costs paid');
+ const viewport=page.viewportSize()!.width;
+ const layout=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth}));
+ expect(layout.scrollWidth,`document width ${layout.scrollWidth}px exceeds the ${viewport}px viewport`).toBeLessThanOrEqual(viewport);
+ expect(layout.innerWidth).toBe(viewport);
+});

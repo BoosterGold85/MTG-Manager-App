@@ -2,4 +2,5 @@
    controls above the fixed mobile navigation on narrow phones (Directive 010 §5). */
 .brew-lab-panel {
   padding-bottom: calc(var(--space-210) + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
 }
