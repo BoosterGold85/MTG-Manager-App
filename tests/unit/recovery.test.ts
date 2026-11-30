@@ -266,3 +266,10 @@ describe("empty store is not corruption", () => {
     expect(classifyRecord(emptyCollection()).kind).toBe("valid");
   });
 });
+
+describe("serialization failures (ENG-016 §3)", () => {
+  it("an error thrown while reading the damaged value aborts preservation (no file is offered)", async () => {
+    const hostile = new Proxy({}, { ownKeys() { throw new Error("serialization boom"); } });
+    await expect(preserveDamagedRecord(hostile)).rejects.toThrow("serialization boom");
+  });
+});
