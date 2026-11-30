@@ -1,7 +1,7 @@
 {
   "package-lock.json": "8300631f42292ff13fb4c43707b53ff5bdccb65fbaf8ded47487cde0a6a8669a",
   "package.json": "4ed5e366cd6ce0b6c1e5e931d21b0c6f5d7b1c5b94cef412828920a2b5d93cf6",
-  "src/app/App.tsx": "20755ed5976efd822476023c66813b62afa8297d3cffe41b9d8eef11e5ab3e01",
+  "src/app/App.tsx": "915942d1ae1b5482185b49d3400c03eb84caff08db5ae7ede6aa7c38b4d38a57",
   "src/components/CardDetail.tsx": "5f891135664c592f184b0f1ef75c62d29361ce6f0bb39058eaf6c0d8bcddb349",
   "src/components/CardGrid.tsx": "e9f106d05a959ba8a435509288635d924583249c371319c70790c27806391019",
   "src/components/CardImage.tsx": "beee938496c92c6c21bc45fe471bf1ec6cf226b5b953c2fbbf7ef3582da9ce7a",
