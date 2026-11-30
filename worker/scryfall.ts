@@ -37,7 +37,9 @@ export async function handleScryfall(request:Request,fetcher:typeof fetch=fetch,
  if(request.signal.aborted)return error(499,"The lookup was canceled.");
  request.signal.addEventListener("abort",abort,{once:true});const timer=setTimeout(abort,timeoutMs);
  try{
-  const response=await fetcher(`https://api.scryfall.com${path}${url.search}`,{method:request.method,body,signal:controller.signal,redirect:"error",headers:{Accept:"application/json","User-Agent":`MTG-Manager/${version} (https://github.com/BoosterGold85/MTG-Manager-App)`,...(collection?{"Content-Type":"application/json"}:{}),"Cache-Control":"no-store"}});
+  const response=await fetcher(`https://api.scryfall.com${path}${url.search}`,{method:request.method,body,signal:controller.signal,redirect:"manual",headers:{Accept:"application/json","User-Agent":`MTG-Manager/${version} (https://github.com/BoosterGold85/MTG-Manager-App)`,...(collection?{"Content-Type":"application/json"}:{}),"Cache-Control":"no-store"}});
+  // Workers accept only "follow" or "manual"; redirects are not followed, so a redirect is reported, not fetched.
+  if(response.status>=300&&response.status<400)return error(502,"Scryfall redirected the lookup, which is not followed. Retry remaining cards.");
   const text=await response.text();
   if(text.length>MAX_RESPONSE)return error(502,"Scryfall returned an unexpectedly large response. Retry remaining cards.");
   try{JSON.parse(text);}catch{return error(502,"Scryfall returned an unreadable response. Retry remaining cards.");}
