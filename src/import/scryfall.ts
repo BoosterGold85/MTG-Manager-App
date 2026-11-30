@@ -228,7 +228,10 @@ export class ScryfallClient implements MetadataResolver, DeckCardLookup {
         if(!response.ok) {
           const retryAfter=retryAfterMilliseconds(response.headers.get('Retry-After'));
           if(response.status===429) this.pace=Math.min(2000,Math.max(500,this.pace*2));
-          throw new ServiceFailure(`Scryfall lookup failed (HTTP ${response.status}).`,retryAfter,response.status===429 || response.status>=500 || response.status===408);
+          // The lookup proxy explains its own failures in `details` (for example "could not reach Scryfall"). Show it,
+          // so an HTTP 502 can be told apart from an upstream response. Only the proxy's own text is read.
+          const detail=await response.clone().json().then((body:unknown)=>{const d=(body as {details?:unknown})?.details;return typeof d==='string'?d:'';}).catch(()=>'');
+          throw new ServiceFailure(`Scryfall lookup failed (HTTP ${response.status}).${detail?` ${detail}`:''}`,retryAfter,response.status===429 || response.status>=500 || response.status===408);
         }
         return await response.json();
       } catch(error) {
