@@ -10,7 +10,6 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "playwright test",
     "test:unit": "vitest run tests/unit",
-    "test:brew-lab": "npm run build:brew-lab && TEST_BREW_LAB=1 TEST_PRODUCTION=1 playwright test tests/browser/brewLab.spec.ts",
     "lint": "eslint .",
     "icons:generate": "node scripts/generate-icons.mjs",
     "deploy": "wrangler deploy",
