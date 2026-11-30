@@ -128,7 +128,7 @@ Recovery acceptance and parallel development. Current Phase 1A state:
 | Phase 1C: import reliability | (not started) | — | — | Queued after ENG-016 per integration order. |
 | Phase 1D: release validation | (not started) | — | — | Queued last. |
 
-Protection checks: all entries match on each branch. Changes made in this directive: four-entry refresh (`e601a23`), entry 3 (`ea63cad`), Phase 1B `app.css` (`1275770`… see the Phase 1B commit `7f493aa`), ENG-016 `App.tsx` (`1275770`). Each is a separate, documented commit. The original baseline is archived in `docs/protection-baseline/2a665f0/`.
+Protection checks: all entries match on each branch. Protected-file refreshes made in this directive, each a separate, documented commit: Phase 1A four-entry refresh `e601a23`; Phase 1A entry 3 `ea63cad`; Phase 1B `src/styles/app.css` entry with its change in `7f493aa` (Phase 1B branch); ENG-016 `src/app/App.tsx` entry `1275770` (ENG-016 branch). The original baseline is archived in `docs/protection-baseline/2a665f0/`.
 
 Remaining blockers and decisions:
 1. Owner-operated collection size check (`docs/OWNER-COLLECTION-SIZE-CHECK.md`) for Phase 1A release.
