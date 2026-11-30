@@ -1,0 +1,807 @@
+{
+  "screen": "add-card-dialog",
+  "runs": [
+    {
+      "run": 1,
+      "immediateViolatingNodes": 6,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".dialog-heading > .eyebrow",
+        ".deck-dialog-content > label",
+        ".deck-dialog-content > .meta-text",
+        ".deck-search > label:nth-child(1)",
+        ".deck-search > label:nth-child(2)",
+        ".empty-state > .eyebrow"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".dialog-heading > .eyebrow",
+          "html": "<p class=\"eyebrow\">ADD CARD · Legacy test</p>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-dialog-content > label",
+          "html": "<label>Add to<select aria-label=\"Add to\"><option value=\"main\">Main deck</option><option value=\"sideboard\">Sideboard</option></select></label",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-dialog-content > .meta-text",
+          "html": "<p class=\"meta-text\">Owned printings · check format legality in Overview</p>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-search > label:nth-child(1)",
+          "html": "<label>Search owned cards<input type=\"search\" value=\"Sol Ring\"></label>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-search > label:nth-child(2)",
+          "html": "<label>Search in<select><option value=\"name\">Card Name</option><option value=\"oracle\">Oracle Text</option><option value=\"all\">All</option></",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".empty-state > .eyebrow",
+          "html": "<p class=\"eyebrow\">A LITTLE TOO WELL HIDDEN</p>",
+          "violation": "color-contrast",
+          "ratio": "3.75",
+          "fg": "#757a72",
+          "bg": "#1d201a"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".dialog-heading > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 438,
+            "y": 94.703125,
+            "width": 564,
+            "height": 10,
+            "top": 94.703125,
+            "right": 1002,
+            "bottom": 104.703125,
+            "left": 438
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > label",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 167.703125,
+            "width": 570,
+            "height": 76.109375,
+            "top": 167.703125,
+            "right": 1005,
+            "bottom": 243.8125,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > .meta-text",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 256.28125,
+            "width": 570,
+            "height": 19.34375,
+            "top": 256.28125,
+            "right": 1005,
+            "bottom": 275.625,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(1)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 295.625,
+            "width": 441,
+            "height": 88.21875,
+            "top": 295.625,
+            "right": 876,
+            "bottom": 383.84375,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(2)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 888,
+            "y": 299.734375,
+            "width": 117,
+            "height": 84.109375,
+            "top": 299.734375,
+            "right": 1005,
+            "bottom": 383.84375,
+            "left": 888
+          }
+        },
+        {
+          "selector": ".empty-state > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 636.328125,
+            "y": 652.9375,
+            "width": 167.328125,
+            "height": 15.296875,
+            "top": 652.9375,
+            "right": 803.65625,
+            "bottom": 668.234375,
+            "left": 636.328125
+          }
+        }
+      ],
+      "settledInspect": []
+    },
+    {
+      "run": 2,
+      "immediateViolatingNodes": 6,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".dialog-heading > .eyebrow",
+        ".deck-dialog-content > label",
+        ".deck-dialog-content > .meta-text",
+        ".deck-search > label:nth-child(1)",
+        ".deck-search > label:nth-child(2)",
+        ".empty-state > .eyebrow"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".dialog-heading > .eyebrow",
+          "html": "<p class=\"eyebrow\">ADD CARD · Legacy test</p>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-dialog-content > label",
+          "html": "<label>Add to<select aria-label=\"Add to\"><option value=\"main\">Main deck</option><option value=\"sideboard\">Sideboard</option></select></label",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-dialog-content > .meta-text",
+          "html": "<p class=\"meta-text\">Owned printings · check format legality in Overview</p>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-search > label:nth-child(1)",
+          "html": "<label>Search owned cards<input type=\"search\" value=\"Sol Ring\"></label>",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".deck-search > label:nth-child(2)",
+          "html": "<label>Search in<select><option value=\"name\">Card Name</option><option value=\"oracle\">Oracle Text</option><option value=\"all\">All</option></",
+          "violation": "color-contrast",
+          "ratio": "3.71",
+          "fg": "#72776f",
+          "bg": "#1a1d18"
+        },
+        {
+          "target": ".empty-state > .eyebrow",
+          "html": "<p class=\"eyebrow\">A LITTLE TOO WELL HIDDEN</p>",
+          "violation": "color-contrast",
+          "ratio": "3.75",
+          "fg": "#757a72",
+          "bg": "#1d201a"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".dialog-heading > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 438,
+            "y": 94.703125,
+            "width": 564,
+            "height": 10,
+            "top": 94.703125,
+            "right": 1002,
+            "bottom": 104.703125,
+            "left": 438
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > label",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 167.703125,
+            "width": 570,
+            "height": 76.109375,
+            "top": 167.703125,
+            "right": 1005,
+            "bottom": 243.8125,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > .meta-text",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 256.28125,
+            "width": 570,
+            "height": 19.34375,
+            "top": 256.28125,
+            "right": 1005,
+            "bottom": 275.625,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(1)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 295.625,
+            "width": 441,
+            "height": 88.21875,
+            "top": 295.625,
+            "right": 876,
+            "bottom": 383.84375,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(2)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 888,
+            "y": 299.734375,
+            "width": 117,
+            "height": 84.109375,
+            "top": 299.734375,
+            "right": 1005,
+            "bottom": 383.84375,
+            "left": 888
+          }
+        },
+        {
+          "selector": ".empty-state > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 636.328125,
+            "y": 652.9375,
+            "width": 167.328125,
+            "height": 15.296875,
+            "top": 652.9375,
+            "right": 803.65625,
+            "bottom": 668.234375,
+            "left": 636.328125
+          }
+        }
+      ],
+      "settledInspect": []
+    },
+    {
+      "run": 3,
+      "immediateViolatingNodes": 10,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [
+        ".dialog-heading > .eyebrow",
+        ".deck-dialog-content > label",
+        "select[aria-label=\"Add to\"]",
+        ".deck-dialog-content > .meta-text",
+        ".deck-search > label:nth-child(1)",
+        "input[value=\"Sol Ring\"]",
+        ".deck-search > label:nth-child(2)",
+        ".deck-search > label:nth-child(2) > select",
+        ".empty-state > .eyebrow",
+        ".empty-state > .primary-button"
+      ],
+      "settledTargets": [],
+      "immediateSample": [
+        {
+          "target": ".dialog-heading > .eyebrow",
+          "html": "<p class=\"eyebrow\">ADD CARD · Legacy test</p>",
+          "violation": "color-contrast",
+          "ratio": "2.5",
+          "fg": "#575b55",
+          "bg": "#191b16"
+        },
+        {
+          "target": ".deck-dialog-content > label",
+          "html": "<label>Add to<select aria-label=\"Add to\"><option value=\"main\">Main deck</option><option value=\"sideboard\">Sideboard</option></select></label",
+          "violation": "color-contrast",
+          "ratio": "2.5",
+          "fg": "#575b55",
+          "bg": "#191b16"
+        },
+        {
+          "target": "select[aria-label=\"Add to\"]",
+          "html": "<select aria-label=\"Add to\"><option value=\"main\">Main deck</option><option value=\"sideboard\">Sideboard</option></select>",
+          "violation": "color-contrast",
+          "ratio": "4.48",
+          "fg": "#82827b",
+          "bg": "#191b16"
+        },
+        {
+          "target": ".deck-dialog-content > .meta-text",
+          "html": "<p class=\"meta-text\">Owned printings · check format legality in Overview</p>",
+          "violation": "color-contrast",
+          "ratio": "2.5",
+          "fg": "#575b55",
+          "bg": "#191b16"
+        },
+        {
+          "target": ".deck-search > label:nth-child(1)",
+          "html": "<label>Search owned cards<input type=\"search\" value=\"Sol Ring\"></label>",
+          "violation": "color-contrast",
+          "ratio": "2.5",
+          "fg": "#575b55",
+          "bg": "#191b16"
+        },
+        {
+          "target": "input[value=\"Sol Ring\"]",
+          "html": "<input type=\"search\" value=\"Sol Ring\">",
+          "violation": "color-contrast",
+          "ratio": "4.48",
+          "fg": "#82827b",
+          "bg": "#191b16"
+        }
+      ],
+      "settledSample": [],
+      "immediateInspect": [
+        {
+          "selector": ".dialog-heading > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 438,
+            "y": 94.703125,
+            "width": 564,
+            "height": 10,
+            "top": 94.703125,
+            "right": 1002,
+            "bottom": 104.703125,
+            "left": 438
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > label",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 167.703125,
+            "width": 570,
+            "height": 76.109375,
+            "top": 167.703125,
+            "right": 1005,
+            "bottom": 243.8125,
+            "left": 435
+          }
+        },
+        {
+          "selector": "select[aria-label=\"Add to\"]",
+          "found": true,
+          "color": "rgb(244, 241, 232)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "select."
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 198.8125,
+            "width": 570,
+            "height": 45,
+            "top": 198.8125,
+            "right": 1005,
+            "bottom": 243.8125,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-dialog-content > .meta-text",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 256.28125,
+            "width": 570,
+            "height": 19.34375,
+            "top": 256.28125,
+            "right": 1005,
+            "bottom": 275.625,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(1)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 295.625,
+            "width": 441,
+            "height": 88.21875,
+            "top": 295.625,
+            "right": 876,
+            "bottom": 383.84375,
+            "left": 435
+          }
+        },
+        {
+          "selector": "input[value=\"Sol Ring\"]",
+          "found": true,
+          "color": "rgb(244, 241, 232)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "input."
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 435,
+            "y": 326.734375,
+            "width": 441,
+            "height": 49.109375,
+            "top": 326.734375,
+            "right": 876,
+            "bottom": 375.84375,
+            "left": 435
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(2)",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 888,
+            "y": 299.734375,
+            "width": 117,
+            "height": 84.109375,
+            "top": 299.734375,
+            "right": 1005,
+            "bottom": 383.84375,
+            "left": 888
+          }
+        },
+        {
+          "selector": ".deck-search > label:nth-child(2) > select",
+          "found": true,
+          "color": "rgb(244, 241, 232)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "select."
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 888,
+            "y": 330.84375,
+            "width": 117,
+            "height": 45,
+            "top": 330.84375,
+            "right": 1005,
+            "bottom": 375.84375,
+            "left": 888
+          }
+        },
+        {
+          "selector": ".empty-state > .eyebrow",
+          "found": true,
+          "color": "rgb(157, 163, 154)",
+          "effectiveBackground": {
+            "color": "rgb(29, 32, 26)",
+            "from": "dialog.dialog"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 636.328125,
+            "y": 652.9375,
+            "width": 167.328125,
+            "height": 15.296875,
+            "top": 652.9375,
+            "right": 803.65625,
+            "bottom": 668.234375,
+            "left": 636.328125
+          }
+        },
+        {
+          "selector": ".empty-state > .primary-button",
+          "found": true,
+          "color": "rgb(21, 23, 19)",
+          "effectiveBackground": {
+            "color": "rgb(208, 192, 152)",
+            "from": "button.primary-button"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 636.453125,
+            "y": 807.90625,
+            "width": 167.09375,
+            "height": 46.390625,
+            "top": 807.90625,
+            "right": 803.546875,
+            "bottom": 854.296875,
+            "left": 636.453125
+          }
+        }
+      ],
+      "settledInspect": []
+    }
+  ]
+}

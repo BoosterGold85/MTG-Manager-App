@@ -87,6 +87,17 @@ const screens: Array<[string, (page: Page) => Promise<void>, (page: Page) => Pro
       await panel.getByRole("button", { name: `View ${f.candidate.name} details`, exact: true }).first().click();
       await page.getByRole("dialog").waitFor();
     }],
+  ["add-card-dialog", async page => { const f = legacyFixture(); await seed(page, f.state, f.deck.name, "Cards"); },
+    async page => {
+      await page.getByRole("button", { name: "Add Card", exact: true }).click();
+      await page.getByRole("searchbox", { name: "Search owned cards" }).fill("Sol Ring");
+    }],
+  ["deck-import-dialog", async page => { await page.goto("/"); await page.locator(".card-tile").first().waitFor(); await page.getByRole("navigation").filter({ visible: true }).getByRole("button", { name: "Decks", exact: true }).click(); },
+    async page => {
+      await page.getByRole("button", { name: "Import Deck", exact: true }).click();
+      await page.getByLabel("ManaBox deck file").setInputFiles({ name: "Graveyard.txt", mimeType: "text/plain", buffer: Buffer.from("Commander\n1 Meren of Clan Nel Toth (CMM) 346\n\nDeck\n1 Sol Ring\n2 Forest (M21) 272\n") });
+      await page.getByRole("dialog").waitFor();
+    }],
   ["collection-card-detail-dialog", async page => { await page.goto("/"); await page.locator(".card-tile").first().waitFor(); },
     async page => {
       await page.getByRole("button", { name: "View Sol Ring", exact: true }).first().click();
