@@ -86,7 +86,7 @@
   "src/storage/collectionSync.ts": "dc582cd9f15e3c278da7a70918e672b1ba536977950f0b93e20e4ae183319ca6",
   "src/storage/deckRepository.ts": "46203a094c784a06ef966140c509ab64155355aeb7f35cb2b3eec515bc7b0f7a",
   "src/storage/scryfallCache.ts": "2035a9185003660505acc48b62059c54c1edcf894b5bf0ab45cabd3549641f44",
-  "src/styles/app.css": "2f003d5d5e435e8a8db9be6e7968c609c9d6c107b73ab95312502a274f7257c9",
+  "src/styles/app.css": "9eea1652c07059b29065e39f7c20a49b096c3985da0469d1a93b68647b3568e7",
   "src/styles/tokens.css": "8bcc2fe914060bbba15574e1f09497cf99d2b3ba4e10ccb4cd3213e3b114fab4",
   "src/synergy/capabilities.ts": "75dd863457911de4846115979b100fb42922f53cc04850fa50c0629f24d9b30b",
   "src/synergy/deckSpecific.ts": "d9c315a5282764161718ded0c321d41ef71c44c8346f054b9c114bd4323ad5f4",

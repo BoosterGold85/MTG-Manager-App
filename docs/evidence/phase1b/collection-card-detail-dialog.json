@@ -161,10 +161,11 @@
     },
     {
       "run": 2,
-      "immediateViolatingNodes": 5,
+      "immediateViolatingNodes": 6,
       "settledViolatingNodes": 0,
       "immediateTargets": [
         ".type-line",
+        "h3",
         ".intelligence-note",
         "h4",
         "details:nth-child(1) > summary > small",
@@ -176,41 +177,49 @@
           "target": ".type-line",
           "html": "<p class=\"type-line\">Artifact</p>",
           "violation": "color-contrast",
-          "ratio": "3.71",
-          "fg": "#72776f",
-          "bg": "#1a1d18"
+          "ratio": "3.1",
+          "fg": "#656a63",
+          "bg": "#1a1c17"
+        },
+        {
+          "target": "h3",
+          "html": "<h3>Card Intelligence</h3>",
+          "violation": "color-contrast",
+          "ratio": "3.85",
+          "fg": "#837b62",
+          "bg": "#1f211b"
         },
         {
           "target": ".intelligence-note",
           "html": "<p class=\"intelligence-note\">Local rules · 0.3.9 · confidence is a heuristic, not a probability. Open a tag for its evidence.</p>",
           "violation": "color-contrast",
-          "ratio": "3.46",
-          "fg": "#72776f",
-          "bg": "#21231c"
+          "ratio": "2.93",
+          "fg": "#656a63",
+          "bg": "#1f211b"
         },
         {
           "target": "h4",
           "html": "<h4>role</h4>",
           "violation": "color-contrast",
-          "ratio": "3.46",
-          "fg": "#72776f",
-          "bg": "#21231c"
+          "ratio": "2.93",
+          "fg": "#656a63",
+          "bg": "#1f211b"
         },
         {
           "target": "details:nth-child(1) > summary > small",
           "html": "<small>Auto</small>",
           "violation": "color-contrast",
-          "ratio": "3.51",
-          "fg": "#72776f",
-          "bg": "#1f221c"
+          "ratio": "2.97",
+          "fg": "#656a63",
+          "bg": "#1d201b"
         },
         {
           "target": "details:nth-child(2) > summary > small",
           "html": "<small>Auto</small>",
           "violation": "color-contrast",
-          "ratio": "3.51",
-          "fg": "#72776f",
-          "bg": "#1f221c"
+          "ratio": "2.97",
+          "fg": "#656a63",
+          "bg": "#1d201b"
         }
       ],
       "settledSample": [],
@@ -240,6 +249,33 @@
             "right": 1123,
             "bottom": 314.3125,
             "left": 721.953125
+          }
+        },
+        {
+          "selector": "h3",
+          "found": true,
+          "color": "rgb(208, 192, 152)",
+          "effectiveBackground": {
+            "color": "color(srgb 0.815686 0.752941 0.596078 / 0.05)",
+            "from": "section.intelligence"
+          },
+          "opacity": {
+            "effective": 1,
+            "chain": []
+          },
+          "filter": "none",
+          "mixBlendMode": "normal",
+          "activeAnimations": 0,
+          "animationNames": [],
+          "rect": {
+            "x": 737.953125,
+            "y": 628.28125,
+            "width": 95.375,
+            "height": 16,
+            "top": 628.28125,
+            "right": 833.328125,
+            "bottom": 644.28125,
+            "left": 737.953125
           }
         },
         {

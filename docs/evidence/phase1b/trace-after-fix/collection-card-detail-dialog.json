@@ -1,0 +1,38 @@
+{
+  "screen": "collection-card-detail-dialog",
+  "runs": [
+    {
+      "run": 1,
+      "immediateViolatingNodes": 0,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [],
+      "settledTargets": [],
+      "immediateSample": [],
+      "settledSample": [],
+      "immediateInspect": [],
+      "settledInspect": []
+    },
+    {
+      "run": 2,
+      "immediateViolatingNodes": 0,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [],
+      "settledTargets": [],
+      "immediateSample": [],
+      "settledSample": [],
+      "immediateInspect": [],
+      "settledInspect": []
+    },
+    {
+      "run": 3,
+      "immediateViolatingNodes": 0,
+      "settledViolatingNodes": 0,
+      "immediateTargets": [],
+      "settledTargets": [],
+      "immediateSample": [],
+      "settledSample": [],
+      "immediateInspect": [],
+      "settledInspect": []
+    }
+  ]
+}
