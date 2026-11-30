@@ -74,7 +74,10 @@ test("confirmed corruption: preserve, acknowledge, check backup, type the phrase
 
   await page.getByRole("checkbox", { name: /I have saved the preserved damaged-record file/ }).check();
   await page.getByLabel("Backup file").setInputFiles(backupPath);
-  await expect(page.getByText("Backup ready:")).toBeVisible();
+  const preview = page.getByLabel("Replacement preview");
+  await expect(preview).toContainText("valid-backup.json");
+  await expect(preview).toContainText("Will restore:");
+  await expect(preview).toContainText("replaces the unreadable stored data");
   await expect(page.getByRole("button", { name: "Replace damaged data", exact: true })).toBeDisabled();
   await page.getByRole("textbox", { name: "Typed confirmation" }).fill("replace damaged data");
   await expect(page.getByRole("button", { name: "Replace damaged data", exact: true })).toBeDisabled();
@@ -155,7 +158,7 @@ test("a damaged record that changes after preservation is not replaced", async (
   await download;
   await page.getByRole("checkbox", { name: /I have saved the preserved damaged-record file/ }).check();
   await page.getByLabel("Backup file").setInputFiles(backupPath);
-  await expect(page.getByText("Backup ready:")).toBeVisible();
+  await expect(page.getByLabel("Replacement preview")).toBeVisible();
 
   // The damaged value changes after it was preserved.
   const changed = { ...damaged, revision: 4, items: [{ ...(damaged.items[0] as object), quantityOwned: -7 }] };

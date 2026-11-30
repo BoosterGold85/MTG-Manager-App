@@ -179,13 +179,47 @@ export interface Preserved {
   fingerprint: string;
   canonical: string;
   preservedAt: string;
+  // The revision the replacement will carry. Fixed at preservation, so an uncertain outcome can be checked exactly.
+  intendedRevision: number;
+}
+
+// The stored value no longer fails validation, so it is not eligible for destructive recovery.
+export class NotEligibleForRecovery extends Error {
+  constructor() {
+    super("The stored data now reads as valid, so it is not eligible for recovery. Nothing was changed. Reload to open your binder.");
+    this.name = "NotEligibleForRecovery";
+  }
 }
 
 // Preserves the damaged value: refuses if exact preservation cannot be demonstrated.
 export async function preserveDamagedRecord(raw: unknown, now = new Date().toISOString()): Promise<Preserved> {
   const canonical = canonicalize(raw);
   const fingerprint = await fingerprintOf(canonical);
-  return { fingerprint, canonical, preservedAt: now };
+  return { fingerprint, canonical, preservedAt: now, intendedRevision: nextRevision(raw) };
+}
+
+// The exact state the replacement intends to store: the validated incoming snapshot at the intended revision.
+export function intendedState(incoming: CollectionState, preserved: Preserved): CollectionState {
+  return { ...incoming, revision: preserved.intendedRevision };
+}
+
+// Uncertain-outcome check. Compares the stored value with the exact intended state, or with the preserved
+// damaged value. Anything else (including an unreadable store) is unknown, never reported as intact.
+export async function verifyOutcome(
+  preserved: Preserved,
+  incoming: CollectionState,
+  factory: IDBFactory = globalThis.indexedDB,
+): Promise<"recovered" | "unchanged" | "unknown"> {
+  try {
+    const raw = await readRawRecord(factory);
+    if (raw === undefined) return "unknown";
+    const stored = canonicalize(raw);
+    if (stored === canonicalize(intendedState(incoming, preserved))) return "recovered";
+    if (stored === preserved.canonical) return "unchanged";
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
 }
 
 // The preservation file content. The canonical text is stored as a string, so it survives JSON exactly.
@@ -252,7 +286,13 @@ export function replaceDamagedRecord(
           finish(new DamagedDataChanged());
           return;
         }
-        next = { ...incoming, revision: nextRevision(raw) };
+        // Recheck inside the transaction: only a value that still fails validation may be replaced.
+        if (classifyRecord(raw).kind !== "corrupt") {
+          tx.abort();
+          finish(new NotEligibleForRecovery());
+          return;
+        }
+        next = intendedState(incoming, preserved);
         store.put(next, KEY);
       } catch (error) {
         try { tx.abort(); } catch { /* already finished */ }

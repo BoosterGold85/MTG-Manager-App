@@ -14,6 +14,9 @@ afterEach(() => { vi.restoreAllMocks(); });
 // A genuinely sparse array (a hole at index 1), built without a literal hole that lint forbids.
 const sparse = (): unknown[] => { const a: unknown[] = [1, 2, 3]; delete a[1]; return a; };
 
+// Real corruption: a negative owned quantity fails validateState (an extra property does not).
+const corrupt = <T extends object>(v: T): T => { (v as unknown as { items: Array<Record<string, unknown>> }).items[0].quantityOwned = -1; return v; };
+
 const valid = (): CollectionState => ({ ...structuredClone(standardFixture().state), revision: 4 });
 
 // Writes a raw value into a fresh database exactly as the app's store layout, bypassing validation.
@@ -187,9 +190,9 @@ describe("atomic compare-and-replace (ENG-016 §4)", () => {
   });
 
   it("refuses when the damaged value changed after preservation, and writes nothing", async () => {
-    const factory = await seedRaw({ ...valid(), revision: 3, items: [] , extra: -1 });
+    const factory = await seedRaw(corrupt({ ...valid(), revision: 3 }));
     const preserved = await preserveDamagedRecord(await rawOf(factory));
-    const changed = { ...valid(), revision: 3, extra: -2 };
+    const changed = corrupt({ ...valid(), revision: 3 });
     const db = await openRawDatabase(factory);
     await new Promise<void>(resolve => {
       const tx = db.transaction(STORE, "readwrite");
@@ -202,7 +205,7 @@ describe("atomic compare-and-replace (ENG-016 §4)", () => {
   });
 
   it("concurrent recoveries from the same preserved value: exactly one commits", async () => {
-    const factory = await seedRaw({ ...valid(), revision: 5, extra: -1 });
+    const factory = await seedRaw(corrupt({ ...valid(), revision: 5 }));
     const preserved = await preserveDamagedRecord(await rawOf(factory));
     const results = await Promise.allSettled([
       replaceDamagedRecord(preserved, { ...valid(), revision: 1 }, factory),
@@ -215,7 +218,7 @@ describe("atomic compare-and-replace (ENG-016 §4)", () => {
   });
 
   it("a failed write leaves the damaged record in place and reports nothing changed", async () => {
-    const damaged = { ...valid(), revision: 2, extra: -9 };
+    const damaged = corrupt({ ...valid(), revision: 2 });
     const factory = await seedRaw(damaged);
     const preserved = await preserveDamagedRecord(await rawOf(factory));
     vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => { throw new DOMException("Simulated write failure", "AbortError"); });
@@ -225,15 +228,15 @@ describe("atomic compare-and-replace (ENG-016 §4)", () => {
   });
 
   it("an unsupported value in the stored record makes the comparison abort with no write", async () => {
-    const preserved = await preserveDamagedRecord({ ...valid(), revision: 2, extra: -1 });
-    const factory = await seedRaw({ ...valid(), revision: 2, extra: -1, when: new Date(0) });
+    const preserved = await preserveDamagedRecord(corrupt({ ...valid(), revision: 2 }));
+    const factory = await seedRaw(Object.assign(corrupt({ ...valid(), revision: 2 }), { when: new Date(0) }));
     await expect(replaceDamagedRecord(preserved, valid(), factory)).rejects.toBeInstanceOf(DamagedDataChanged);
     expect((await rawOf(factory) as { when: unknown }).when).toBeInstanceOf(Date);
   });
 
   it("refuses an incoming state that fails validation, before opening a transaction", async () => {
-    const preserved = await preserveDamagedRecord({ ...valid(), extra: -1 });
-    const factory = await seedRaw({ ...valid(), extra: -1 });
+    const preserved = await preserveDamagedRecord(corrupt({ ...valid() }));
+    const factory = await seedRaw(corrupt({ ...valid() }));
     const bad = { ...valid() };
     bad.items[0].quantityOwned = -1;
     await expect(Promise.resolve().then(() => replaceDamagedRecord(preserved, bad, factory))).rejects.toThrow();
@@ -249,7 +252,7 @@ describe("atomic compare-and-replace (ENG-016 §4)", () => {
     });
     await new Promise<void>(resolve => { const tx = other.transaction("s", "readwrite"); tx.objectStore("s").put("keep", "k"); tx.oncomplete = () => resolve(); });
     other.close();
-    const factory = await seedRaw({ ...valid(), extra: -1 }, sentinelFactory);
+    const factory = await seedRaw(corrupt({ ...valid() }), sentinelFactory);
     const preserved = await preserveDamagedRecord(await rawOf(factory));
     await replaceDamagedRecord(preserved, valid(), factory);
     const again = await new Promise<unknown>((resolve, reject) => {
@@ -271,5 +274,42 @@ describe("serialization failures (ENG-016 §3)", () => {
   it("an error thrown while reading the damaged value aborts preservation (no file is offered)", async () => {
     const hostile = new Proxy({}, { ownKeys() { throw new Error("serialization boom"); } });
     await expect(preserveDamagedRecord(hostile)).rejects.toThrow("serialization boom");
+  });
+});
+
+import { NotEligibleForRecovery, verifyOutcome, intendedState } from "../../src/storage/recovery";
+
+describe("transaction recheck, exact outcome and intended revision (Directive 010 §3)", () => {
+  it("never replaces a value that still reads as valid, even when it matches the preserved value", async () => {
+    const good = { ...valid(), revision: 3 };
+    const factory = await seedRaw(good);
+    const preserved = await preserveDamagedRecord(await rawOf(factory));
+    await expect(replaceDamagedRecord(preserved, valid(), factory)).rejects.toBeInstanceOf(NotEligibleForRecovery);
+    expect(await rawOf(factory)).toEqual(good);
+  });
+
+  it("records the intended revision at preservation so the outcome can be checked exactly", async () => {
+    const preserved = await preserveDamagedRecord(corrupt({ ...valid(), revision: 6 }));
+    expect(preserved.intendedRevision).toBe(7);
+  });
+
+  it("verifies success only against the exact intended state", async () => {
+    const damaged = corrupt({ ...valid(), revision: 2 });
+    const factory = await seedRaw(damaged);
+    const preserved = await preserveDamagedRecord(await rawOf(factory));
+    const incoming = { ...valid(), revision: 1 } as CollectionState;
+    expect(await verifyOutcome(preserved, incoming, factory)).toBe("unchanged");
+    await replaceDamagedRecord(preserved, incoming, factory);
+    expect(await verifyOutcome(preserved, incoming, factory)).toBe("recovered");
+    expect(await rawOf(factory)).toEqual(intendedState(incoming, preserved));
+  });
+
+  it("an unrelated valid state is unknown, never reported as recovered", async () => {
+    const damaged = corrupt({ ...valid(), revision: 2 });
+    const factory = await seedRaw(damaged);
+    const preserved = await preserveDamagedRecord(await rawOf(factory));
+    const other = { ...valid(), revision: 5, items: [] } as CollectionState;
+    await seedRaw(other, factory);
+    expect(await verifyOutcome(preserved, valid(), factory)).toBe("unknown");
   });
 });

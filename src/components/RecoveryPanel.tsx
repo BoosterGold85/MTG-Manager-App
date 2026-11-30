@@ -3,8 +3,8 @@ import '../styles/recovery.css';
 import { parseBackup } from '../storage/collectionRestore';
 import type { ParsedBackup } from '../storage/collectionRestore';
 import {
-  classifyRecord, readRawRecord, preserveDamagedRecord, preservationFile, replaceDamagedRecord,
-  canonicalize, PreservationRefused, DamagedDataChanged, CONFIRMATION_PHRASE,
+  classifyRecord, readRawRecord, preserveDamagedRecord, preservationFile, replaceDamagedRecord, verifyOutcome,
+  PreservationRefused, DamagedDataChanged, NotEligibleForRecovery, CONFIRMATION_PHRASE,
   MAX_PRESERVED_BYTES,
 } from '../storage/recovery';
 import type { Preserved } from '../storage/recovery';
@@ -25,6 +25,7 @@ export function RecoveryPanel() {
   const [preserveError, setPreserveError] = useState('');
   const [acknowledged, setAcknowledged] = useState(false);
   const [backup, setBackup] = useState<ParsedBackup | null>(null);
+  const [backupFile, setBackupFile] = useState<{ name: string; size: number } | null>(null);
   const [backupError, setBackupError] = useState('');
   const [phrase, setPhrase] = useState('');
   const [busy, setBusy] = useState(false);
@@ -73,8 +74,8 @@ export function RecoveryPanel() {
 
   async function chooseBackup(file: File | undefined) {
     if (!file) return;
-    setBackupError(''); setBackup(null);
-    try { setBackup(parseBackup(await file.text())); }
+    setBackupError(''); setBackup(null); setBackupFile(null);
+    try { setBackup(parseBackup(await file.text())); setBackupFile({ name: file.name, size: file.size }); }
     catch (error) { setBackupError(error instanceof Error ? error.message : 'This backup could not be read. Nothing was changed.'); }
   }
 
@@ -85,17 +86,15 @@ export function RecoveryPanel() {
       const next = await replaceDamagedRecord(preserved, backup.state);
       setOutcome({ kind: 'recovered', message: `Recovered. The restored collection (${next.items.length} records, ${(next.decks || []).length} decks) is saved. Reload to open your binder.` });
     } catch (error) {
-      if (error instanceof DamagedDataChanged) {
+      if (error instanceof NotEligibleForRecovery) {
+        setPreserved(null); setAcknowledged(false); setPhrase('');
+        setOutcome({ kind: 'unchanged', message: error.message });
+      } else if (error instanceof DamagedDataChanged) {
         setPreserved(null); setAcknowledged(false); setPhrase('');
         setOutcome({ kind: 'unchanged', message: 'The damaged data changed after it was preserved, so nothing was replaced. Preserve the current data again to continue.' });
       } else {
-        // Access or write failure: read back before reporting anything.
-        let state: 'unchanged' | 'recovered' | 'unknown' = 'unknown';
-        try {
-          const raw = await readRawRecord();
-          if (canonicalize(raw) === preserved.canonical) state = 'unchanged';
-          else if (classifyRecord(raw).kind === 'valid') state = 'recovered';
-        } catch { state = 'unknown'; }
+        // Access or write failure: check the stored value against the exact intended state before reporting.
+        const state = await verifyOutcome(preserved, backup.state);
         if (state === 'unchanged') setOutcome({ kind: 'unchanged', message: 'The replacement did not happen. Nothing was changed.' });
         else if (state === 'recovered') setOutcome({ kind: 'recovered', message: 'Recovered. The restored collection is saved. Reload to open your binder.' });
         else setOutcome({ kind: 'unknown', message: 'The result could not be confirmed, so everything is locked. Reload the page to check your binder. Do not change anything until you have checked it.' });
@@ -135,7 +134,12 @@ export function RecoveryPanel() {
         onChange={e => { void chooseBackup(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} />
     </label>
     {backupError && <p role="alert">{backupError}</p>}
-    {backup && <p>Backup ready: {backup.state.items.length} records, {(backup.state.decks || []).length} decks.</p>}
+    {backup && backupFile && <div className="recovery-preview" aria-label="Replacement preview">
+      <p><strong>Backup file:</strong> {backupFile.name || 'unnamed file'} · {(backupFile.size / 1048576).toFixed(2)} MB</p>
+      <p><strong>Made by:</strong> MTG Manager {backup.applicationVersion} · format {backup.formatVersion} · data schema {backup.schemaVersion} · exported {backup.exportedAt ? new Date(backup.exportedAt).toLocaleString() : 'at an unknown time'}</p>
+      <p><strong>Will restore:</strong> {backup.state.items.length.toLocaleString()} collection records, {(backup.state.items.reduce((n, item) => n + item.quantityOwned, 0)).toLocaleString()} physical cards, {(backup.state.decks || []).length.toLocaleString()} decks.</p>
+      <p className="recovery-warning"><strong>This replaces the unreadable stored data on this device.</strong> The preserved damaged-record file is the only copy of that data.</p>
+    </div>}
     <p><strong>Step 3.</strong> Type <code>{CONFIRMATION_PHRASE}</code> to confirm that the damaged data will be replaced.</p>
     <input type="text" aria-label="Typed confirmation" value={phrase} disabled={busy || !backup} autoComplete="off" onChange={e => setPhrase(e.currentTarget.value)} />
     <button className="danger-button" disabled={busy || !preserved || !acknowledged || !backup || phrase !== CONFIRMATION_PHRASE} onClick={() => void replace()}>Replace damaged data</button>
