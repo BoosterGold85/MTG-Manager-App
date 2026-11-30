@@ -1,12 +1,12 @@
 // Ephemeral experimental game-state contracts; never persisted or used by scoring.
 import type { CardMetadata } from '../../models/collection';
-export const VERSION = 'phase4-browser.2';
+export const VERSION = 'phase4-browser.4';
 export type Zone = 'hand' | 'battlefield' | 'graveyard' | 'library' | 'stack' | 'exile';
 export type Color = 'W' | 'U' | 'B' | 'R' | 'G' | 'C';
 export type Mana = Record<Color, number>;
 export type Status = 'Verified' | 'Conditional' | 'Invalid' | 'Unknown';
 export interface Evidence { kind?: 'oracle' | 'rules' | 'printed-cost'; id: string; oracleId: string; line: number; text: string; rule: string }
-export interface Selector { type: 'Creature' | 'Artifact' | 'ArtifactOrCreature' | 'ArtifactOrEnchantment' | 'Vehicle' | 'Enchantment' | 'Instant' | 'Sorcery' | 'Permanent' | 'Any'; zone: Zone; controller: 'you' | 'any'; self?: boolean; another?: boolean; maxManaValue?: number; nontoken?: boolean; nonland?: boolean }
+export interface Selector { type: 'Creature' | 'Land' | 'Artifact' | 'ArtifactOrCreature' | 'ArtifactOrEnchantment' | 'Vehicle' | 'Enchantment' | 'Instant' | 'Sorcery' | 'Permanent' | 'Any'; zone: Zone; controller: 'you' | 'any'; self?: boolean; another?: boolean; maxManaValue?: number; nontoken?: boolean; nonland?: boolean; subtype?: string }
 export interface TargetRef { instance: string; incarnation: number }
 export interface Condition { kind: 'source-counters' | 'control-creature-count' | 'control-power-at-least' | 'unique-name'; minimum: number }
 export type Effect =
@@ -24,7 +24,7 @@ export type Effect =
   | { kind: 'gain-life'; count: number }
   | { kind: 'lose-life'; count: number }
   | { kind: 'damage'; count: number }
-  | { kind: 'mana'; symbols: string[]; choose?: boolean }
+  | { kind: 'mana'; symbols: string[]; choose?: boolean; options?: Color[] }
   | { kind: 'counter'; count: number; recipient: 'self' | 'event' | 'target'; maximum: number; minimum?: number }
   | { kind: 'return'; target: Selector; destination: 'hand' | 'battlefield'; restrictions: string[] }
   | { kind: 'tokens'; count: number; power: number; toughness: number; colors: string[]; types: string[]; keywords?: string[] }
@@ -38,7 +38,7 @@ export interface Cost { evidence?: Evidence; mana: string; tap?: boolean; remove
 export interface Trigger {
   event: 'enter' | 'counter' | 'cast' | 'gain-life' | 'die';
   subject: Selector;
-  minimumPower?: number; maximumPower?: number; matchingPower?: boolean; spellTypes?: string[];
+  minimumPower?: number; maximumPower?: number; matchingPower?: boolean; spellTypes?: string[]; excludedSpellTypes?: string[];
   eventCount: 'each-event' | 'one-or-more';
 }
 export interface Ability {
@@ -115,6 +115,8 @@ export interface State {
   library: number | null;
   libraryOrder?: (string | null)[];
   unknownHand: number;
+  /** Once per turn: a land from hand has already been played in this main phase. */
+  landDropUsed?: boolean;
   life: number;
   opponentLife: number;
   entryCounters: { source: string; count: number; turn: number }[];
@@ -123,7 +125,7 @@ export interface State {
   spent: ResourceSpend;
   assumptions: string[];
 }
-export interface Action { kind: 'cast' | 'activate'; instance: string; ability?: string; mayhem?: boolean; counterSource?: string; discard?: string; sacrifice?: string; flashback?: boolean; putBack?: (TargetRef | null)[]; targets?: Record<string, TargetRef[]> }
+export interface Action { kind: 'cast' | 'activate' | 'play-land'; instance: string; ability?: string; mayhem?: boolean; counterSource?: string; discard?: string; sacrifice?: string; flashback?: boolean; putBack?: (TargetRef | null)[]; targets?: Record<string, TargetRef[]> }
 export interface Check { requirement: string; result: true | false | 'unknown'; role?: 'required' | 'branch'; evidence?: Evidence }
 export interface Proof {
   status: Status;

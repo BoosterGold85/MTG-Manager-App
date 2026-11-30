@@ -138,3 +138,24 @@ Remaining blockers and decisions:
 5. Integration: merge order is Phase 1A, then Phase 1B, then ENG-016, each after its own acceptance. No merges have been made.
 
 No merge into main, production deployment, scoring modification, storage schema migration or experimental analyzer activation has been performed.
+
+## 14. Management Directive 010 — Final Reliability Integration (persisted)
+
+1. Import fix (`05956f1` lineage): approved. Rebuilt as a clean branch `claude/import-lookup-fix` on `origin/main`, with only the three affected protection entries refreshed (`src/import/scryfall.ts`, `worker/scryfall.ts`, `tests/unit/lookupTransport.test.ts`). Workers-runtime regression guard `tests/unit/workersRuntime.test.ts` added, with a verified negative control. Draft PR #9.
+2. Phase 1A and Phase 1B engineering results accepted for the record. 25 MiB limit and transform-only dialog animation retained.
+3. ENG-016 conservative scope approved. Before final acceptance: corruption is rechecked synchronously inside the replacement transaction; uncertain outcomes are verified against the exact intended state; the replacement preview and confirmation safeguards are present. Commit `f071d7f`.
+4. WebKit: not executable in this environment (Playwright WebKit download blocked by network policy). Owner-operated physical checklist consolidated in `docs/RELEASE-IPHONE-CHECKLIST.md`.
+5. Integrated release candidate `release/rc-010`: all four improvements. Historical-build blocker resolved (v0.6.25 baseline built from commit `65be471`). Brew Lab test-target blocker resolved (explicit Brew Lab target, run with the baseline). Two Brew Lab tests at 360 px remain an open layout defect.
+6. Phase 2 (Commander legality and validation): preparation only, `docs/PHASE2-COMMANDER-LEGALITY-PREP.md`.
+
+Merge and deployment: the repository notes record that a Git-integrated Cloudflare build may deploy on a push to `main`. Cloudflare project settings cannot be verified from this environment. Treat any merge to `main` as a production deployment until the owner confirms otherwise. Production deployment requires owner approval.
+
+## 15. Management Directive 011 — Brew Lab Purebred (persisted)
+
+- Integration branch `integration/brew-lab-purebred`, created from `release/rc-010` after the release-candidate validation.
+- Primary mechanical donor `claude/nice-pasteur-wkpo63` (`d3d4015`). Secondary recommendation research donor `claude/sweet-tesla-vvlj2b` (`8269ad5`), reviewed and not consolidated (scoring and protected-manifest changes). Additional donors `phase1-relationship-explanations` and `claude/sleepy-dijkstra-3lphap` reviewed and not consolidated.
+- Predecessors (Commander Brewing Lab, Vibrant Davinci) are inherited through Nice Pasteur and not duplicated.
+- Excluded: branch-only build override (`bb16b56`), its handoff (`1b88265`), donor memory and handoff documents, and relay fixes superseded by this repository's import fix.
+- Comparative census on identical inputs: 438 cards; blocked cards 398 → 383; mechanical coverage 9.1% → 12.6%. Triggered coverage did not improve overall (+3 cards), flagged for explicit check.
+- Not measured, for lack of adjudicated labels: valid interaction recall, false-positive rate, hidden gem discovery, top-ten usefulness, counterfactual accuracy. See `docs/BREW-LAB-PUREBRED-BASELINE.md` §4.
+- No production activation, no deployment, no scoring or ranking change.

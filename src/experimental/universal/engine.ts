@@ -52,6 +52,7 @@ function matches(o: ObjectState, sel: Selector, source: ObjectState): boolean {
     (!sel.nonland || !o.card.types.includes('Land')) && (sel.type === 'Any' || sel.type === 'ArtifactOrEnchantment' && (o.card.types.includes('Artifact') || o.card.types.includes('Enchantment')) || sel.type === 'ArtifactOrCreature' && (o.card.types.includes('Artifact') || o.card.types.includes('Creature')) || sel.type === 'Permanent' && permanent(o.card) || o.card.types.includes(sel.type)) &&
     (!sel.self || o.instance === source.instance && o.incarnation === source.incarnation) &&
     (!sel.another || o.instance !== source.instance || o.incarnation !== source.incarnation) &&
+    (!sel.subtype || o.card.types.includes(sel.subtype)) &&
     (sel.maxManaValue === undefined || o.card.manaValue <= sel.maxManaValue);
 }
 function move(o: ObjectState, zone: Zone) {
@@ -81,6 +82,7 @@ function emit(w: World, kind: Event['kind'], subject: ObjectState, count: number
   for (const observer of active(w.state)) for (const a of observer.card.abilities) {
     const t = a.trigger; if (!t || t.event !== kind) continue;
     if (t.spellTypes && !t.spellTypes.some(type => subject.card.types.includes(type))) continue;
+    if (t.excludedSpellTypes && t.excludedSpellTypes.some(type => subject.card.types.includes(type))) continue;
     if (t.minimumPower !== undefined || t.maximumPower !== undefined) {
       const p = power(subject); if (p === null) throw new Rejection('Unknown', 'Dynamic event-object power cannot be established.');
       if (t.minimumPower !== undefined && p < t.minimumPower || t.maximumPower !== undefined && p > t.maximumPower) continue;
@@ -366,6 +368,7 @@ function apply(w: World, effect: Effect, sourceId: string, a: Ability, parent: E
       w.state.opponentLife -= effect.count; w.state.payoff.opponentDamage += effect.count;
       emit(w, 'damage', source, effect.count, source, a, parent, 'Damage to the one modeled opponent.'); return [w];
     case 'mana': {
+      if (effect.options) return effect.options.flatMap(color => apply(fork(w), { kind: 'mana', symbols: [color] }, sourceId, a, parent, limits));
       if (effect.choose) return (['W', 'U', 'B', 'R', 'G'] as Color[]).flatMap(color => apply(fork(w), { kind: 'mana', symbols: [color] }, sourceId, a, parent, limits));
       if (!w.state.mana) throw new Rejection('Conditional', 'Mana pool is not specified.');
       for (const color of effect.symbols as Color[]) { w.state.mana[color]++; w.state.payoff.manaGenerated[color]++; }
@@ -551,6 +554,7 @@ function manaPayments(pool: Mana, text: string, limit: number): { pool: Mana; sp
 export function actions(s: State): Action[] {
   const out: Action[] = [];
   for (const o of s.objects.filter(o => o.controller === 'you')) {
+    if (o.zone === 'hand' && o.card.types.includes('Land') && s.mainPhase && s.stackEmpty && !s.landDropUsed) out.push({ kind: 'play-land', instance: o.instance });
     if (o.zone === 'hand' && !o.card.types.includes('Land')) {
       const choice = o.card.abilities.some(a => a.effects.some(e => e.kind === 'discard-choice-draw'));
       if (choice) {
@@ -602,6 +606,23 @@ export function execute(input: State, action: Action, supplied: Partial<Limits> 
     if (active(input).some(o => o.card.legendary && active(input).some(other => other.instance !== o.instance && other.controller === o.controller && other.card.legendary && other.card.oracleId === o.card.oracleId)))
       throw new Rejection('Unknown', 'Initial legend-rule choice is unresolved.');
     let a: Ability, cost: string;
+    const finish = (done: World[]): Proof[] => done.map(w => {
+      const events = w.state.events.slice(start);
+      requireCheck(w.checks, 'Every consumed resource agrees with the evidence ledger', paymentLedgerAgrees(input, w.state));
+      if (w.checks.some(c => c.role === 'required' && c.result !== true)) throw new Rejection('Unknown', 'An unresolved mandatory predicate prevents certification.');
+      return { status: 'Verified', executable: 'now', action, checks: w.checks, prerequisites: [], participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
+    });
+    if (action.kind === 'play-land') {
+      requireCheck(checks, 'Playing a land is a main-phase special action with an empty stack', !!input.mainPhase && input.stackEmpty === true);
+      requireCheck(checks, 'You have not yet played a land this turn', !input.landDropUsed);
+      requireCheck(checks, 'The selected card is a land in your hand', source.zone === 'hand' && source.card.types.includes('Land'));
+      a = { id: `${source.card.key}:land-drop`, kind: 'activated', effects: [], evidence: { id: `${source.card.oracleId}:rule:land-drop`, oracleId: source.card.oracleId, line: -1, text: 'You may play one land from your hand during your main phase when the stack is empty.', kind: 'rules', rule: 'CR305.1;CR305.2' } };
+      const s = clone(input); s.landDropUsed = true;
+      const w: World = { state: s, bindings: {}, pending: [], copies: [], checks: [...checks], steps: 0, complete: true };
+      const entering = w.state.objects.find(o => o.instance === source.instance)!;
+      enter(w, entering, entering);
+      return finish(settle([w], limits));
+    }
     if (action.kind === 'cast') {
       const permission = source.card.abilities.find(a => a.permission === (action.flashback ? 'flashback' : 'discarded-this-turn'));
       requireCheck(checks, 'Only one graveyard casting permission is selected', !(action.mayhem && action.flashback));
@@ -721,12 +742,7 @@ export function execute(input: State, action: Action, supplied: Partial<Limits> 
         }
       }
     }
-    return done.map(w => {
-      const events = w.state.events.slice(start);
-      requireCheck(w.checks, 'Every consumed resource agrees with the evidence ledger', paymentLedgerAgrees(input, w.state));
-      if (w.checks.some(c => c.role === 'required' && c.result !== true)) throw new Rejection('Unknown', 'An unresolved mandatory predicate prevents certification.');
-      return { status: 'Verified', executable: 'now', action, checks: w.checks, prerequisites: [], participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
-    });
+    return finish(done);
   } catch (error) {
     if (!(error instanceof Rejection)) throw error;
     return [base(error.status, error.message)];
@@ -739,7 +755,7 @@ export function verifyClaim(proof: Proof, claim: { kind: Event['kind']; subject?
   return { status: count >= claim.minimum ? 'Verified' : 'Invalid', count, explanation: count >= claim.minimum ? 'Claim witnessed in this completed scoped sequence.' : 'The required event/payoff did not occur in this completed sequence; this is not a claim of global impossibility.' };
 }
 function stateKey(s: State): string {
-  return fingerprint({ objects: s.objects.map(o => [o.instance, o.incarnation, o.card.key, o.baseCard?.key, o.zone, o.owner, o.controller, o.token, o.ceased, o.restrictions, o.counters, o.tapped, o.ready, o.discardedTurn]), turn: s.turn, mainPhase: s.mainPhase, priority: s.priority, stackEmpty: s.stackEmpty, mana: s.mana, entry: s.entryCounters, payoff: s.payoff, life: s.life, opponent: s.opponentLife, library: s.library, libraryOrder: s.libraryOrder, hand: s.unknownHand });
+  return fingerprint({ objects: s.objects.map(o => [o.instance, o.incarnation, o.card.key, o.baseCard?.key, o.zone, o.owner, o.controller, o.token, o.ceased, o.restrictions, o.counters, o.tapped, o.ready, o.discardedTurn]), turn: s.turn, mainPhase: s.mainPhase, priority: s.priority, stackEmpty: s.stackEmpty, mana: s.mana, entry: s.entryCounters, payoff: s.payoff, life: s.life, opponent: s.opponentLife, library: s.library, libraryOrder: s.libraryOrder, hand: s.unknownHand, landDrop: !!s.landDropUsed });
 }
 export function discover(input: State, supplied: Partial<Limits> = {}): Discovery {
   const limits = { ...DEFAULT_LIMITS, ...supplied }, proofs: Proof[] = [], paths: Discovery['paths'] = [];
@@ -764,7 +780,10 @@ export function discover(input: State, supplied: Partial<Limits> = {}): Discover
         const allEvents = proof.terminal.events.slice(input.events.length);
         const combined: Proof = { ...proof, checks: [...item.checks, ...proof.checks], events: allEvents, participants: [...new Set(allEvents.flatMap(e => e.participants))].sort(), evidence: [...new Map(allEvents.flatMap(e => e.evidence).map(e => [e.id, e])).values()] };
         // Discover actual causal chains, not keywords or a count of unrelated actions.
-        const chained = allEvents.filter(e => ['cast', 'draw', 'counter', 'damage', 'move', 'copy', 'gain-life'].includes(e.kind) && e.parents.length && e.participants.length >= 2);
+        // An entry is a link only when another object's ability caused it (e.g. a trigger's token);
+        // a spell's own entry, where the source is the entering card itself, is not a chain by itself.
+        const causedByOther = (e: Event) => e.kind === 'enter' && !!e.source && e.source !== e.subject;
+        const chained = allEvents.filter(e => (['cast', 'draw', 'counter', 'damage', 'move', 'copy', 'gain-life'].includes(e.kind) || causedByOther(e)) && e.parents.length && e.participants.length >= 2);
         for (const event of chained) {
           const signature = fingerprint([event.kind, event.subject, event.ability, event.participants, event.note]);
           if (!signatures.has(signature) && proofs.length < limits.proofs) {
