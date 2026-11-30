@@ -46,3 +46,22 @@ Criteria from Management Directive 007 §5. Dispositions: **passed**, **failed**
 | **D. Size policy** (one limit for export and restore; UTF-8 bytes; export refuses when it cannot restore) | **passed, with limitation** | Unit: byte-measured limit, export refusal with no file, compact export accepted by restore. Measurements: `docs/BACKUP-SIZE-EVIDENCE.md`; largest supported tested 24,500 records (24.87 MiB). iPhone memory not measured. |
 | **E. Preview completeness** (file name, format and schema, quantities, empty-backup warning) | **passed** | Browser `an empty backup over a populated collection shows a prominent warning`; unit `preview completeness`. |
 | **E. Materially different populated replacement previewed accurately** | **passed** | Browser `a populated backup replacing a materially different populated collection is previewed accurately and restored`: preview record changes and deck changes asserted against the real state; post-restore state equals the exported file. |
+
+## Directive 009 final acceptance (after commits 23d0bf2 to ea63cad)
+
+| Item | Disposition | Evidence |
+|---|---|---|
+| Lifecycle: uncertain outcome locks the binder (no Replace, safeguard, export, clear, recalculation, file selection; dialog not dismissible) | **passed** | Browser `an unknown restore outcome locks the binder and never claims the data is intact` (forced write and read-back failure), 5 viewports. |
+| Lifecycle: no claim that data is intact unless established | **passed** | Same test asserts the dialog text contains neither "Nothing was changed" nor "intact". |
+| Lifecycle: missing record after populated preview is unknown, not unchanged | **passed** | Unit `a missing record after a populated preview is unknown`; empty preview remains not-committed. |
+| Size: 25 MiB retained; limitation communicated; replacement refused without a safeguard | **passed** | Restore UI text; `safeguard()` keeps replacement locked when the export is refused; unit export refusal. |
+| Size: owner-operated local check | **not performed by the assistant (owner action)** | `docs/OWNER-COLLECTION-SIZE-CHECK.md`. Release decision waits for the recorded result. |
+| ENG-017 created; large-backup memory in iPhone checklist | **passed** | `docs/ENG-017-LARGE-COLLECTION-BACKUP.md`; `docs/IPHONE-SMOKE-CHECKLIST.md`. |
+| Protection manifests pass (entries 1, 2, 4, 5 and 3) | **passed** | Unit and prototype: 1252 of 1252 (commits e601a23, ea63cad). |
+| Affected unit tests | **passed** | Unit suite 1252 of 1252 across unit and prototype. |
+| Affected browser tests (restore, management, storage recovery) | **passed** | 95 of 95 across five viewports. |
+| Lint, typecheck, production build | **passed** | Lint 0, tsc 0, build 0. |
+| Same-origin and historical-backup evidence | **reused** | Persistence and the backup format are unchanged in this increment (14 of 14, previous run). |
+| Physical iPhone and WebKit | **environmentally blocked** | Not run. Required before release. |
+
+Phase 1A is ready for final review, subject to the owner's size check and the iPhone checklist.
