@@ -2,7 +2,7 @@
 
 Durable record of approved requirements, audit status and engineering status. Future sessions must read this before planning work. Latest explicit management instructions override older entries.
 
-Last updated: 2026-11-29 (Phase 1A implementation, branch `claude/phase1a-backup-restore`).
+Last updated: 2026-11-30 (Management Directive 007, Phase 1A review and release preparation).
 
 ## 1. Approved product charter (summary of the engineering assignment)
 
@@ -25,14 +25,7 @@ Implementation authorization: product requirements only. Each change still needs
 
 ## 3. Independent audit register (AUD-001 to AUD-014)
 
-**Status: the register is not in the repository or its git history.** Searched the working tree and `git log --all -S "AUD-"`. Only the subject of AUD-001 is known, from management direction: *backup restoration pathway*.
-
-| ID | Subject | Status |
-|---|---|---|
-| AUD-001 | Complete JSON backup restoration pathway | **Confirmed** by source (Phase 0 §3). Addressed by Phase 1A on branch `claude/phase1a-backup-restore`, pending review. |
-| AUD-002 to AUD-014 | Unknown | **Cannot reconcile** until the register text is supplied. |
-
-Provisional audit score 68/100 is recorded from the charter; not independently verified here.
+Supplied by management in Directive 007 and recorded in full, with reconciliation evidence and dispositions, in **`docs/AUDIT-REGISTER.md`**. Summary: AUD-001 and AUD-008 fixed on the Phase 1A branch (pending review); AUD-004, AUD-009 and AUD-010 confirmed; AUD-002 and AUD-005 mitigated or partly confirmed; AUD-003 and AUD-013 partly confirmed; AUD-006, AUD-007, AUD-011 and AUD-012 not investigated; AUD-014 observed. The provisional audit score (68/100) is from the charter and is not independently verified.
 
 ## 4. Master development roadmap
 
@@ -50,10 +43,10 @@ Not authorized: production deployment, storage migration, scoring or weight chan
 
 ## 5. Current assignment and status
 
-- **Assignment:** Management Directive 006, Phase 1A (backup and restore).
-- **Branch:** `claude/phase1a-backup-restore` (created from audited baseline `2a665f0fe81d067d4e175ffd5e519d2f86efd25b`). Not pushed. No pull request.
+- **Assignment:** Management Directive 007 (Phase 1A review and release preparation), following Directive 006.
+- **Branch:** `claude/phase1a-backup-restore`, pushed to origin. Tip `af055f0` plus the lint-only evidence-script fix.
+- **Pull request:** draft against `main` requested (§10 below). Not merged.
 - **Merge and deploy:** not approved.
-- **Blocking decisions:** see §6.
 
 ## 6. Decisions and approvals outstanding
 
@@ -72,3 +65,25 @@ Not authorized: production deployment, storage migration, scoring or weight chan
 - Memory file (`PROJECT_MEMORY.md`) describes a previous worktree and branch that do not exist in this environment. Its test counts are historical and not reproduced.
 - Its statement that routine release approval was already given is superseded by the charter: no deployment without explicit authorization.
 - Earlier analysis noted that the experimental analyzer is gated off in production (`analyzerAvailable()` is false, all gates `pending`). That is consistent with the charter.
+
+## 9. Management Directive 007 (2026-11-30) — persisted
+
+- **Scope:** Phase 1A review and release preparation. Branch `claude/phase1a-backup-restore` may be pushed and a **draft** PR opened against `main`. **No merge.** Preserve commits `1afc7fc` and `9f0dd7f`.
+- **Protection hashes:** conditional approval for narrowly scoped refresh of explicitly authorized Phase 1A changes, after a full diff, per-entry original and proposed hashes, and an explanation. Submitted for review in `docs/PROTECTION-HASH-PROPOSAL-PHASE1A.md`. **Not applied.** Apply only in a separate commit after approval.
+- **Restoration acceptance:** `docs/ACCEPTANCE-MATRIX-PHASE1A.md` (16 criteria; none failed; caveats recorded).
+- **ENG-016 Corrupted Storage Recovery:** P0, separate from Phase 1A. Design proposal `docs/ENG-016-CORRUPTED-STORAGE-RECOVERY.md`. **No implementation** until the design is approved. Do not weaken normal state validation.
+- **Phase 1B (Accessibility Corrections):** preparation only, not started. `docs/PHASE1B-ACCESSIBILITY-PREP.md`. Contrast union (Phase 0 ∪ Phase 1A) is the Phase 0 set of 13 test-and-viewport failures; the Phase 1A set (8) is a strict subset. Preserve visual identity. Mechanism behind the darker observed foregrounds is not yet identified.
+- **Audit register:** `docs/AUDIT-REGISTER.md` reconciles AUD-001 to AUD-014 with dispositions and evidence (not all items investigated).
+- **Standing records to keep:** charter, PD-001 to PD-006 (below, §2), and this file.
+
+### Remaining blockers (Directive 007)
+
+1. Push and draft PR: see §10.
+2. Protection-hash approval (see above).
+3. ENG-016 design approval.
+4. WebKit and physical iPhone validation.
+5. Same-origin check uses a small synthetic collection (2 records, 1 deck); a larger collection has not been tested.
+
+## 10. Pull request status
+
+Branch `claude/phase1a-backup-restore` is pushed to origin. Opening a draft PR requires working GitHub API access. In this session `gh` reports an invalid token, and the built-in GitHub MCP tools have been retired. See the Phase 1A status update in chat for the exact blocker. The PR body must include the implementation summary, test results, acceptance criteria, known limitations and the protection-hash status, and the `1afc7fc` and `9f0dd7f` commits must be preserved.

@@ -1,0 +1,75 @@
+{
+  "origin": "http://127.0.0.1:4190",
+  "checks": [
+    {
+      "id": "original-seeded-state-stored",
+      "pass": true,
+      "detail": "2 records"
+    },
+    {
+      "id": "historical-backup-from-original",
+      "pass": true,
+      "detail": "applicationVersion=0.6.14 (original hardcoded value), formatVersion absent"
+    },
+    {
+      "id": "historical-backup-equals-stored-state",
+      "pass": true,
+      "detail": "backup collection equals stored state excluding revision"
+    },
+    {
+      "id": "update-stored-state-identical",
+      "pass": true,
+      "detail": "authoritative record byte-equal after update"
+    },
+    {
+      "id": "update-decks-and-assignments-preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "update-candidates-and-corrections-preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "update-sentinels-unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "update-app-opens",
+      "pass": true,
+      "detail": "2 tiles rendered"
+    },
+    {
+      "id": "historical-restore-strict-equality",
+      "pass": true,
+      "detail": "restored authoritative state equals the original-build backup excluding revision"
+    },
+    {
+      "id": "historical-restore-revision-once",
+      "pass": true,
+      "detail": "1 -> 2"
+    },
+    {
+      "id": "rollback-stored-state-identical",
+      "pass": true,
+      "detail": "restored state read unchanged by original build"
+    },
+    {
+      "id": "rollback-decks-assignments-candidates-preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback-sentinels-unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "rollback-app-opens",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

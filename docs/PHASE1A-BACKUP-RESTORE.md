@@ -107,3 +107,28 @@ Count change: unit + prototype is now 1,204 tests (1,016 + 188), with 1,201 pass
 ## 8. Recovery
 
 See `docs/RESTORE-RECOVERY.md`.
+
+## 9. Management Directive 007 addendum (2026-11-30)
+
+Changes since the original Phase 1A report:
+
+- **Backup safeguard acknowledgment.** Replacement now also requires ticking "I have saved the downloaded file." A download alone is not proof of retention, so the UI no longer implies one.
+- **Explicit completion.** Success shows a "Backup restored" summary with record and deck counts. The reload happens only when the user chooses "Show my restored binder". The earlier automatic reload is removed.
+- **Single-flight confirmation.** A second confirmation click cannot start another transaction in the UI.
+- **Failure-handling tests** added: unit `collectionRestoreFailures.test.ts` (13) and browser cancel, acknowledgment gate, offline restore and double confirmation (×5 viewports).
+- **Same-origin and historical evidence.** Driver `tests/evidence/sameOriginUpdate.mjs`, 14/14 checks, archived in `docs/evidence/phase1a/`. Includes restoring a real backup from the original `2a665f0` build with strict equality, and rollback preservation.
+- **Protection hashes.** Proposal only, not applied: `docs/PROTECTION-HASH-PROPOSAL-PHASE1A.md`. Original manifests archived in `docs/protection-baseline/2a665f0/`.
+- **Other Directive 007 deliverables:** `docs/ACCEPTANCE-MATRIX-PHASE1A.md`, `docs/ENG-016-CORRUPTED-STORAGE-RECOVERY.md` (design proposal), `docs/AUDIT-REGISTER.md`, `docs/PHASE1B-ACCESSIBILITY-PREP.md`, `docs/MANAGEMENT-RECORD.md` (updated).
+
+Final validation on the settled tree (commit `af055f0` plus the lint-only evidence-script fix):
+
+| Check | Result |
+|---|---|
+| Lint (`eslint .`) | Pass |
+| Typecheck (`tsc -b`) | Pass |
+| Build | Pass |
+| Unit | 1028 passed / 1 failed (1029). The failure is the protection check (experimentalAnalyzer baseline). |
+| Prototype | 186 passed / 2 failed (188). Both failures are protection checks. |
+| Browser full suite | 597 passed / 23 failed / 15 skipped (635). The 23: 10 environmental (`PRE_ANALYZER_DIST`), 5 Brew Lab target mismatch, 8 contrast (a subset of the Phase 0 set). Restore tests: 30 of 30 passing. |
+
+Protection checks fail until management approves the five-entry refresh. The refresh was not applied.
