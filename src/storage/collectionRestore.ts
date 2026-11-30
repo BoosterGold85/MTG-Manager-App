@@ -1,17 +1,24 @@
 import { validateState } from "./collectionRepository";
-import { BACKUP_FORMAT_VERSION } from "./collectionManagement";
+import { BACKUP_FORMAT_VERSION, BACKUP_SIZE_LIMIT_BYTES, utf8ByteLength } from "./collectionManagement";
 import type { CollectionRepository, CollectionState } from "../models/collection";
 
 // Restore reuses the authoritative IndexedDB record and its validation. It never changes the schema:
-// a backup is a full CollectionState, and it is accepted only when validateState accepts it unchanged.
+// a backup is a full CollectionState, accepted only when validateState accepts it and the shape checks below pass.
 export const BACKUP_APPLICATION = "MTG Manager";
-export const MAX_BACKUP_BYTES = 25 * 1024 * 1024;
+
+export { BACKUP_SIZE_LIMIT_BYTES, utf8ByteLength };
+export const MAX_BACKUP_BYTES = BACKUP_SIZE_LIMIT_BYTES;
+
+// Format versions this build can read. A missing formatVersion is the historical 0.6.x envelope (format 1).
+export const SUPPORTED_FORMAT_VERSIONS: readonly number[] = [1, BACKUP_FORMAT_VERSION];
+
 
 export interface ParsedBackup {
   state: CollectionState;
   applicationVersion: string;
   exportedAt: string;
   formatVersion: number;
+  schemaVersion: number;
 }
 
 export interface BackupSummary {
@@ -37,47 +44,114 @@ export interface DeckChange {
   status: "added" | "replaced" | "removed";
 }
 
+export interface RecordChanges {
+  added: number;
+  removed: number;
+  quantityChanged: number;
+  unchanged: number;
+}
+
 export interface RestorePreview {
+  fileName: string;
   currentRevision: number;
   current: BackupSummary;
   incoming: BackupSummary;
   deckChanges: DeckChange[];
+  records: RecordChanges;
   exportedAt: string;
   applicationVersion: string;
+  formatVersion: number;
+  schemaVersion: number;
+  // True when the backup contains nothing but would replace data that is present now.
+  replacesPopulated: boolean;
+  sizeBytes: number;
 }
 
-const emptySummary = (): BackupSummary => ({
-  revision: 0, records: 0, physicalCards: 0, assigned: 0, unassigned: 0, metadataCards: 0, decks: 0,
-  deckEntries: 0, commanders: 0, deckAssignments: 0, savedCandidates: 0, deckIntents: 0,
-  tagCorrections: 0, autoAnalyses: 0,
-});
+const COLORS = ["W", "U", "B", "R", "G"];
+const FINISHES = ["nonfoil", "foil", "etched"];
 
 const fail = (message: string): never => {
   throw new Error(message);
 };
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
+
+// Field-type checks that validateState does not perform. Only fields whose types are known from the data model
+// are checked. Optional historical fields are type-checked only when present, so older saved states still restore.
+// Allocation relationships (assigned versus owned, deck references) are NOT checked here: validateState owns them,
+// and intentionally supported allocation conflicts remain valid.
+export function validateBackupShape(state: CollectionState): void {
+  const bad = (where: string): never => fail(`This backup failed integrity checks: ${where} has an invalid field. Nothing was restored.`);
+  if (!isObject(state.metadata)) bad("card metadata");
+  for (const [key, card] of Object.entries(state.metadata)) {
+    if (!isObject(card)) bad(`card metadata ${key}`);
+    const c = card as Record<string, unknown>;
+    if (typeof c.name !== "string" || !c.name.trim()) bad(`card metadata ${key} name`);
+    if (typeof c.typeLine !== "string") bad(`card metadata ${key} type line`);
+    if (!Array.isArray(c.colorIdentity) || c.colorIdentity.some(color => !COLORS.includes(color as string)))
+      bad(`card metadata ${key} colour identity`);
+    if (c.oracleId !== undefined && typeof c.oracleId !== "string") bad(`card metadata ${key} oracle id`);
+    if (c.aliases !== undefined && (!Array.isArray(c.aliases) || c.aliases.some(a => typeof a !== "string")))
+      bad(`card metadata ${key} aliases`);
+    if (c.layout !== undefined && typeof c.layout !== "string") bad(`card metadata ${key} layout`);
+  }
+  if (!isObject(state.nameMatches) || Object.values(state.nameMatches).some(v => typeof v !== "string")) bad("name matches");
+  if (!Array.isArray(state.unresolved)) bad("unresolved rows");
+  for (const item of state.items) {
+    const record = item as unknown as Record<string, unknown>;
+    if (typeof item.id !== "string" || !item.id) bad("collection record identifier");
+    if (typeof item.scryfallId !== "string" || !item.scryfallId) bad("collection record card reference");
+    if (typeof item.setCode !== "string") bad(`collection record ${item.id} set code`);
+    if (typeof item.collectorNumber !== "string") bad(`collection record ${item.id} collector number`);
+    if (!FINISHES.includes(item.finish)) bad(`collection record ${item.id} finish`);
+    for (const field of ["language", "condition", "binderName", "binderType"]) {
+      if (record[field] !== undefined && typeof record[field] !== "string") bad(`collection record ${item.id} ${field}`);
+    }
+    if (!item.sourceRows.every(row => isObject(row) && Object.values(row).every(v => typeof v === "string")))
+      bad(`collection record ${item.id} source rows`);
+  }
+  for (const deck of state.decks || []) {
+    if (typeof deck.name !== "string") bad(`deck ${deck.id} name`);
+    for (const commander of deck.commanders) {
+      if (typeof commander.cardIdentity !== "string" || typeof commander.scryfallId !== "string" || typeof commander.name !== "string")
+        bad(`deck ${deck.id} commander`);
+    }
+    for (const assignment of deck.assignments) {
+      if (typeof assignment.itemId !== "string") bad(`deck ${deck.id} assignment reference`);
+    }
+    for (const entry of deck.entries || []) {
+      if (typeof entry.name !== "string" || typeof entry.cardIdentity !== "string" || typeof entry.scryfallId !== "string")
+        bad(`deck ${deck.id} decklist entry ${entry.id}`);
+    }
+  }
+}
+
 // Parses and validates a backup file. Nothing is written here; any failure leaves stored data untouched.
 export function parseBackup(text: string): ParsedBackup {
-  if (text.length > MAX_BACKUP_BYTES) throw new Error("This backup is larger than 25 MB and cannot be restored.");
+  if (utf8ByteLength(text) > BACKUP_SIZE_LIMIT_BYTES)
+    throw new Error("This backup is larger than the 25 MB limit, so it cannot be restored. Nothing was changed.");
   let envelope: unknown;
   try {
     envelope = JSON.parse(text);
   } catch {
     throw new Error("This file is not a valid MTG Manager backup. Choose the .json file from Export Backup.");
   }
-  const data = envelope as Record<string, unknown> | null;
-  if (!data || typeof data !== "object" || Array.isArray(data) || data.application !== BACKUP_APPLICATION)
+  if (!isObject(envelope) || envelope.application !== BACKUP_APPLICATION)
     throw new Error("This file is not an MTG Manager backup. Nothing was restored.");
-  const formatVersion = data.formatVersion === undefined ? 1 : data.formatVersion;
-  if (typeof formatVersion !== "number" || formatVersion > BACKUP_FORMAT_VERSION)
+  // Historical envelopes have no formatVersion. Otherwise only the exact supported integers are accepted.
+  const formatVersion = envelope.formatVersion === undefined ? 1 : envelope.formatVersion;
+  if (typeof formatVersion === "number" && Number.isInteger(formatVersion) && formatVersion > BACKUP_FORMAT_VERSION)
     throw new Error("This backup was made by a newer version of MTG Manager. Update the app, then restore it. Nothing was restored.");
-  if (data.schemaVersion !== 1)
+  if (typeof formatVersion !== "number" || !SUPPORTED_FORMAT_VERSIONS.includes(formatVersion))
+    throw new Error("This backup has an unsupported format version. Nothing was restored.");
+  if (envelope.schemaVersion !== 1)
     throw new Error("This backup uses a data format this version cannot read. Nothing was restored.");
-  if (!data.collection || typeof data.collection !== "object" || Array.isArray(data.collection))
-    throw new Error("This backup has no collection data. Nothing was restored.");
+  if (!isObject(envelope.collection)) throw new Error("This backup has no collection data. Nothing was restored.");
   let state: CollectionState;
   try {
-    state = validateState(data.collection);
+    state = validateState(envelope.collection);
+    validateBackupShape(state);
   } catch (error) {
     throw new Error(
       `This backup failed integrity checks and was not restored. ${error instanceof Error ? error.message : ""}`.trim(),
@@ -85,16 +159,21 @@ export function parseBackup(text: string): ParsedBackup {
   }
   return {
     state,
-    applicationVersion: typeof data.applicationVersion === "string" ? data.applicationVersion : "unknown",
-    exportedAt: typeof data.exportedAt === "string" ? data.exportedAt : "",
-    formatVersion: formatVersion as number,
+    applicationVersion: typeof envelope.applicationVersion === "string" ? envelope.applicationVersion : "unknown",
+    exportedAt: typeof envelope.exportedAt === "string" ? envelope.exportedAt : "",
+    formatVersion,
+    schemaVersion: 1,
   };
 }
 
 export function summarizeState(state: CollectionState | null): BackupSummary {
-  if (!state) return emptySummary();
+  const summary: BackupSummary = {
+    revision: 0, records: 0, physicalCards: 0, assigned: 0, unassigned: 0, metadataCards: 0, decks: 0,
+    deckEntries: 0, commanders: 0, deckAssignments: 0, savedCandidates: 0, deckIntents: 0,
+    tagCorrections: 0, autoAnalyses: 0,
+  };
+  if (!state) return summary;
   const decks = state.decks || [];
-  const summary = emptySummary();
   summary.revision = state.revision;
   summary.records = state.items.length;
   for (const item of state.items) {
@@ -116,8 +195,24 @@ export function summarizeState(state: CollectionState | null): BackupSummary {
   return summary;
 }
 
+// Record-level differences, matched by identity of the collection record (set, number, finish, language,
+// condition and binder). Quantities are compared for records present on both sides.
+export function recordChanges(current: CollectionState | null, incoming: CollectionState): RecordChanges {
+  const key = (item: CollectionState["items"][number]) => [item.scryfallId, item.setCode, item.collectorNumber, item.finish, item.language, item.condition, item.binderName, item.binderType].join("|");
+  const now = new Map((current?.items || []).map(item => [key(item), item.quantityOwned]));
+  const next = new Map(incoming.items.map(item => [key(item), item.quantityOwned]));
+  const changes: RecordChanges = { added: 0, removed: 0, quantityChanged: 0, unchanged: 0 };
+  for (const [k, quantity] of next) {
+    if (!now.has(k)) changes.added += 1;
+    else if (now.get(k) !== quantity) changes.quantityChanged += 1;
+    else changes.unchanged += 1;
+  }
+  for (const k of now.keys()) if (!next.has(k)) changes.removed += 1;
+  return changes;
+}
+
 // Compares what is stored now with what the backup would replace. Decks are matched by stable id.
-export function restorePreview(current: CollectionState | null, incoming: ParsedBackup): RestorePreview {
+export function restorePreview(current: CollectionState | null, incoming: ParsedBackup, fileName = "", sizeBytes = 0): RestorePreview {
   const currentDecks = new Map((current?.decks || []).map(deck => [deck.id, deck]));
   const incomingDecks = new Map((incoming.state.decks || []).map(deck => [deck.id, deck]));
   const deckChanges: DeckChange[] = [];
@@ -127,13 +222,21 @@ export function restorePreview(current: CollectionState | null, incoming: Parsed
   for (const [id, deck] of currentDecks) {
     if (!incomingDecks.has(id)) deckChanges.push({ id, name: deck.name, status: "removed" });
   }
+  const currentSummary = summarizeState(current);
+  const incomingSummary = summarizeState(incoming.state);
   return {
+    fileName,
     currentRevision: current?.revision ?? 0,
-    current: summarizeState(current),
-    incoming: summarizeState(incoming.state),
+    current: currentSummary,
+    incoming: incomingSummary,
     deckChanges,
+    records: recordChanges(current, incoming.state),
     exportedAt: incoming.exportedAt,
     applicationVersion: incoming.applicationVersion,
+    formatVersion: incoming.formatVersion,
+    schemaVersion: incoming.schemaVersion,
+    replacesPopulated: currentSummary.records > 0 || currentSummary.decks > 0,
+    sizeBytes,
   };
 }
 
@@ -157,3 +260,23 @@ export async function restoreBackup(repository: CollectionRepository, request: R
   await repository.save(next, request.expectedRevision);
   return next;
 }
+
+// After a restore request fails, the outcome may be uncertain (the write could have committed before the error
+// surfaced). Reads the store back to decide what the user can be told.
+export async function restoreOutcome(
+  repository: CollectionRepository,
+  expectedRevision: number,
+  restored: CollectionState,
+): Promise<"committed" | "not-committed" | "unknown"> {
+  try {
+    const stored = await repository.load();
+    if (!stored) return "not-committed";
+    if (stored.revision === expectedRevision + 1 && JSON.stringify({ ...stored, revision: 0 }) === JSON.stringify({ ...restored, revision: 0 }))
+      return "committed";
+    if (stored.revision === expectedRevision) return "not-committed";
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+

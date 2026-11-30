@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Dialog } from './Dialog';
 import { collectionRepository } from '../storage/collectionRepository';
-import { collectionBackup, collectionStats } from '../storage/collectionManagement';
-import { parseBackup, restoreBackup, restorePreview, MAX_BACKUP_BYTES } from '../storage/collectionRestore';
+import { collectionBackup, collectionStats, BACKUP_SIZE_LIMIT_BYTES } from '../storage/collectionManagement';
+import { parseBackup, restoreBackup, restoreOutcome, restorePreview } from '../storage/collectionRestore';
 import type { ParsedBackup, RestorePreview } from '../storage/collectionRestore';
 import type { CollectionState } from '../models/collection';
 
@@ -19,9 +19,9 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   const [safeguardRevision, setSafeguardRevision] = useState<number | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [savedAcknowledged, setSavedAcknowledged] = useState(false);
+  // Set once a restoration has committed. The dialog then stays locked until the user reloads.
   const [restored, setRestored] = useState<CollectionState | null>(null);
-  const [status, setStatus] = useState('');
-  // Single-flight guard: a second confirmation click cannot start another transaction.
+  // Single-flight guard: a second confirmation cannot start another transaction.
   const replacing = useRef(false);
 
   // Downloads a complete backup and returns the revision it captured.
@@ -41,20 +41,27 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   async function backup() {
     setBusy(true); setError('');
     try { await downloadBackup(); }
-    catch { setError('Could not export your backup. Allow downloads and site storage, then try again.'); }
+    catch (caught) {
+      setError(caught instanceof Error && caught.name === 'BackupTooLargeError'
+        ? caught.message
+        : 'Could not export your backup. Allow downloads and site storage, then try again.');
+    }
     finally { setBusy(false); }
   }
 
   async function chooseBackup(file: File | undefined) {
     if (!file) return;
-    setError(''); setStatus(''); setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
-    if (file.size > MAX_BACKUP_BYTES) { setError('This backup is larger than 25 MB and cannot be restored. Nothing was changed.'); return; }
+    setError(''); setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
+    if (file.size > BACKUP_SIZE_LIMIT_BYTES) {
+      setError('This backup is larger than the 25 MB limit, so it cannot be restored. Nothing was changed.');
+      return;
+    }
     setBusy(true);
     try {
-      const backupFile = parseBackup(await file.text());
+      const parsed = parseBackup(await file.text());
       // Preview against a fresh read so the expected revision is the one actually stored now.
       const current = await collectionRepository.load();
-      setRestore({ backup: backupFile, preview: restorePreview(current, backupFile) });
+      setRestore({ backup: parsed, preview: restorePreview(current, parsed, file.name, file.size) });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'This backup could not be read. Nothing was changed.');
     } finally { setBusy(false); }
@@ -62,8 +69,15 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
 
   async function safeguard() {
     setBusy(true); setError('');
+    // Each safeguard is a new file: any earlier acknowledgment no longer applies to it.
+    setSavedAcknowledged(false);
+    setSafeguardRevision(null);
     try { setSafeguardRevision(await downloadBackup()); }
-    catch { setError('Could not save the pre-restore backup, so nothing was restored. Allow downloads and try again.'); }
+    catch (caught) {
+      setError(caught instanceof Error && caught.name === 'BackupTooLargeError'
+        ? `${caught.message} Replacement is locked until a safeguard can be saved.`
+        : 'Could not save the pre-restore backup, so nothing was restored. Allow downloads and try again.');
+    }
     finally { setBusy(false); }
   }
 
@@ -71,23 +85,34 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     if (!restore || replacing.current) return;
     replacing.current = true;
     setBusy(true); setError('');
+    const expectedRevision = restore.preview.currentRevision;
     try {
       const next = await restoreBackup(collectionRepository, {
-        backup: restore.backup, expectedRevision: restore.preview.currentRevision,
-        safeguardRevision, confirmed,
+        backup: restore.backup, expectedRevision, safeguardRevision, confirmed,
       });
       setRestored(next);
       setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Restore failed. Nothing was changed. Reload and try again.');
+      // The write may have committed before the error surfaced. Read the store back before reporting.
+      const reported = caught instanceof Error ? caught.message : 'Restore failed.';
+      const candidate = restore.backup.state;
+      const outcome = await restoreOutcome(collectionRepository, expectedRevision, { ...candidate, revision: expectedRevision + 1 });
+      if (outcome === 'committed') {
+        setRestored({ ...candidate, revision: expectedRevision + 1 });
+        setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
+      } else if (outcome === 'not-committed') {
+        setError(`${reported} Nothing was changed.`);
+      } else {
+        setError(`${reported} The result could not be confirmed. Reload the page before doing anything else, and check your binder.`);
+      }
     } finally { replacing.current = false; setBusy(false); }
   }
 
   const preview = restore?.preview;
-  // Downloading is not proof of retention, so the user must also acknowledge saving the file.
+  const locked = busy || !!restored;
   const canReplace = !!restore && safeguardRevision !== null && safeguardRevision === restore.preview.currentRevision && savedAcknowledged && confirmed && !busy;
 
-  return <Dialog titleId="manage-title" onClose={onClose} className="management-dialog">
+  return <Dialog titleId="manage-title" onClose={onClose} closeDisabled={locked} className="management-dialog">
     <p className="eyebrow">YOUR LOCAL BINDER</p><h2 id="manage-title">Manage Collection</h2>
     <dl className="management-stats">
       <div><dt>Unique records</dt><dd>{stats.records.toLocaleString()}</dd></div>
@@ -100,31 +125,37 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     {!state && <p>The sample binder is a demo, not your stored collection.</p>}
     <p>Last successful import: {state?.lastImport ? <><time dateTime={state.lastImport.importedAt}>{new Date(state.lastImport.importedAt).toLocaleString()}</time> · {state.lastImport.filename}</> : 'No successful import yet'}</p>
     {error && <p role="alert">{error}</p>}
-    {status && <p role="status">{status}</p>}
-    {restored && <section className="restore-complete" aria-labelledby="restore-done-title" role="status">
-      <h3 id="restore-done-title">Backup restored</h3>
-      <p>This device now holds {restored.items.length.toLocaleString()} collection records and {(restored.decks || []).length.toLocaleString()} decks from the backup.</p>
-      <p>Your decks, ownership assignments, tag corrections and saved candidates were restored exactly as saved in the backup.</p>
-      <button className="primary-button" onClick={() => window.location.reload()}>Show my restored binder</button>
-    </section>}
-    <button className="primary-button" disabled={busy} onClick={backup}>{busy ? 'Exporting…' : 'Export Backup'}</button>
+    <button className="primary-button" disabled={locked} onClick={backup}>{busy ? 'Working…' : 'Export Backup'}</button>
+    <p className="restore-limit">Backups up to 25 MB can be exported and restored. Larger collections cannot be exported as a restorable backup yet.</p>
 
-    <section className="restore-control" aria-labelledby="restore-title">
+    {restored ? <section className="restore-complete" aria-labelledby="restore-done-title" role="status">
+      <h3 id="restore-done-title">Backup restored</h3>
+      <p>This device now holds {restored.items.length.toLocaleString()} collection records and {(restored.decks || []).length.toLocaleString()} decks from the backup. The restore is saved.</p>
+      <p>Decks, ownership assignments, tag corrections and saved candidates were restored exactly as saved in the backup.</p>
+      <p>Reload to show the restored binder. The dialog stays open until you do, so no other changes can be made on stale data.</p>
+      <button className="primary-button" onClick={() => window.location.reload()}>Show my restored binder</button>
+    </section> : <section className="restore-control" aria-labelledby="restore-title">
       <h3 id="restore-title">Restore from backup</h3>
       <p>Restoring replaces everything saved on this device: collection, decks, ownership assignments, tag corrections and saved candidates.</p>
       <label className="restore-file">
         <span>Choose a backup file (.json)</span>
-        <input type="file" accept=".json,application/json" aria-label="Backup file" disabled={busy}
+        <input type="file" accept=".json,application/json" aria-label="Backup file" disabled={locked}
           onChange={event => { void chooseBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
       </label>
       {preview && restore && <div className="restore-preview">
         <h4>Preview</h4>
+        <p><strong>File:</strong> {preview.fileName || 'unnamed file'} · {(preview.sizeBytes / 1048576).toFixed(2)} MB</p>
+        <p><strong>Backup:</strong> MTG Manager {preview.applicationVersion} · format {preview.formatVersion} · data schema {preview.schemaVersion} · exported {preview.exportedAt ? new Date(preview.exportedAt).toLocaleString() : 'at an unknown time'}</p>
+        {preview.incoming.records === 0 && preview.replacesPopulated && <div className="restore-warning" role="alert">
+          <strong>This backup is empty.</strong> Replacing will remove all {preview.current.records.toLocaleString()} collection records and {preview.current.decks.toLocaleString()} decks currently on this device.
+        </div>}
         <table>
           <thead><tr><th scope="col">Saved data</th><th scope="col">On this device</th><th scope="col">In backup</th></tr></thead>
           <tbody>
             <tr><th scope="row">Collection records</th><td>{preview.current.records}</td><td>{preview.incoming.records}</td></tr>
-            <tr><th scope="row">Physical cards</th><td>{preview.current.physicalCards}</td><td>{preview.incoming.physicalCards}</td></tr>
+            <tr><th scope="row">Physical cards (owned)</th><td>{preview.current.physicalCards}</td><td>{preview.incoming.physicalCards}</td></tr>
             <tr><th scope="row">Assigned copies</th><td>{preview.current.assigned}</td><td>{preview.incoming.assigned}</td></tr>
+            <tr><th scope="row">Unassigned copies</th><td>{preview.current.unassigned}</td><td>{preview.incoming.unassigned}</td></tr>
             <tr><th scope="row">Decks</th><td>{preview.current.decks}</td><td>{preview.incoming.decks}</td></tr>
             <tr><th scope="row">Decklist entries</th><td>{preview.current.deckEntries}</td><td>{preview.incoming.deckEntries}</td></tr>
             <tr><th scope="row">Deck assignments</th><td>{preview.current.deckAssignments}</td><td>{preview.incoming.deckAssignments}</td></tr>
@@ -133,29 +164,29 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
             <tr><th scope="row">Tag corrections</th><td>{preview.current.tagCorrections}</td><td>{preview.incoming.tagCorrections}</td></tr>
           </tbody>
         </table>
+        <p><strong>Record changes:</strong> {preview.records.added} added · {preview.records.removed} removed · {preview.records.quantityChanged} quantity changed · {preview.records.unchanged} unchanged.</p>
         {preview.deckChanges.length > 0 && <ul aria-label="Deck changes">
           {preview.deckChanges.map(change => <li key={`${change.status}:${change.id}`}>{change.name}: {change.status === 'added' ? 'added from backup' : change.status === 'replaced' ? 'replaced by backup version' : 'removed (not in backup)'}</li>)}
         </ul>}
-        <p>Backup made {preview.exportedAt ? new Date(preview.exportedAt).toLocaleString() : 'at an unknown time'} by MTG Manager {preview.applicationVersion}.</p>
         <p><strong>Step 1.</strong> Download a pre-restore backup of what is on this device now. Restore stays locked until you do.</p>
-        <button className="management-button" disabled={busy} onClick={safeguard}>
+        <button className="management-button" disabled={locked} onClick={safeguard}>
           {safeguardRevision === null ? 'Download current backup first' : 'Download again'}
         </button>
         {safeguardRevision !== null && safeguardRevision !== preview.currentRevision && <p role="alert">Your collection changed after this preview. Choose the backup file again.</p>}
         <label className="restore-confirm">
-          <input type="checkbox" checked={savedAcknowledged} disabled={busy || safeguardRevision === null} onChange={event => setSavedAcknowledged(event.currentTarget.checked)} />
+          <input type="checkbox" checked={savedAcknowledged} disabled={locked || safeguardRevision === null} onChange={event => setSavedAcknowledged(event.currentTarget.checked)} />
           <span>I have saved the downloaded file somewhere I can find it.</span>
         </label>
         <p><strong>Step 2.</strong> Confirm the replacement.</p>
         <label className="restore-confirm">
-          <input type="checkbox" checked={confirmed} disabled={busy} onChange={event => setConfirmed(event.currentTarget.checked)} />
+          <input type="checkbox" checked={confirmed} disabled={locked} onChange={event => setConfirmed(event.currentTarget.checked)} />
           <span>I understand this replaces my current data on this device.</span>
         </label>
         <button className="danger-button" disabled={!canReplace} onClick={replace}>Replace with backup</button>
       </div>}
-    </section>
+    </section>}
 
-    {onRecalculate && <div className="retag-control"><button className="management-button" disabled={tagging || !state?.items.length} onClick={onRecalculate}>Recalculate Auto-Tags</button>{tagStatus && <p role="status">{tagStatus}</p>}</div>}
-    <div className="danger-zone"><button className="danger-button" disabled={!state || tagging} onClick={onClear}>Clear Collection</button></div>
+    {onRecalculate && <div className="retag-control"><button className="management-button" disabled={locked || tagging || !state?.items.length} onClick={onRecalculate}>Recalculate Auto-Tags</button>{tagStatus && <p role="status">{tagStatus}</p>}</div>}
+    <div className="danger-zone"><button className="danger-button" disabled={!state || locked || tagging} onClick={onClear}>Clear Collection</button></div>
   </Dialog>;
 }

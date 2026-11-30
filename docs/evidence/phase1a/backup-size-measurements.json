@@ -1,0 +1,102 @@
+{
+  "measuredAt": "2026-11-30T15:56:36.054Z",
+  "node": "v22.23.5",
+  "results": [
+    {
+      "records": 1000,
+      "exportFormat": "compact",
+      "utf8Bytes": 1047000,
+      "exportMiB": 1,
+      "prettyMiBForComparison": 1.58,
+      "utf16Length": 1035000,
+      "restorable": true,
+      "parseValidateMs": 8,
+      "nodeHeapDeltaMB": 3,
+      "error": ""
+    },
+    {
+      "records": 5000,
+      "exportFormat": "compact",
+      "utf8Bytes": 5280330,
+      "exportMiB": 5.04,
+      "prettyMiBForComparison": 7.96,
+      "utf16Length": 5220330,
+      "restorable": true,
+      "parseValidateMs": 35,
+      "nodeHeapDeltaMB": 15,
+      "error": ""
+    },
+    {
+      "records": 10000,
+      "exportFormat": "compact",
+      "utf8Bytes": 10572204,
+      "exportMiB": 10.08,
+      "prettyMiBForComparison": 15.93,
+      "utf16Length": 10452204,
+      "restorable": true,
+      "parseValidateMs": 82,
+      "nodeHeapDeltaMB": 31,
+      "error": ""
+    },
+    {
+      "records": 20000,
+      "exportFormat": "compact",
+      "utf8Bytes": 21265534,
+      "exportMiB": 20.28,
+      "prettyMiBForComparison": 31.97,
+      "utf16Length": 21025534,
+      "restorable": true,
+      "parseValidateMs": 169,
+      "nodeHeapDeltaMB": 46,
+      "error": ""
+    },
+    {
+      "records": 24000,
+      "exportFormat": "compact",
+      "utf8Bytes": 25542868,
+      "exportMiB": 24.36,
+      "prettyMiBForComparison": 38.39,
+      "utf16Length": 25254868,
+      "restorable": true,
+      "parseValidateMs": 291,
+      "nodeHeapDeltaMB": 51,
+      "error": ""
+    },
+    {
+      "records": 24500,
+      "exportFormat": "compact",
+      "utf8Bytes": 26077534,
+      "exportMiB": 24.87,
+      "prettyMiBForComparison": 39.19,
+      "utf16Length": 25783534,
+      "restorable": true,
+      "parseValidateMs": 187,
+      "nodeHeapDeltaMB": 59,
+      "error": ""
+    },
+    {
+      "records": 25000,
+      "exportFormat": "compact",
+      "utf8Bytes": 26612204,
+      "exportMiB": 25.38,
+      "prettyMiBForComparison": 39.99,
+      "utf16Length": 26312204,
+      "restorable": false,
+      "parseValidateMs": 25,
+      "nodeHeapDeltaMB": 0,
+      "error": "This backup is larger than the 25 MB limit, so it cannot be restored. Nothing was changed."
+    },
+    {
+      "records": 26000,
+      "exportFormat": "compact",
+      "utf8Bytes": 27681534,
+      "exportMiB": 26.4,
+      "prettyMiBForComparison": 41.6,
+      "utf16Length": 27369534,
+      "restorable": false,
+      "parseValidateMs": 38,
+      "nodeHeapDeltaMB": 0,
+      "error": "This backup is larger than the 25 MB limit, so it cannot be restored. Nothing was changed."
+    }
+  ]
+}

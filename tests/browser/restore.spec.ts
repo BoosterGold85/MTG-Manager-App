@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { readState, writeState } from "./workspaceHelpers";
 import { legacyFixture } from "../legacyFixture";
 import { emptyCollection } from "../../src/models/collection";
+import type { CollectionState } from "../../src/models/collection";
 
 // Synthetic collection only: every write happens in this isolated browser context.
 async function openManage(page: Page) {
@@ -207,4 +208,135 @@ test("offline restore succeeds and a double confirmation produces exactly one re
   expect(restored.revision).toBe(revisionBefore + 1);
   expect(restored.items).toEqual(state.items);
   expect(restored.decks![0].savedCandidates).toEqual(state.decks![0].savedCandidates);
+});
+
+// Synthetic, materially different populated collection: one record with a different quantity, no decks.
+function materiallyDifferent(source: ReturnType<typeof richSyntheticState>) {
+  const first = source.items[0];
+  return {
+    ...emptyCollection(),
+    revision: 1,
+    items: [{ ...first, quantityOwned: first.quantityOwned + 3, quantityAssigned: 0, quantityUnassigned: first.quantityOwned + 3 }],
+    metadata: { [first.scryfallId]: source.metadata[first.scryfallId] },
+    lastImport: source.lastImport,
+  };
+}
+
+async function restoreFrom(page: Page, path: string) {
+  await page.getByLabel("Backup file").setInputFiles(path);
+  await expect(page.getByRole("heading", { name: "Preview", exact: true })).toBeVisible();
+}
+
+test("a populated backup replacing a materially different populated collection is previewed accurately and restored", async ({ page }, info) => {
+  const current = richSyntheticState();
+  const incoming = materiallyDifferent(current);
+  await page.goto("/");
+  await writeState(page, incoming);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("different-populated.json");
+  const exported = await exportBackup(page);
+  writeFileSync(backupPath, exported);
+  // The app auto-tags collections on load, so the exported file is the authority, not the synthetic source.
+  const fileCollection = JSON.parse(exported).collection as CollectionState;
+
+  await page.reload();
+  await writeState(page, current);
+  await page.reload();
+  await openManage(page);
+  await restoreFrom(page, backupPath);
+
+  // The preview must match the real counts of both sides and name the file.
+  await expect(page.getByText("different-populated.json")).toBeVisible();
+  await expect(page.getByText(`${current.items.length} records`, { exact: false }).first()).toBeVisible();
+  const expectedRemoved = current.items.length - 1;
+  await expect(page.getByText(`0 added · ${expectedRemoved} removed · 1 quantity changed · 0 unchanged.`)).toBeVisible();
+  await expect(page.getByRole("list", { name: "Deck changes" })).toContainText("removed (not in backup)");
+  await expect(page.getByRole("alert").filter({ hasText: "This backup is empty" })).toHaveCount(0);
+
+  const safeguard = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await safeguard;
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+  await page.getByRole("button", { name: "Replace with backup", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Backup restored", exact: true })).toBeVisible();
+
+  const stored = await readState(page);
+  expect(withoutRevision(stored as unknown as Record<string, unknown>)).toEqual(withoutRevision(fileCollection as unknown as Record<string, unknown>));
+});
+
+test("an empty backup over a populated collection shows a prominent warning", async ({ page }, info) => {
+  const current = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, { ...emptyCollection(), revision: 1 });
+  await page.reload();
+  await openManage(page);
+  const emptyPath = info.outputPath("empty-backup.json");
+  writeFileSync(emptyPath, await exportBackup(page));
+
+  await page.reload();
+  await writeState(page, current);
+  await page.reload();
+  await openManage(page);
+  await restoreFrom(page, emptyPath);
+  await expect(page.getByRole("alert").filter({ hasText: "This backup is empty." })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "This backup is empty." })).toContainText(`remove all ${current.items.length} collection records`);
+});
+
+test("after a committed restore the dialog cannot be dismissed, so no stale collection is used", async ({ page }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("lock-backup.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  await restoreFrom(page, backupPath);
+  const safeguard = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await safeguard;
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+  await page.getByRole("button", { name: "Replace with backup", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Backup restored", exact: true })).toBeVisible();
+
+  const dialog = page.getByRole("dialog", { name: "Manage Collection" });
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(4, 4); // Backdrop, outside the dialog box.
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Clear Collection", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Export Backup", exact: true })).toBeDisabled();
+
+  const reloaded = page.waitForEvent("load");
+  await page.getByRole("button", { name: "Show my restored binder", exact: true }).click();
+  await reloaded;
+  await expect(page.locator(".sample-label")).toHaveText("YOUR COLLECTION");
+});
+
+test("a new safeguard download resets the saved-file acknowledgment", async ({ page }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("ack-reset.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  await restoreFrom(page, backupPath);
+
+  const first = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await first;
+  const ack = page.getByRole("checkbox", { name: /I have saved the downloaded file/ });
+  await ack.check();
+  await expect(ack).toBeChecked();
+
+  const second = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download again", exact: true }).click();
+  await second;
+  await expect(ack).not.toBeChecked();
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+  await expect(page.getByRole("button", { name: "Replace with backup", exact: true })).toBeDisabled();
 });

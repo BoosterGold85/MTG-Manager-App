@@ -35,9 +35,26 @@ export async function changeCollection(repository: CollectionRepository, base: C
 // have the same `collection` payload without it and remain restorable.
 export const BACKUP_FORMAT_VERSION = 2;
 
+// One size policy for export AND restore: a file larger than this is never produced, so every exported
+// backup can be restored by this implementation. Measured as UTF-8 bytes (see docs/BACKUP-SIZE-EVIDENCE.md).
+export const BACKUP_SIZE_LIMIT_BYTES = 25 * 1024 * 1024;
+
+export const utf8ByteLength = (text: string) => new TextEncoder().encode(text).byteLength;
+
+export class BackupTooLargeError extends Error {
+  constructor(public readonly bytes: number) {
+    super(`This collection is too large to export as a restorable backup (${(bytes / 1048576).toFixed(1)} MB; the limit is 25 MB). Nothing was exported, and your collection has not been changed.`);
+    this.name = 'BackupTooLargeError';
+  }
+}
+
+// Compact encoding: same JSON, without indentation, which is about a third smaller at realistic sizes.
 export async function collectionBackup(repository: CollectionRepository) {
   const state = await repository.load() || emptyCollection();
-  return JSON.stringify({ application: 'MTG Manager', applicationVersion,
+  const json = JSON.stringify({ application: 'MTG Manager', applicationVersion,
     formatVersion: BACKUP_FORMAT_VERSION, exportedAt: new Date().toISOString(),
-    schemaVersion: state.schemaVersion, collection: state }, null, 2);
+    schemaVersion: state.schemaVersion, collection: state });
+  const bytes = utf8ByteLength(json);
+  if (bytes > BACKUP_SIZE_LIMIT_BYTES) throw new BackupTooLargeError(bytes);
+  return json;
 }

@@ -140,7 +140,7 @@ describe('rejection never changes stored data', () => {
 
   it('rejects oversized files', () => {
     const oversized = 'x'.repeat(MAX_BACKUP_BYTES + 1);
-    expect(() => parseBackup(oversized)).toThrow(/larger than 25 MB/);
+    expect(() => parseBackup(oversized)).toThrow(/larger than the 25 MB limit/);
   });
 
   it('refuses without explicit confirmation', async () => {
