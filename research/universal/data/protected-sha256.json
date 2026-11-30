@@ -21,7 +21,7 @@
   "src/components/FormatOverview.tsx": "bbabcee6fa46be875c7152bd063b3cc20e48fa11c3e5dac52c318691dfd3bb62",
   "src/components/ImportCollection.tsx": "1009b432724c0c662aeb4ceb8e8e8b0467f0fe8c8b1779acb94edc74dda11257",
   "src/components/InThisDeck.tsx": "f2af1b90f17048f98d898ed2a8bd634dce75bcd84a08c48e9b030eed63835740",
-  "src/components/ManageCollection.tsx": "7e0b3cb0ec1f8fb2830de1467bd0a3dc563573633e5b80d24ace088a049b1361",
+  "src/components/ManageCollection.tsx": "a21145b228bcc321d304fe4092ab456ab8000f3b4775cb21b642ff49ff2bf588",
   "src/components/ScoreBreakdown.tsx": "ba31c0528a577eb9749b3648f1f2a2058ba79e49c3f658c9c647810ab6f612e8",
   "src/components/SwapReview.tsx": "95ce017e2fb6bf750b1f22629819a5e0a1d1199d681ebdd3e3ba7980b585f042",
   "src/data/sampleCards.json": "b67238a54be3a72c4b672363d9238b7e4db0f823e215dc0f8c74c07de6cf4850",
