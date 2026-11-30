@@ -47,6 +47,7 @@ import type { CollectionState } from "../models/collection";
 import { sampleCollectionSource } from "../data/sampleCollection";
 
 import { ManageCollection } from "../components/ManageCollection";
+import { RecoveryPanel } from "../components/RecoveryPanel";
 import { ConfirmCollectionChange } from "../components/ConfirmCollectionChange";
 
 type Overlay =
@@ -518,6 +519,7 @@ export default function App() {
                 >
                   Try again
                 </button>
+                <RecoveryPanel />
               </section>
             ) : savedCollection && cards.length === 0 ? (
               <section className="empty-state">
