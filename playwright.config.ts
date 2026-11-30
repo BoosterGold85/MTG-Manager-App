@@ -2,6 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/browser",
   fullyParallel: true,
+  // Brew Lab needs the Brew Lab build target and the pre-analyzer baseline (PRE_ANALYZER_DIST). It runs via
+  // `npm run test:brew-lab`, which sets TEST_BREW_LAB. The production-target run excludes it explicitly.
+  testIgnore: process.env.TEST_BREW_LAB ? undefined : /brewLab\.spec\.ts/,
   workers: 2,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {

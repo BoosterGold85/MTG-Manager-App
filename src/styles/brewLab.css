@@ -1,0 +1,5 @@
+/* Brew Lab layout. Its own stylesheet keeps the shared app stylesheet unchanged. The bottom reserve keeps the last
+   controls above the fixed mobile navigation on narrow phones (Directive 010 §5). */
+.brew-lab-panel {
+  padding-bottom: calc(var(--space-210) + env(safe-area-inset-bottom));
+}
