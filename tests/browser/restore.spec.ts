@@ -73,14 +73,21 @@ test("restore replaces the collection only after a pre-restore backup and explic
   await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
   await safeguard;
   await expect(replace).toBeDisabled();
+  // A download is not proof of retention: the user must also acknowledge saving the file.
+  await expect(replace).toBeDisabled();
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
   await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
   await expect(replace).toBeEnabled();
   await page.screenshot({ path: info.outputPath("restore-preview.png") });
 
-  const reloaded = page.waitForEvent("load");
   await replace.click();
-  await expect(page.getByRole("status").filter({ hasText: "Restored" })).toBeVisible();
-  // The app reloads to read the restored store through its normal startup path.
+  const done = page.getByRole("heading", { name: "Backup restored", exact: true });
+  await expect(done).toBeVisible();
+  await expect(page.getByText(`This device now holds ${backup.collection.items.length} collection records`)).toBeVisible();
+  await page.screenshot({ path: info.outputPath("restore-complete.png") });
+  // Reload is explicit: the binder then reads the restored store through its normal startup path.
+  const reloaded = page.waitForEvent("load");
+  await page.getByRole("button", { name: "Show my restored binder", exact: true }).click();
   await reloaded;
   await expect(page.locator(".sample-label")).toHaveText("YOUR COLLECTION");
 
@@ -130,4 +137,74 @@ test("a collection change after the preview keeps restore locked until the previ
   await expect(page.getByRole("alert")).toContainText("changed after this preview");
   await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
   await expect(page.getByRole("button", { name: "Replace with backup", exact: true })).toBeDisabled();
+});
+
+async function previewBackup(page: Page, path: string) {
+  await page.getByLabel("Backup file").setInputFiles(path);
+  await expect(page.getByRole("heading", { name: "Preview", exact: true })).toBeVisible();
+}
+
+test("cancelling a preview before committing writes nothing", async ({ page }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("cancel-backup.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  const before = await readState(page);
+
+  await previewBackup(page, backupPath);
+  await page.getByRole("button", { name: "Close dialog", exact: true }).first().click();
+  await expect(page.getByText("Stored on this device", { exact: true })).toHaveCount(0);
+
+  expect(await readState(page)).toEqual(before);
+});
+
+test("the safeguard alone does not unlock replacement; saving acknowledgment is required", async ({ page }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("ack-backup.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  await previewBackup(page, backupPath);
+
+  const replace = page.getByRole("button", { name: "Replace with backup", exact: true });
+  const safeguard = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await safeguard;
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+  await expect(replace).toBeDisabled(); // Downloaded and confirmed, but not acknowledged as saved.
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
+  await expect(replace).toBeEnabled();
+});
+
+test("offline restore succeeds and a double confirmation produces exactly one revision step", async ({ page, context }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("offline-backup.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  await previewBackup(page, backupPath);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await download;
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+
+  const revisionBefore = (await readState(page)).revision;
+  await context.setOffline(true); // No network service may be needed for restoration.
+  const replace = page.getByRole("button", { name: "Replace with backup", exact: true });
+  await replace.dblclick();
+  await expect(page.getByRole("heading", { name: "Backup restored", exact: true })).toBeVisible();
+  await context.setOffline(false);
+
+  const restored = await readState(page);
+  expect(restored.revision).toBe(revisionBefore + 1);
+  expect(restored.items).toEqual(state.items);
+  expect(restored.decks![0].savedCandidates).toEqual(state.decks![0].savedCandidates);
 });

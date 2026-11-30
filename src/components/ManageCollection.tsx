@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Dialog } from './Dialog';
 import { collectionRepository } from '../storage/collectionRepository';
 import { collectionBackup, collectionStats } from '../storage/collectionManagement';
@@ -18,7 +18,11 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   const [restore, setRestore] = useState<Restore | null>(null);
   const [safeguardRevision, setSafeguardRevision] = useState<number | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const [savedAcknowledged, setSavedAcknowledged] = useState(false);
+  const [restored, setRestored] = useState<CollectionState | null>(null);
   const [status, setStatus] = useState('');
+  // Single-flight guard: a second confirmation click cannot start another transaction.
+  const replacing = useRef(false);
 
   // Downloads a complete backup and returns the revision it captured.
   async function downloadBackup(): Promise<number> {
@@ -43,7 +47,7 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
 
   async function chooseBackup(file: File | undefined) {
     if (!file) return;
-    setError(''); setStatus(''); setRestore(null); setSafeguardRevision(null); setConfirmed(false);
+    setError(''); setStatus(''); setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
     if (file.size > MAX_BACKUP_BYTES) { setError('This backup is larger than 25 MB and cannot be restored. Nothing was changed.'); return; }
     setBusy(true);
     try {
@@ -64,24 +68,24 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   }
 
   async function replace() {
-    if (!restore) return;
+    if (!restore || replacing.current) return;
+    replacing.current = true;
     setBusy(true); setError('');
     try {
       const next = await restoreBackup(collectionRepository, {
         backup: restore.backup, expectedRevision: restore.preview.currentRevision,
         safeguardRevision, confirmed,
       });
-      setRestore(null); setSafeguardRevision(null); setConfirmed(false);
-      setStatus(`Restored ${next.items.length.toLocaleString()} collection records and ${(next.decks || []).length.toLocaleString()} decks. Reloading your binder…`);
-      // Reload so the binder reads the restored store through the normal startup path.
-      setTimeout(() => window.location.reload(), 1500);
+      setRestored(next);
+      setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Restore failed. Nothing was changed. Reload and try again.');
-    } finally { setBusy(false); }
+    } finally { replacing.current = false; setBusy(false); }
   }
 
   const preview = restore?.preview;
-  const canReplace = !!restore && safeguardRevision !== null && safeguardRevision === restore.preview.currentRevision && confirmed && !busy;
+  // Downloading is not proof of retention, so the user must also acknowledge saving the file.
+  const canReplace = !!restore && safeguardRevision !== null && safeguardRevision === restore.preview.currentRevision && savedAcknowledged && confirmed && !busy;
 
   return <Dialog titleId="manage-title" onClose={onClose} className="management-dialog">
     <p className="eyebrow">YOUR LOCAL BINDER</p><h2 id="manage-title">Manage Collection</h2>
@@ -97,6 +101,12 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     <p>Last successful import: {state?.lastImport ? <><time dateTime={state.lastImport.importedAt}>{new Date(state.lastImport.importedAt).toLocaleString()}</time> · {state.lastImport.filename}</> : 'No successful import yet'}</p>
     {error && <p role="alert">{error}</p>}
     {status && <p role="status">{status}</p>}
+    {restored && <section className="restore-complete" aria-labelledby="restore-done-title" role="status">
+      <h3 id="restore-done-title">Backup restored</h3>
+      <p>This device now holds {restored.items.length.toLocaleString()} collection records and {(restored.decks || []).length.toLocaleString()} decks from the backup.</p>
+      <p>Your decks, ownership assignments, tag corrections and saved candidates were restored exactly as saved in the backup.</p>
+      <button className="primary-button" onClick={() => window.location.reload()}>Show my restored binder</button>
+    </section>}
     <button className="primary-button" disabled={busy} onClick={backup}>{busy ? 'Exporting…' : 'Export Backup'}</button>
 
     <section className="restore-control" aria-labelledby="restore-title">
@@ -132,6 +142,10 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
           {safeguardRevision === null ? 'Download current backup first' : 'Download again'}
         </button>
         {safeguardRevision !== null && safeguardRevision !== preview.currentRevision && <p role="alert">Your collection changed after this preview. Choose the backup file again.</p>}
+        <label className="restore-confirm">
+          <input type="checkbox" checked={savedAcknowledged} disabled={busy || safeguardRevision === null} onChange={event => setSavedAcknowledged(event.currentTarget.checked)} />
+          <span>I have saved the downloaded file somewhere I can find it.</span>
+        </label>
         <p><strong>Step 2.</strong> Confirm the replacement.</p>
         <label className="restore-confirm">
           <input type="checkbox" checked={confirmed} disabled={busy} onChange={event => setConfirmed(event.currentTarget.checked)} />
