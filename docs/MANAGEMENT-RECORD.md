@@ -103,3 +103,16 @@ Final Phase 1A corrections and Phase 1B authorization. Scope and constraints:
 - **Phase 1B.** Read-only root cause established: contrast violations are a card-detail dialog-entry animation artefact (`docs/PHASE1B-ROOT-CAUSE.md`). The muted token passes at the settled state and is not changed. Remediation options await a decision (application-side transform-only animation recommended). The implementation is separate from PR #6.
 - **Audit register.** Accepted. AUD-006, AUD-007, AUD-011 and AUD-012 remain **deferred investigations, not resolved findings**. No scoring or ranking changes authorized.
 - **Not authorized:** merge, production deployment, scoring or ranking changes, storage migration, experimental analyzer activation.
+
+## 12. Management Directive 009 (persisted)
+
+Recovery acceptance and parallel development. Current Phase 1A state:
+
+- **Protection hashes applied, each in its own commit:** entries 1, 2, 4 and 5 (`e601a23`, from `PHASE1A-HASH-REFRESH-candidate.patch`); entry 3 after the lifecycle correction (`ea63cad`). All protection checks pass (unit and prototype 1252 of 1252). Original baseline archived in `docs/protection-baseline/2a665f0/`.
+- **Lifecycle correction (`23d0bf2`):** an unknown restore outcome locks the binder until reload; a missing record after a populated preview is unknown, never unchanged; no "intact" wording unless established.
+- **Size policy:** 25 MiB UTF-8 retained for this release candidate. Limitation communicated in the UI. Replacement refused when a safeguard cannot be exported. Owner-operated check: `docs/OWNER-COLLECTION-SIZE-CHECK.md` (owner action, not yet performed). **ENG-017** deferred and becomes a release blocker above 22 MiB (`docs/ENG-017-LARGE-COLLECTION-BACKUP.md`).
+- **Phase 1A status:** ready for final review, subject to the owner size check and the iPhone checklist (`docs/IPHONE-SMOKE-CHECKLIST.md`, large-backup items). WebKit and physical iPhone not run.
+- **Phase 1B** (accessibility implementation): authorized on a separate branch and PR. Scope and status in §13 below.
+- **ENG-016** (corrupted-storage recovery): implementation authorized on a separate branch after Phase 1A's base is stable. Status in §13 below.
+- **Integration order:** 1A, then 1B, then ENG-016, then Phase 1C (import reliability), then Phase 1D (release validation). Each assignment needs independent acceptance.
+- **Not authorized:** merge into main, production deployment, scoring or ranking changes, storage schema migration, experimental analyzer activation, feature work in PR #6.
