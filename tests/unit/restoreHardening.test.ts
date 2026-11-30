@@ -183,3 +183,15 @@ describe('validateState gap evidence (Directive 008 §A)', () => {
     expect(() => validateBackupShape(state)).toThrow(/card metadata .* name/);
   });
 });
+
+describe('uncertain outcome classification (Directive 009 §2)', () => {
+  it('a missing record after a populated preview is unknown, never reported as unchanged', async () => {
+    const r = repo('missing-after-populated');
+    // Nothing is stored now, but the preview represented a populated store at revision 3.
+    expect(await restoreOutcome(r, 3, populated())).toBe('unknown');
+  });
+  it('a missing record after an empty preview is still not-committed', async () => {
+    const r = repo('missing-after-empty');
+    expect(await restoreOutcome(r, 0, populated())).toBe('not-committed');
+  });
+});

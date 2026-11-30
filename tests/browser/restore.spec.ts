@@ -340,3 +340,44 @@ test("a new safeguard download resets the saved-file acknowledgment", async ({ p
   await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
   await expect(page.getByRole("button", { name: "Replace with backup", exact: true })).toBeDisabled();
 });
+
+test("an unknown restore outcome locks the binder and never claims the data is intact", async ({ page }, info) => {
+  const state = richSyntheticState();
+  await page.goto("/");
+  await writeState(page, state);
+  await page.reload();
+  await openManage(page);
+  const backupPath = info.outputPath("uncertain-backup.json");
+  writeFileSync(backupPath, await exportBackup(page));
+  await restoreFrom(page, backupPath);
+  const safeguard = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download current backup first", exact: true }).click();
+  await safeguard;
+  await page.getByRole("checkbox", { name: /I have saved the downloaded file/ }).check();
+  await page.getByRole("checkbox", { name: /I understand this replaces/ }).check();
+
+  // Simulate storage that fails both the write and the read-back, so the outcome cannot be confirmed.
+  await page.evaluate(() => {
+    IDBObjectStore.prototype.put = function () { throw new DOMException("Simulated write failure", "AbortError"); };
+    IDBObjectStore.prototype.get = function () { throw new DOMException("Simulated read failure", "UnknownError"); };
+  });
+  await page.getByRole("button", { name: "Replace with backup", exact: true }).click();
+
+  await expect(page.getByRole("heading", { name: "Restore result unknown", exact: true })).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Manage Collection" });
+  await expect(dialog).toContainText("could not be confirmed");
+  await expect(dialog).not.toContainText("Nothing was changed");
+  await expect(dialog).not.toContainText("intact");
+  await expect(page.getByRole("button", { name: "Replace with backup", exact: true })).toHaveCount(0);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Clear Collection", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Export Backup", exact: true })).toBeDisabled();
+
+  const reloaded = page.waitForEvent("load");
+  await page.getByRole("button", { name: "Reload and check my binder", exact: true }).click();
+  await reloaded;
+  await expect(page.locator(".sample-label")).toHaveText("YOUR COLLECTION");
+});

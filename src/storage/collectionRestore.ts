@@ -270,7 +270,9 @@ export async function restoreOutcome(
 ): Promise<"committed" | "not-committed" | "unknown"> {
   try {
     const stored = await repository.load();
-    if (!stored) return "not-committed";
+    // A missing record is only "nothing stored" when the previewed store was empty. If the preview showed
+    // populated data, a missing record cannot be read as "unchanged".
+    if (!stored) return expectedRevision === 0 ? "not-committed" : "unknown";
     if (stored.revision === expectedRevision + 1 && JSON.stringify({ ...stored, revision: 0 }) === JSON.stringify({ ...restored, revision: 0 }))
       return "committed";
     if (stored.revision === expectedRevision) return "not-committed";

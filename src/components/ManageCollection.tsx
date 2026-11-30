@@ -21,6 +21,8 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   const [savedAcknowledged, setSavedAcknowledged] = useState(false);
   // Set once a restoration has committed. The dialog then stays locked until the user reloads.
   const [restored, setRestored] = useState<CollectionState | null>(null);
+  // Set when the outcome of a replacement cannot be confirmed. Nothing else may run until the user reloads.
+  const [uncertain, setUncertain] = useState(false);
   // Single-flight guard: a second confirmation cannot start another transaction.
   const replacing = useRef(false);
 
@@ -68,6 +70,7 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   }
 
   async function safeguard() {
+    if (locked) return;
     setBusy(true); setError('');
     // Each safeguard is a new file: any earlier acknowledgment no longer applies to it.
     setSavedAcknowledged(false);
@@ -82,7 +85,7 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   }
 
   async function replace() {
-    if (!restore || replacing.current) return;
+    if (!restore || replacing.current || uncertain || restored) return;
     replacing.current = true;
     setBusy(true); setError('');
     const expectedRevision = restore.preview.currentRevision;
@@ -103,14 +106,16 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
       } else if (outcome === 'not-committed') {
         setError(`${reported} Nothing was changed.`);
       } else {
-        setError(`${reported} The result could not be confirmed. Reload the page before doing anything else, and check your binder.`);
+        // Unknown: the app cannot tell whether the replacement was saved. Lock everything until a reload.
+        setUncertain(true);
+        setError(`${reported} The restore result could not be confirmed, so the binder is locked. Reload the page to check your binder. Do not change anything until you have checked it.`);
       }
     } finally { replacing.current = false; setBusy(false); }
   }
 
   const preview = restore?.preview;
-  const locked = busy || !!restored;
-  const canReplace = !!restore && safeguardRevision !== null && safeguardRevision === restore.preview.currentRevision && savedAcknowledged && confirmed && !busy;
+  const locked = busy || !!restored || uncertain;
+  const canReplace = !!restore && safeguardRevision !== null && safeguardRevision === restore.preview.currentRevision && savedAcknowledged && confirmed && !locked;
 
   return <Dialog titleId="manage-title" onClose={onClose} closeDisabled={locked} className="management-dialog">
     <p className="eyebrow">YOUR LOCAL BINDER</p><h2 id="manage-title">Manage Collection</h2>
@@ -126,9 +131,13 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     <p>Last successful import: {state?.lastImport ? <><time dateTime={state.lastImport.importedAt}>{new Date(state.lastImport.importedAt).toLocaleString()}</time> · {state.lastImport.filename}</> : 'No successful import yet'}</p>
     {error && <p role="alert">{error}</p>}
     <button className="primary-button" disabled={locked} onClick={backup}>{busy ? 'Working…' : 'Export Backup'}</button>
-    <p className="restore-limit">Backups up to 25 MB can be exported and restored. Larger collections cannot be exported as a restorable backup yet.</p>
+    <p className="restore-limit">Backups must be 25 MB or smaller to export and restore. How many records fit depends on each card's details and tags: in synthetic tests about 24,000 records fit. A larger collection cannot be exported as a restorable backup in this version, and replacement stays locked until a safeguard can be saved.</p>
 
-    {restored ? <section className="restore-complete" aria-labelledby="restore-done-title" role="status">
+    {uncertain ? <section className="restore-uncertain" aria-labelledby="restore-uncertain-title" role="alert">
+      <h3 id="restore-uncertain-title">Restore result unknown</h3>
+      <p>The app could not confirm whether the restore was saved. Everything is locked so that no stale data is used or changed.</p>
+      <button className="primary-button" onClick={() => window.location.reload()}>Reload and check my binder</button>
+    </section> : restored ? <section className="restore-complete" aria-labelledby="restore-done-title" role="status">
       <h3 id="restore-done-title">Backup restored</h3>
       <p>This device now holds {restored.items.length.toLocaleString()} collection records and {(restored.decks || []).length.toLocaleString()} decks from the backup. The restore is saved.</p>
       <p>Decks, ownership assignments, tag corrections and saved candidates were restored exactly as saved in the backup.</p>
