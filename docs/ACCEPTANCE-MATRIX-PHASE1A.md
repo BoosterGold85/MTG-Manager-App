@@ -33,3 +33,16 @@ Criteria from Management Directive 007 §5. Dispositions: **passed**, **failed**
 - Passed: 16 of 16 criteria, with caveats on 10, 15 and 16 as stated above.
 - Failed: none in the restore acceptance criteria.
 - Untested: none in the directive's list. WebKit and physical devices are outside the list.
+
+## Directive 008 corrections (commit 3dfaf04 and later)
+
+| Item | Disposition | Evidence |
+|---|---|---|
+| **A. Format allow-list** (missing, 1, 2 only; zero, negative, fractional, string, null, boolean, array rejected; integers above 2 reported as newer) | **passed** | Unit `restoreHardening.test.ts`: 3 accepted, 7 rejected, 1 newer-version case. |
+| **A. Shape validation beyond validateState** (malformed metadata, invalid field types, mismatched deck references) | **passed** | Unit: 8 type cases, 1 mismatched assignment, 1 decklist entry type. `validateState` alone accepts a numeric card name, demonstrated by a test (`validateState gap evidence`). |
+| **A. Preserves legitimate historical states and allocation conflicts** | **passed** | Unit: assigned-above-owned with decks accepted; historical record missing optional fields accepted; the historical `0.6.14` backup from the original build restores (`same-origin-results.json`). |
+| **B. Post-restore state (no stale dialog)** | **passed** | Browser `after a committed restore the dialog cannot be dismissed`: Escape, backdrop, close button and Clear/Export disabled; reload is the only action. |
+| **C. Operation lifecycle** (closeDisabled while busy and after commit; acknowledgment reset on each safeguard; single-flight; uncertain outcome read back) | **passed** | Browser `a new safeguard download resets the saved-file acknowledgment`; unit `restoreOutcome` (committed, not-committed, unknown); single-flight test from Phase 1A. |
+| **D. Size policy** (one limit for export and restore; UTF-8 bytes; export refuses when it cannot restore) | **passed, with limitation** | Unit: byte-measured limit, export refusal with no file, compact export accepted by restore. Measurements: `docs/BACKUP-SIZE-EVIDENCE.md`; largest supported tested 24,500 records (24.87 MiB). iPhone memory not measured. |
+| **E. Preview completeness** (file name, format and schema, quantities, empty-backup warning) | **passed** | Browser `an empty backup over a populated collection shows a prominent warning`; unit `preview completeness`. |
+| **E. Materially different populated replacement previewed accurately** | **passed** | Browser `a populated backup replacing a materially different populated collection is previewed accurately and restored`: preview record changes and deck changes asserted against the real state; post-restore state equals the exported file. |

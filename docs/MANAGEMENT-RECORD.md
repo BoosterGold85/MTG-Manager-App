@@ -2,7 +2,7 @@
 
 Durable record of approved requirements, audit status and engineering status. Future sessions must read this before planning work. Latest explicit management instructions override older entries.
 
-Last updated: 2026-11-30 (Management Directive 007, Phase 1A review and release preparation).
+Last updated: 2026-11-30 (Management Directive 008: Phase 1A corrections, protection-hash proposal, ENG-016 revision, Phase 1B root cause).
 
 ## 1. Approved product charter (summary of the engineering assignment)
 
@@ -87,3 +87,19 @@ Not authorized: production deployment, storage migration, scoring or weight chan
 ## 10. Pull request status
 
 Branch `claude/phase1a-backup-restore` is pushed to origin. Opening a draft PR requires working GitHub API access. In this session `gh` reports an invalid token, and the built-in GitHub MCP tools have been retired. See the Phase 1A status update in chat for the exact blocker. The PR body must include the implementation summary, test results, acceptance criteria, known limitations and the protection-hash status, and the `1afc7fc` and `9f0dd7f` commits must be preserved.
+
+## 11. Management Directive 008 (persisted)
+
+Final Phase 1A corrections and Phase 1B authorization. Scope and constraints:
+
+- **Reviewed PR #6, revision 500a392.** Overall Phase 1A architecture accepted; merge approval withheld pending corrections A–E.
+- **A. Strict backup format validation** (missing, 1 and 2 only), shape validation beyond `validateState` without changing allocation semantics, regression tests. Done.
+- **B. Post-restore application state.** Dialog locked after a committed restore until reload. Done.
+- **C. Operation lifecycle.** `closeDisabled` during and after replacement, acknowledgment reset, single-flight guard, uncertain outcome read-back. Done.
+- **D. Size policy** (25 MiB UTF-8, one limit for export and restore, compact export, measurements to 25,000 records). Done. Largest supported tested backup 24,500 records. Raising the limit is a management decision after an iPhone memory measurement.
+- **E. Preview completeness and a materially different populated replacement test.** Done.
+- **Protection hashes.** Final proposal in `docs/PROTECTION-HASH-PROPOSAL-PHASE1A-FINAL.md`. Entries 1, 2, 4 and 5 proposed for acceptance (refresh patch prepared, not applied). Entry 3 pending. No newly affected protected files.
+- **ENG-016 (P0).** Revised design: canonical-value preservation (not raw bytes), fingerprint comparison in one transaction, classification of temporary, future-version and corruption failures, typed confirmation and two acknowledgments, no automatic recovery, refusal when preservation cannot be established. No implementation until Phase 1A acceptance, on a separate branch or PR.
+- **Phase 1B.** Read-only root cause established: contrast violations are a card-detail dialog-entry animation artefact (`docs/PHASE1B-ROOT-CAUSE.md`). The muted token passes at the settled state and is not changed. Remediation options await a decision (application-side transform-only animation recommended). The implementation is separate from PR #6.
+- **Audit register.** Accepted. AUD-006, AUD-007, AUD-011 and AUD-012 remain **deferred investigations, not resolved findings**. No scoring or ranking changes authorized.
+- **Not authorized:** merge, production deployment, scoring or ranking changes, storage migration, experimental analyzer activation.

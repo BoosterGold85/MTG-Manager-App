@@ -1,87 +1,101 @@
-# ENG-016: Corrupted Storage Recovery — design proposal
+# ENG-016: Corrupted Storage Recovery — revised design (Directive 008 §3)
 
-**Priority:** P0. **Status:** design proposal, **not implemented**. Submitted for review before any implementation (Directive 007 §4).
+**Priority:** P0. **Status:** design, **not implemented**. Implementation follows Phase 1A acceptance, on a separate branch or PR.
 
-## 1. Problem
+This revision replaces the earlier "raw byte" comparison. IndexedDB stores **structured-clone values**, not a guaranteed JSON byte representation, so byte equality is not a meaningful guarantee. The mechanism below defines what is preserved and compared, and refuses destructive recovery when that cannot be established.
 
-When the stored collection record fails `validateState`, the app shows "The binder couldn't open" and disables Manage Collection. The restore workflow (Phase 1A) therefore cannot be reached, and the owner has no in-app path to recover. Two behaviours are correct and must be kept:
+## 1. Architectural direction (approved)
 
-- `validateState` refuses to read invalid data as valid.
-- `save()` refuses to overwrite a record it cannot validate. That protection is what prevents a damaged store from being silently replaced.
+- Three-option recovery panel: **preserve damaged data**, **restore from a validated backup**, **try again**.
+- Atomic replacement inside the existing store. **The database is never deleted or recreated.**
+- Recovery does not weaken normal validation. `validateState`, `save()` and the existing storage tests remain unchanged.
+- No schema change: database `mtg-manager-collection` v1, store `state`, key `collection`.
 
-The design must make recovery possible without weakening either behaviour.
+## 2. Error classification (new, required)
 
-## 2. Non-goals
+Before any recovery is offered, the failure is classified. Only the third class offers recovery.
 
-- No change to `validateState` requirements. Recovery never relaxes normal validation.
-- No silent deletion of the IndexedDB database or record. No "clear site data" recommendation inside the app.
-- No cloud or remote recovery (PD-004).
-- No change to storage keys, database name or schema version (`mtg-manager-collection`, version 1, store `state`, key `collection`).
+| Class | Detection | Behaviour |
+|---|---|---|
+| **Temporary storage access failure** | Database open blocked, `QuotaExceededError`, `InvalidStateError`, transaction abort, `storage unavailable`, the record read throws before any content is seen | **Not corruption.** Show "Storage is temporarily unavailable. Nothing was changed. Try again." No recovery panel. No write. |
+| **Unsupported future version** | `schemaVersion` is a number greater than 1, or `formatVersion` of a backup is newer | **Not corruption.** Show "This data was saved by a newer version of MTG Manager. Update the app." No destructive recovery. |
+| **Corruption** | The record is present, readable as a value, and fails `validateState` or the shape layer (the same checks as Phase 1A) | Recovery panel offered. |
+| **Missing record** | No `collection` record | Normal empty state. Not an error. |
 
-## 3. Proposed design
+## 3. Preservation mechanism (defined)
 
-### 3.1 Recovery entry point
+### 3.1 Canonical encoding
 
-When `loadError` is set (storage opened, but the record cannot be validated), the error state shows a **Recovery** panel instead of only "Try again". The panel offers:
+A recovery is destructive only after the damaged record is preserved in a defined encoding. The encoder accepts **only** these structured values:
 
-1. **Preserve the damaged record.** Download the raw stored record exactly as it is in IndexedDB, without validation, as `mtg-manager-damaged-record-<timestamp>.json`. This is forensic evidence and is kept for the owner or a developer.
-2. **Restore from a backup.** Uses the same preview, safeguard and confirmation as Phase 1A, but the safeguard is the preserved raw record from step 1, not a validated export.
-3. **Try again.** Unchanged.
+- plain objects (own enumerable string keys), arrays, strings, booleans, `null`;
+- finite numbers.
 
-### 3.2 Raw read
+It **refuses** (preservation impossible) on: `undefined` at any position in an object that must round-trip, `NaN` or `±Infinity`, `BigInt`, functions, symbols, `Date`, `Map`, `Set`, `RegExp`, `ArrayBuffer` or typed arrays, `Blob`, class instances with non-plain prototypes, sparse arrays, and **circular references** (detected with a `WeakSet` on the active path). Serialization errors are caught and reported as "cannot preserve".
 
-A new read-only function opens the same database and store and returns the stored value as-is, with its record type and revision if present. It does not call `validateState`. It performs no writes. It is used only by the recovery panel.
+The encoding is canonical JSON: object keys sorted, no whitespace. The encoder then checks **round-trip determinism**: `canonical(JSON.parse(canonical(v))) === canonical(v)`. If that check fails, preservation is refused.
 
-### 3.3 Independent validation of the incoming backup
+### 3.2 Fingerprint
 
-The backup is validated exactly as in Phase 1A (`parseBackup`, which uses `validateState`). The stored damaged record is never validated into a usable state. The recovery write takes the incoming validated state only.
+The fingerprint is SHA-256 (`crypto.subtle.digest`) of the canonical string. The preserved file contains `{ format: "mtg-manager-damaged-record", fingerprint, canonical }`. `crypto.subtle` requires a secure context; if it is unavailable, preservation is refused rather than falling back to a weaker comparison.
 
-### 3.4 Explicit replacement authorization
+### 3.3 What is and is not guaranteed
 
-A recovery replacement requires all of:
+- **Guaranteed:** the preserved value equals the stored value under the canonical encoding, and the fingerprint identifies it.
+- **Not guaranteed:** that the on-disk IndexedDB representation is byte-identical. IndexedDB does not expose bytes. This is stated in the UI and the documentation.
 
-- the raw record download completed, with the user acknowledging it was saved (same gate as Phase 1A);
-- the incoming backup validated and previewed;
-- an explicit confirmation naming the damaged record as being replaced.
+## 4. Comparison and concurrency
 
-### 3.5 Atomic replacement, no silent deletion
+1. The preview step reads the record, classifies it, canonicalizes it, and stores the fingerprint `F1` in memory.
+2. The owner downloads the preserved file. The download is recorded only after the file is generated successfully.
+3. The owner acknowledges the preserved file is saved (§5).
+4. At confirmation, a **single readwrite transaction** reads the record again, canonicalizes it, and compares the fingerprint with `F1`. Any difference, canonicalization failure, or read error **aborts the transaction and writes nothing**.
+5. Only then is the incoming validated state written, with revision `r + 1` where `r` is the damaged record's numeric `revision` if it is a safe non-negative integer, otherwise `1`.
 
-The replacement is a single readwrite transaction on the existing store. It reads the current raw record inside the transaction and compares it with the **raw bytes that were previewed** (not with a validated revision, because the record may not be valid). It writes the incoming state with `revision = previewedRawRevision + 1`, or `1` if the raw record has no readable revision. If the raw bytes differ at write time, the transaction aborts and nothing changes. The database is never deleted or recreated.
+Because the comparison and the write share one transaction, another tab cannot change the record between the comparison and the write.
 
-### 3.6 Concurrency
+## 5. Explicit authorization
 
-- Another tab writing a valid record, or the damaged record changing, causes the comparison in §3.5 to fail. The panel then asks the user to reload and start again.
-- The single-flight guard from Phase 1A applies to the recovery confirmation.
+Overwriting damaged data requires **all** of:
 
-### 3.7 Edge cases to design for
+- the preserved file downloaded successfully;
+- the owner ticks "I have saved the preserved damaged-record file";
+- a valid backup is loaded, previewed, and passes the Phase 1A checks;
+- the owner types the confirmation phrase `REPLACE DAMAGED DATA`;
+- the fingerprint still matches at write time (§4).
 
-- The raw record is not a plain object (for example, a string or missing). The download still works; the comparison uses the serialized bytes.
-- The database cannot be opened at all (`indexedDB` unavailable, blocked, or version mismatch). The panel reports that and offers the backup download path only if the owner has a file; it does not attempt repair.
-- A record with `schemaVersion !== 1`: the raw download is still offered; the replacement is allowed only through the same validated backup path.
+Recovery is **never automatic**. Recovery without a valid backup is **not offered in version 1**. A blank-collection option, if ever wanted, would be a separate decision with its own confirmation.
 
-## 4. Acceptance criteria (proposed)
+## 6. Refusal and instructions
 
-- A damaged record (for example, a manually corrupted allocation total) shows the recovery panel, not only "Try again".
-- The raw record download is byte-identical to the stored value.
-- No write occurs until the raw download is acknowledged and a valid backup is previewed and confirmed.
-- If the raw record changed between preview and confirmation, nothing is written.
-- After a successful recovery, the stored record validates and the binder opens; the preserved damaged-record file remains available to the owner.
-- Normal validation tests (`validateState`, `save`, existing storage recovery tests) pass unchanged.
-- Same-origin preservation: sentinels outside the collection store are unchanged.
+If preservation cannot be established (§3.1), the panel:
 
-## 5. Test strategy
+- does not offer replacement;
+- explains which value could not be preserved, without showing personal data;
+- instructs the owner to keep the most recent backup file and original ManaBox exports, not to clear site data, and to report the message.
 
-- Unit: raw read returns the exact stored value for valid and invalid records; comparison aborts on a changed raw record; transaction failure preserves the damaged record; validation is not weakened (existing storage tests unchanged).
-- Browser: inject a damaged record via `writeState` with a broken allocation total; verify the recovery panel, raw download, acknowledgment gate, recovery from a backup, reload and binder display. Run on all five viewports.
-- Evidence: same-origin old-to-new check using the Phase 1A driver with a damaged starting state.
+Refusal is the safe outcome. It never deletes or alters the record.
 
-## 6. Risks
+## 7. Failure handling after a write
 
-- A raw download of a damaged record may contain personal collection data. It is offered only on the owner's device and is not uploaded anywhere.
-- Recovery replaces data the app cannot read. The preserved raw file is the only copy of that data unless the owner has a backup. The UI must say this plainly.
+If the write fails after a possible commit, the app reads the store back (as in Phase 1A's `restoreOutcome`) before reporting anything. A committed recovery is reported as committed; a failed one as not changed; an unknown state tells the owner to reload and check before taking any other action.
 
-## 7. Decisions requested
+## 8. Test plan (for the implementation branch)
 
-1. Approve the three-option recovery panel (preserve, restore, try again).
-2. Approve the byte-comparison concurrency rule in §3.5.
-3. Confirm that recovery from a damaged store without a backup remains an explicit owner choice and is not automatic.
+- **Unit:** canonical encoder accepts plain data and refuses each unsupported type listed in §3.1 (including `undefined`, `NaN`, `BigInt`, `Date`, cycles); round-trip determinism; fingerprint stability; classification of quota, blocked-open and transaction-abort errors as temporary, not corruption; future `schemaVersion` as not corruption; comparison aborts on a changed record; no write when preservation is refused.
+- **Browser (five viewports):** inject a damaged record (for example, a negative allocation total); recovery panel shown; preserved file downloads; acknowledgment and typed phrase required; valid backup replaces the damaged record; binder reloads and shows the restored data; a damaged record containing a `Date` shows the refusal path.
+- **Same-origin:** Phase 1A driver, starting from a damaged record, with sentinels outside the collection store unchanged.
+- **Regression:** existing storage recovery tests and `validateState` tests pass unchanged.
+
+## 9. Risks
+
+- The preserved file contains personal collection data. It is generated only on the owner's device and is not uploaded.
+- Recovery replaces data the app cannot read. The preserved file is the only copy of that data unless the owner has a backup. The UI states this plainly.
+- The fingerprint proves equality of the canonical value, not of the storage bytes (§3.3).
+
+## 10. Decisions requested
+
+1. Approve the classification in §2 (temporary, future-version and missing are not corruption).
+2. Approve refusal of destructive recovery when preservation cannot be established (§3.1, §6).
+3. Approve the confirmation phrase and the two acknowledgments (§5).
+4. Confirm that recovery without a valid backup is not offered in version 1.
