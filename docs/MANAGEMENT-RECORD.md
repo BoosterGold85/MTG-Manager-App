@@ -116,3 +116,25 @@ Recovery acceptance and parallel development. Current Phase 1A state:
 - **ENG-016** (corrupted-storage recovery): implementation authorized on a separate branch after Phase 1A's base is stable. Status in §13 below.
 - **Integration order:** 1A, then 1B, then ENG-016, then Phase 1C (import reliability), then Phase 1D (release validation). Each assignment needs independent acceptance.
 - **Not authorized:** merge into main, production deployment, scoring or ranking changes, storage schema migration, experimental analyzer activation, feature work in PR #6.
+
+## 13. Directive 009 status: workstreams, PRs and blockers
+
+| Workstream | Branch | PR | Base | Status |
+|---|---|---|---|---|
+| Phase 1A: backup and restore | `claude/phase1a-backup-restore` | #6 (draft) | `main` | Ready for final review. Blocked on: owner size check, physical iPhone checklist (large-backup memory included). Not merged. |
+| Phase 1B: accessibility (dialog entrance, transform only) | `claude/phase1b-dialog-animation` | #7 (draft) | Phase 1A branch | Implemented and verified: three repetitions of the affected files (50 of 50 each); zero contrast failures in the known set; full suite shows only the known environmental and Brew Lab failures. Protected-file change documented (`app.css`). Blocked on: physical iPhone review of the entrance change. |
+| ENG-016: corrupted-storage recovery | `claude/eng016-corrupted-storage-recovery` | #8 (draft) | Phase 1B branch | Implemented and verified: unit 40 of 40 and browser 30 of 30 (five viewports); full suite shows only the known set; unit and prototype 1292 of 1292 with protection checks. Protected-file change documented (`App.tsx`). Blocked on: WebKit run (`TEST_WEBKIT=1`) for the atomic comparison, physical iPhone Safari. |
+| ENG-017: large collection backup scalability | (deferred) | — | — | Deferred. Becomes a release blocker above 22 MiB owner backup. Not implemented. |
+| Phase 1C: import reliability | (not started) | — | — | Queued after ENG-016 per integration order. |
+| Phase 1D: release validation | (not started) | — | — | Queued last. |
+
+Protection checks: all entries match on each branch. Changes made in this directive: four-entry refresh (`e601a23`), entry 3 (`ea63cad`), Phase 1B `app.css` (`1275770`… see the Phase 1B commit `7f493aa`), ENG-016 `App.tsx` (`1275770`). Each is a separate, documented commit. The original baseline is archived in `docs/protection-baseline/2a665f0/`.
+
+Remaining blockers and decisions:
+1. Owner-operated collection size check (`docs/OWNER-COLLECTION-SIZE-CHECK.md`) for Phase 1A release.
+2. Physical iPhone Safari for Phase 1A (checklist) and Phase 1B (dialog entrance) and ENG-016 (recovery, large-backup memory).
+3. WebKit run for ENG-016's atomic comparison (`TEST_WEBKIT=1`).
+4. Decision: keep the 25 MiB limit for this release candidate (accepted); any increase needs an iPhone memory measurement (ENG-017).
+5. Integration: merge order is Phase 1A, then Phase 1B, then ENG-016, each after its own acceptance. No merges have been made.
+
+No merge into main, production deployment, scoring modification, storage schema migration or experimental analyzer activation has been performed.
