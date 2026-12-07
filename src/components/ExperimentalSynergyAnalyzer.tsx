@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import type {CardMetadata,CollectionState} from '../models/collection';
 import type {Deck} from '../models/deck';
 import {deckDnaInput} from '../dna/engine';
@@ -10,7 +10,7 @@ import type {Mana,Zone} from '../experimental/universal/model';
 import {fingerprint} from '../experimental/universal/compiler';
 import {AnalyzerClient} from '../experimental/universal/client';
 import {analyzerAvailable,ANALYZER_BLOCKED_MESSAGE} from '../experimental/universal/activation';
-export function ExperimentalSynergyAnalyzer({state,deck}:{state:CollectionState;deck:Deck}){
+function AnalyzerSection({state,deck}:{state:CollectionState;deck:Deck}){
  const [open,setOpen]=useState(false);
  if(!analyzerAvailable())return <section className="overview-block" aria-label="Experimental Synergy Analyzer"><h2>Experimental Synergy Analyzer</h2><p>{ANALYZER_BLOCKED_MESSAGE}</p><p>Existing collection and deck data remain available. No reimport, storage migration, or scoring change is needed.</p></section>;
  return <section className="overview-block" aria-label="Experimental Synergy Analyzer"><h2>Experimental Synergy Analyzer</h2><p className="meta-text">Opt-in, read-only mechanical research. Incomplete coverage; this does not change Plan Fit, Brew Score, upgrades, or saved cards.</p><button className="management-button" onClick={()=>setOpen(!open)}>{open?'Close experimental analyzer':'Open experimental analyzer'}</button>{open&&<AnalyzerSession key={`${deck.id}:${state.revision}`} state={state} deck={deck}/>}</section>;
@@ -53,4 +53,10 @@ export function AnalyzerSession({state,deck,focusCard}:{state:CollectionState;de
  {result.rejections.length>0&&<details><summary>Unresolved or rejected actions ({result.rejections.length})</summary>{result.rejections.map((r,i)=><p key={i}>{r.status}: {r.prerequisites.join('; ')}</p>)}</details>}
  <details><summary>Card interpretation and unsupported mechanics ({result.cards.length})</summary>{result.cards.map(c=><div key={c.id}><h4>{c.name}</h4><p>{c.abilities.length} modeled abilities; {c.unsupported.length} unsupported items; {c.deferred.length} deferred mechanics.</p>{c.abilities.map(a=><p key={a.id}>{a.evidence.text} — {a.kind}</p>)}{c.unsupported.map((s,i)=><p key={`u${i}`}>Unsupported: {s}</p>)}{c.deferred.map((s,i)=><p key={`d${i}`}>Deferred: {s}</p>)}</div>)}</details></div>}
  </div>;
+}
+// Prototype gate: the Brew Lab build alone imports the panel. The default build replaces MODE with a constant,
+// so this branch and its chunk are removed from production output.
+const MissingPanel=import.meta.env.MODE==='brew-lab'?lazy(()=>import('./WhatYouMightBeMissing').then(m=>({default:m.WhatYouMightBeMissing}))):null;
+export function ExperimentalSynergyAnalyzer({state,deck}:{state:CollectionState;deck:Deck}){
+ return <>{MissingPanel&&<Suspense fallback={null}><MissingPanel state={state} deck={deck}/></Suspense>}<AnalyzerSection state={state} deck={deck}/></>;
 }

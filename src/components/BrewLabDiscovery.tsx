@@ -73,7 +73,7 @@ export function BrewLabDiscovery({ state, deck, focus, onInspect }: { state: Col
 }
 
 const list = (names: string[]) => names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-function Finding({ name, finding }: { name: string; finding: DiscoveryFinding }) {
+export function Finding({ name, finding }: { name: string; finding: DiscoveryFinding }) {
   const adds = finding.gains.map(g => `+${g.added} ${DIMENSION_TEXT[g.dimension]}`).join(', ');
   const others = finding.required.map(r => r.name);
   const mana = Object.entries(finding.example.mana).filter(([, n]) => n > 0).map(([c, n]) => `${c} ${n}`).join(', ') || 'none';
@@ -87,7 +87,7 @@ function Finding({ name, finding }: { name: string; finding: DiscoveryFinding })
     </details>
   </div>;
 }
-function Limits({ result }: { result: DiscoveryResult }) {
+export function Limits({ result }: { result: DiscoveryResult }) {
   return <p className="meta-text">{result.scenariosRun} scenarios tested · {result.partnersNotTestable} of {result.partnersConsidered} deck cards have text the engine cannot read and were not testable partners{result.truncated ? ' · search truncated — incomplete' : ''}{result.interpretation.unsupported.length ? ` · ${result.interpretation.unsupported.length} Unknown clause(s) on this card` : ''}.{result.reasons.map(r => ` ${r}`).join('')}</p>;
 }
 

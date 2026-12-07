@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { seed, section } from './workspaceHelpers';
 import { allStorage, addStorageSentinels } from './analyzerStorage';
 import { reignOfDragonsFixture } from '../recommendationFixtures';
+import { dnaFixture } from '../dnaFixtures';
 import { oracleCard } from '../upgradeCandidates';
 import type { CardMetadata } from '../../src/models/collection';
 
@@ -82,5 +83,40 @@ test('cancelling discovery terminates the worker and changes nothing', async ({ 
   await discovery.getByRole('button', { name: 'Cancel discovery' }).click();
   await expect(discovery.getByRole('alert')).toContainText('cancelled');
   await expect(discovery.getByRole('button', { name: /Find chains for my owned candidates/ })).toBeEnabled();
+  expect(await allStorage(page)).toEqual(before);
+});
+
+// Prototype: "What you might be missing" on the deck overview. Synthetic colourless Vehicle chain only.
+test('What you might be missing: the synthetic Vehicle chain, copy availability, and an unchanged collection at 360 px', async ({ page }) => {
+  const captain = oracleCard('Test Captain', '{3}', 3, 'Legendary Creature — Fox Pilot', 'Flying\nWhenever a Vehicle you control enters, draw a card if it has flying. Otherwise, put a flying counter on it.', [], { power: '1', toughness: '3' });
+  const marshal = oracleCard('Test Marshal', '{3}', 3, 'Creature — Human Pilot', 'Flying\nVehicles you control have flying.', [], { power: '3', toughness: '1' });
+  const cart = oracleCard('Test Cart', '{2}', 2, 'Artifact — Vehicle', 'Crew 1', [], { power: '3', toughness: '3' });
+  const wagon = oracleCard('Test Wagon', '{3}', 3, 'Artifact — Vehicle', 'Crew 2', [], { power: '5', toughness: '4' });
+  const f = dnaFixture(captain, [cart, wagon]);
+  f.deck.intelligenceIntent = { plan: 'Vehicles that fly', target: 'casual' };
+  const own = (card: typeof marshal, unassigned: number) => {
+    f.state.metadata[card.scryfallId] = card;
+    f.state.items.push({ id: `owned:${card.name}`, scryfallId: card.scryfallId, setCode: 'cnd', collectorNumber: card.name, finish: 'nonfoil', language: 'en', condition: 'NM', binderName: '', binderType: '', quantityOwned: 1, quantityAssigned: 1 - unassigned, quantityUnassigned: unassigned, sourceRows: [] });
+  };
+  own(marshal, 1);
+  await seed(page, f.state, f.deck.name); await addStorageSentinels(page); const before = await allStorage(page);
+  await section(page, 'Overview');
+  const panel = page.getByRole('region', { name: 'What you might be missing', exact: true });
+  await expect(panel).toContainText('Saved plan: “Vehicles that fly” · Casual');
+  await panel.getByRole('combobox', { name: 'Focus card', exact: true }).selectOption(marshal.scryfallId);
+  await panel.getByRole('button', { name: /Find what Test Marshal opens up/ }).click();
+  const findings = panel.getByLabel('Findings for Test Marshal');
+  await expect(findings).toBeVisible({ timeout: 60000 });
+  await expect(findings).toContainText('Adds +1 cards drawn with Test Captain');
+  await expect(findings).toContainText('Engine-witnessed · hypothetical scenario · pending independent review');
+  await expect(panel.getByLabel('Copy availability')).toContainText('Unallocated copy available: 1 of 1');
+  await expect(findings).toContainText('not testable partners');
+  await findings.getByText('How it works and what was assumed', { exact: true }).first().click();
+  await expect(findings).toContainText('Test Marshal: Vehicles you control have flying.');
+  // No cut or swap control in the prototype.
+  await expect(panel.getByRole('button', { name: /swap|cut|remove/i })).toHaveCount(0);
+  // Narrow phone: no horizontal page scroll, and no saved storage changed.
+  const viewport = page.viewportSize()!.width;
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport);
   expect(await allStorage(page)).toEqual(before);
 });
