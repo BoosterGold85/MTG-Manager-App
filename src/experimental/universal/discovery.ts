@@ -19,7 +19,7 @@ import { analyze } from './analyze';
 import { compile } from './compiler';
 import { actions, execute, scenario } from './engine';
 import { emptyMana } from './model';
-import type { CompiledCard, Mana, Payoff, Zone } from './model';
+import type { CompiledCard, Mana, NotSimulated, Payoff, Zone } from './model';
 import { ANALYZER_BOUNDS, ANALYZER_VERSION, byteSize } from './protocol';
 
 export const DISCOVERY_BOUNDS = Object.freeze({ scenarios: 400, budgetMs: 6000, timeoutMs: 9000, findings: 24, partnersListed: 60, baselineStates: 60 });
@@ -49,6 +49,10 @@ export interface DiscoveryFinding {
   evidence: string[];
   branches: string[];
   example: { placements: { id: string; name: string; zone: Zone }[]; mana: Mana; steps: number };
+  /** complete: every ability on the chain's objects is simulated. limited: unsimulated abilities cannot change this chain. unverified: one might. */
+  verification: 'complete' | 'limited' | 'unverified';
+  /** Recognised abilities that were not simulated, with the object, reason and whether they affect this chain. */
+  notSimulated: NotSimulated[];
 }
 export interface DiscoveryResult {
   id: string; revision: string; version: string; focusId: string; focusName: string;
@@ -227,6 +231,7 @@ export function discoverFocus(request: DiscoveryRequest, now: () => number = () 
         gains: best.gains, evidence: [...new Set(oracle)].slice(0, 8),
         branches: incidental.size ? [] : [...new Set(best.proof.checks.filter(c => c.role === 'branch').map(c => `${c.requirement}: ${c.result}`))].slice(0, 6),
         example: { placements: best.placements.filter(p => !incidental.has(p.id)).map(p => ({ ...p, name: name(p.id) })), mana: manaFor(best.placements.filter(p => !incidental.has(p.id))) || best.mana, steps: best.proof.actions.length },
+        verification: best.proof.verification ?? 'unverified', notSimulated: best.proof.notSimulated ?? [],
       };
       groups.set(key, group);
     }

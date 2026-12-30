@@ -5,6 +5,7 @@ import { fingerprint } from '../experimental/universal/compiler';
 import { ANALYZER_VERSION } from '../experimental/universal/protocol';
 import { DIMENSION_TEXT, ROLE_TEXT } from '../experimental/universal/discovery';
 import type { DiscoveryFinding, DiscoveryResult } from '../experimental/universal/discovery';
+import type { NotSimulated } from '../experimental/universal/model';
 import { DiscoveryClient } from '../experimental/universal/discoveryClient';
 import { discoveryInput } from '../experimental/universal/discoveryInput';
 import { deckDnaInput } from '../dna/engine';
@@ -79,12 +80,29 @@ export function Finding({ name, finding }: { name: string; finding: DiscoveryFin
   const mana = Object.entries(finding.example.mana).filter(([, n]) => n > 0).map(([c, n]) => `${c} ${n}`).join(', ') || 'none';
   return <div>
     <p><strong>Adds {adds}</strong>{others.length ? <> with {list(others)}</> : null} — {name} {ROLE_TEXT[finding.role]}.</p>
+    <VerificationLabel finding={finding} />
     {finding.partners.length > 0 && <p>Witnessed separately with {finding.partners.length} deck {finding.partners.length === 1 ? 'card' : 'cards'}: {finding.partners.map(p => p.name).join(' · ')}{finding.partnersTruncated ? ' · and more' : ''}.</p>}
     <details><summary>How it works and what was assumed</summary>
       <ul>{finding.evidence.map(line => <li key={line}>{line}</li>)}{finding.branches.map(line => <li key={line}>Branch outcome — {line}</li>)}</ul>
       {finding.gains.map(g => <p key={g.dimension}>{DIMENSION_TEXT[g.dimension]}: {g.withFocus} together · {g.withoutFocus} in the same scenario without {name} · {g.focusAlone} from {name} alone.</p>)}
       <p>Example scenario: {finding.example.placements.map(p => `${p.name} (${p.zone})`).join(' · ')}. Assumed mana: {mana}. Only these cards were present; one modeled opponent, no responses. Other costs, timing and how often you assemble this are not estimated.</p>
+      <NotSimulatedList items={finding.notSimulated} />
     </details>
+  </div>;
+}
+/** Verification tier for one witnessed chain. Only "complete" is a card-level claim that nothing was left out. */
+export function VerificationLabel({ finding }: { finding: DiscoveryFinding }) {
+  const n = finding.notSimulated.length;
+  if (finding.verification === 'complete') return <p className="meta-text">Verified interaction. Every ability on this chain's cards is simulated.</p>;
+  if (finding.verification === 'limited') return <p className="meta-text">Verified interaction, with limitations: {n} {n === 1 ? 'ability is' : 'abilities are'} not simulated and cannot change this chain. Not a complete card simulation.</p>;
+  return <p className="meta-text" role="note"><strong>Unverified:</strong> an ability that is not simulated could change this result, so it is not certified.</p>;
+}
+/** Exact list of abilities the engine did not simulate, with the reason and whether each affects the chain. */
+export function NotSimulatedList({ items }: { items: NotSimulated[] }) {
+  if (!items.length) return null;
+  return <div aria-label="Not simulated">
+    <p><strong>Not simulated ({items.length})</strong></p>
+    <ul>{items.map((d, i) => <li key={i}><strong>{d.card}</strong> ({d.zone}): “{d.line}” — {d.reason} {d.affectsClaim ? 'This could affect the claimed interaction.' : 'This does not affect the claimed interaction.'}</li>)}</ul>
   </div>;
 }
 export function Limits({ result }: { result: DiscoveryResult }) {
