@@ -26,7 +26,7 @@ describe('Krark-Clan Ironworks turns a sacrificed Food into mana', () => {
     expect(r.length).toBeGreaterThan(0);
     for (const p of r) {
       expect(p.terminal!.objects.find((o: ObjectState) => o.instance === food.instance)!.zone).toBe('graveyard');
-      expect(p.terminal!.mana.C).toBe(t.mana.C + 2);
+      expect(p.terminal!.mana!.C).toBe(t.mana!.C + 2);
     }
   });
 });
