@@ -45,3 +45,18 @@ describe('deferred abilities are tracked across the sequence', () => {
     for (const p of r) expect(p.verification).toBe('complete');
   });
 });
+
+describe('combat-only classification never hides a noncombat event', () => {
+  it('an "enters or attacks" trigger is not combat-only, so its unsupported clause blocks entry instead of being deferred', () => {
+    const mixed = { ...oracleCard('Twin Maker', '{3}{W}', 4, 'Creature — Horse', 'Whenever Twin Maker enters or attacks, create two Food tokens.', ['W']), power: '1', toughness: '4', layout: 'normal' } as const;
+    const s = scenario([{ card: mixed, zone: 'hand', id: 'm' }], { mana: { ...emptyMana(), W: 1, C: 3 } });
+    const r = execute(s, cast('m'));
+    expect(r.filter(p => p.status === 'Verified' && p.verification !== 'unverified').length).toBe(0);
+  });
+  it('a pure attack trigger is still combat-only and disclosed as not affecting the claim', () => {
+    const attacker = { ...oracleCard('Pure Attacker', '{2}', 2, 'Creature — Dog', 'Whenever Pure Attacker attacks, create a Clue token.\nWhenever Pure Attacker deals combat damage to a player, you gain 2 life.', ['W']), power: '2', toughness: '2', layout: 'normal' } as const;
+    const s = scenario([{ card: attacker, zone: 'battlefield', id: 'a' }], { mana: { ...emptyMana(), W: 1, C: 1 } });
+    const r = execute(s, cast('a')).filter(p => p.status === 'Verified');
+    for (const p of r) expect(p.notSimulated!.every(d => !d.affectsClaim)).toBe(true);
+  });
+});

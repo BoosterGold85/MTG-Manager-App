@@ -209,6 +209,8 @@ export function discoverFocus(request: DiscoveryRequest, now: () => number = () 
     const best = evaluate(item.placements);
     if (best === 'unsupported') { skippedCosts++; continue; }
     if (!best) continue;
+    // Only proofs that are not affected by unsimulated abilities count as witnessed chains.
+    if (best.proof.verification === 'unverified') { skippedCosts++; continue; }
     // Keep only cards the added production needs. A bystander is dropped when the same
     // scenario without it still adds the same production, so it is never named as required.
     const incidental = new Set<string>();

@@ -85,7 +85,7 @@ export function Finding({ name, finding }: { name: string; finding: DiscoveryFin
     <details><summary>How it works and what was assumed</summary>
       <ul>{finding.evidence.map(line => <li key={line}>{line}</li>)}{finding.branches.map(line => <li key={line}>Branch outcome — {line}</li>)}</ul>
       {finding.gains.map(g => <p key={g.dimension}>{DIMENSION_TEXT[g.dimension]}: {g.withFocus} together · {g.withoutFocus} in the same scenario without {name} · {g.focusAlone} from {name} alone.</p>)}
-      <p>Example scenario: {finding.example.placements.map(p => `${p.name} (${p.zone})`).join(' · ')}. Assumed mana: {mana}. Only these cards were present; one modeled opponent, no responses. Other costs, timing and how often you assemble this are not estimated.</p>
+      <p>Example scenario: {finding.example.placements.map(p => `${p.name} (${p.zone})`).join(' · ')}. Assumed mana: {mana}. The chain needed these cards; every card in the modeled scenario, including the commander, is listed under Not simulated when it has unmodeled text. One modeled opponent, no responses. Other costs, timing and how often you assemble this are not estimated.</p>
       <NotSimulatedList items={finding.notSimulated} />
     </details>
   </div>;
