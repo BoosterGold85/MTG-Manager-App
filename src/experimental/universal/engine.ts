@@ -610,7 +610,10 @@ export function execute(input: State, action: Action, supplied: Partial<Limits> 
       const events = w.state.events.slice(start);
       requireCheck(w.checks, 'Every consumed resource agrees with the evidence ledger', paymentLedgerAgrees(input, w.state));
       if (w.checks.some(c => c.role === 'required' && c.result !== true)) throw new Rejection('Unknown', 'An unresolved mandatory predicate prevents certification.');
-      return { status: 'Verified', executable: 'now', action, checks: w.checks, prerequisites: [], participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
+      // Recognised but not simulated abilities on battlefield objects in the terminal state are disclosed on the proof. Status is unchanged:
+      // combat-only deferred abilities cannot alter a noncombat outcome (combat never occurs in these scenarios).
+      const notSimulated = active(w.state).flatMap(o => o.card.deferred.map(line => ({ card: o.card.name, line })));
+      return { status: 'Verified', executable: 'now', action, checks: w.checks, notSimulated, prerequisites: [], participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
     });
     if (action.kind === 'play-land') {
       requireCheck(checks, 'Playing a land is a main-phase special action with an empty stack', !!input.mainPhase && input.stackEmpty === true);

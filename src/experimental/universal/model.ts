@@ -141,6 +141,8 @@ export interface Proof {
   terminal?: State;
   complete: boolean;
   searchTruncated?: boolean;
+  // Recognised abilities on battlefield objects that were not simulated. Disclosed on every proof.
+  notSimulated?: { card: string; line: string }[];
   boundTargets?: Record<string, TargetRef[]>;
 }
 export interface Limits { depth: number; states: number; branches: number; automaticSteps: number; proofs: number }

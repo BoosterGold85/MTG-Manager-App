@@ -177,6 +177,11 @@ export function compile(card: CardMetadata): CompiledCard {
     }
     const effects = parseEffect(line);
     if (effects && /\b(?:Instant|Sorcery)\b/.test(card.typeLine)) { add(line, i, { kind: 'spell', effects }); continue; }
+    // Combat-damage assignment modifications ("target creature you control assigns combat damage equal to its
+    // toughness rather than its power"), with or without a cost prefix. Only this exact shape is deferred: any other
+    // line mentioning combat damage (noncombat damage, granted triggers, P/T changes) stays unsupported.
+    // The engine has no combat step, so these are disclosed as not simulated and their cost is never paid.
+    if (/^(?:[^:]+: )?(?:Until end of turn, )?target creature (?:you control )?assigns combat damage equal to its (?:toughness|power) rather than its (?:power|toughness)\.$/.test(line)) { result.deferred.push(line); continue; }
     result.unsupported.push(line);
   }
   if (result.types.includes('Land')) {
