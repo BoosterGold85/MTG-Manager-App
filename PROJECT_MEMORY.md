@@ -69,3 +69,12 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 
 - Based on fd6540c. Replacement engine in `src/import/replacement.ts`; UI wiring in `ImportCollection.tsx` pending owner approval for its protection-manifest hash refresh (new hash f38c18cc…, expected 1009b432…). Evidence: `docs/INVENTORY-REPLACEMENT.md`.
 - Not merged or deployed. Scoring, recommendation weights and experimental mechanics untouched.
+
+## Checkpoint: Personal Brew Intelligence, Sprint 4 (branch feat/personal-brew-intelligence)
+
+- Baseline efadb7d; work continues to 30d7e43. Experimental only: production scoring, storage, allocations and recommendation hashes unchanged (sha256 checks pass). The one production-adjacent change is a copy fix in `DeckOverview.tsx`, with its protection hash refreshed in a separate commit (90786eb).
+- Collection Discovery is a separate, deck-free scope (`src/experimental/collection/`), shown in the experimental Brew Lab section. It is read-only and does not feed scoring, upgrades or allocations.
+- Coverage: the 18-concept result was the per-theme cap, not the filters. Uncapped, the filters pass about 23k pairs, mostly generic. Discovery is not yet selective enough; that is the next problem to solve.
+- Engine verification so far: Gleaming Barrier with Academy Manufactor, with Deadly Dispute as the outlet (engine-verified with limitations; tests in `tests/unit/collectionEngineVerified.test.ts`). Everything else is text-matched.
+- Architect's top ten and three commander/deck concepts, the Mechanist's matching review, the Alchemist's overlooked list and the Player's usability review are recorded in `docs/PERSONAL-BREW-FINDINGS-REGISTER.md`.
+- Not done: replacement-effect citations (not reachable from this sandbox, still unverified); Zulaport Cutthroat metadata gap (reported, not changed); Bumbleflower's Sharepot swap held, Bill's deck unchanged; no Cloudflare preview check this sprint; Sprint 5 not started.

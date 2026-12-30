@@ -44,3 +44,27 @@ Reviewer results for these concepts are recorded in the sections below as they a
 - **Re-review of the five unreviewed cards (Mechanist, Scryfall-checked):** 8 RULES-VALID, 1 INCORRECT. The INCORRECT pair (Spider-Ham to Innkeeper's Talent) came from a multiplier that matched "twice that many" without requiring tokens; fixed, with a counter-doubler negative control. Rosie Cotton and Eastfarthing Farmer to Sierra are RULES-VALID with a limitation: Sierra's +X/+X starts at 0 until quest counters accumulate, so the sacrifice reward is conditional. Mechanically valid is not a judgement of deck value.
 - **Status:** the text check confirmed all 15 module texts match Scryfall once reminder text is removed.
 
+## Sprint 4 continuation: coverage, verification, ranking, usability
+
+**Coverage (P1).** The 18 concepts were the per-theme cap (4 per theme), not the filters. Uncapped on the restored backup: 3,997 eligible owned commander-legal oracles, 1,128 with a recognised role, 23,277 concepts after removing duplicates across themes. Producer and consumer counts are in the probe output (outside the repository). Multi-card chains: 0 (not modelled). Unsupported mechanics are not counted. Conclusion: matching was broad, not selective, and the weak pairs are mostly generic sacrifice-and-death and blink pairings.
+
+**Mechanist, matching logic (P0).** Defects found and fixed (30d7e43): sacrifice counted inside triggers; counter doubler passing the token check; "Add" matching non-mana abilities; replacement wording matching across sentences; "another creature enters" as a self-blink; blink to hand as a re-entry; plural Food/Treasure/Clue; death outlets that sacrifice a Food. Each has a negative control. Still open: damage and life loss are not modelled; Treasure Chest's unconditional die row (1 of 20 rolls is a Treasure of five on 2-9, so 40%); "leaves the battlefield" triggers are not matched.
+
+**Engine verification (P2).** Gleaming Barrier + Academy Manufactor: engine-verified with limitations (Deadly Dispute as an outlet). Positive and negative controls pass.
+
+**Architect ranking (P3, first pass on the review set; scores 1-5, max 40).** 1. Krark-Clan Ironworks + Solemn Simulacrum (33). 2. Ashnod's Altar + Solemn Simulacrum (32). 3. Gleaming Barrier + Academy Manufactor (29, engine-verified with limitations). 4. Krark-Clan Ironworks + Myr Sire (28). 5. Spider-Ham + Doubling Season (27). 6. Ashnod's Altar + Gleaming Barrier (27). 7. Gleaming Barrier + Stridehangar Automaton (26). 8. Ashnod's Altar + Myr Sire (26). 9. Hot Dog Cart + Nuka-Cola (26, sacrifice-conditional). 10. Myr Sire + Stridehangar Automaton (25). Inventory is shared, not additive: Solemn serves 1 and 2; Gleaming Barrier serves 3, 6 and 7. Note: this ranking pre-dates the Mechanist fixes; the Avarice Amulet pairs it rejected are now removed.
+
+**Three commander or deck concepts (P3).** (a) Colourless artifact-sacrifice engine: Ironworks, Solemn, Myr Sire, Gleaming Barrier, Academy Manufactor, Stridehangar; commander Alania, Divergent Storm (to verify). Needs engine verification of the three-card line. (b) Green Food engine: Gilded Goose, Heroic Feast, Nuka-Cola, Spider-Ham, Doubling Season; commander Azusa, Lost but Seeking. Nicanzil was listed on green concepts but the Architect recalls it is blue-red; verify before relying on it. (c) Blue blink: Splash Portal, Nimble Thopterist, Inquisitive Puppet; commander Akal Pakal, First Among Equals. The weakest of the three.
+
+**Alchemist challenge.** Overlooked (not in the review set): Academy Manufactor + Tireless Tracker (landfall Clues, each Clue's Treasure pays for its draw); Elanor Gardner + Gilded Goose + Tireless Tracker (mono-green, Food-fetched lands trigger landfall); Cirith Ungol Patrol + Cauldron Familiar (repeatable draw and drain; the coverage gap is recursion, which is disabled); Brandywine Farmer + Lilysplash Mentor + Academy Manufactor; Bill the Pony + Kykar with cheap noncreature blinks (Bill is Luke's commander; not a deck change). Overvalued: the death-theme "engine" label (fixed to say one-shot value); Treasure Vault with Goose (fixed); single-use blinks.
+
+**Player usability (P4).** Findings applied in 30d7e43: plainer labels; "you have copies not in a deck"; evidence counts with an empty-state message; colour checkboxes labelled "Show colours that fit"; deck-section copy reconciled. Not applied: a visible commander anchor. The panel is deck-free, so it names no commander; compatible commanders are listed per discovery. Mobile: card-art blocked here, so art was not judged; no physical-device testing.
+
+**Zulaport Cutthroat (P5).** One metadata record, `bfz`, with Oracle text, no `oracleId`, no legalities. Two owned copies, not in a deck. Treated as not commander-legal, so excluded silently. Not changed: the data is the owner's import. Fix requires a metadata refresh with the owner's approval.
+
+**Replacement-effect citations (P5).** Still unverified. This sandbox cannot reach the official Comprehensive Rules text. Do not cite the CR numbers in `docs/REPLACEMENT-EFFECT-REVIEW.md` as verified.
+
+**Sharepot swap (P5).** Held. Bill's deck unchanged.
+
+**Open.** Engine verification of more concepts; the three-card artifact line; a deck-aware upgrade check; multi-card chains; the commander anchor for deck-linked use; Treasure Chest die-roll condition; metadata gap for Zulaport.
+
