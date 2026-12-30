@@ -6,9 +6,9 @@ import { collectionDiscoveryReport, DISCOVERY_UI_CAPS, filterConcepts } from '..
 const COLORS = ['W', 'U', 'B', 'R', 'G'] as const;
 const COLOR_NAME: Record<string, string> = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
 const EVIDENCE_LABEL: Record<Evidence, string> = {
-  'text-matched': 'Text-matched · not tested',
-  'engine-verified': 'Engine-verified',
-  'engine-verified-with-limitations': 'Engine-verified · with limitations',
+  'text-matched': 'Card text suggests this · not tested',
+  'engine-verified': 'Tested in the game engine',
+  'engine-verified-with-limitations': 'Tested in the game engine · some limits',
 };
 
 /**
@@ -45,19 +45,19 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
         Counts are provisional, and no result changes scores, allocations or saved data.
       </p>
       <p className="meta-text" data-testid="coverage">
-        {report.eligibleCards} owned commander-legal cards searched · {report.classifiedCards} with a recognised role · showing up to {DISCOVERY_UI_CAPS.perKind} discoveries per theme.
-        Disabled themes: {report.disabledKinds.map((k) => CONCEPT_TEXT[k]).join('; ')}.
+        Searched {report.eligibleCards} owned commander-legal cards; {report.classifiedCards} have a recognised role. Up to {DISCOVERY_UI_CAPS.perKind} discoveries are listed per theme.
+        Not shown yet: {report.disabledKinds.map((k) => CONCEPT_TEXT[k]).join('; ')}.
       </p>
 
       <fieldset>
-        <legend>Colour identity</legend>
+        <legend>Colours you can play</legend>
         {COLORS.map((c) => (
           <label key={c} style={{ marginRight: '0.75rem' }}>
-            <input type="checkbox" checked={colors.has(c)} onChange={() => toggleColor(c)} aria-label={`Within ${COLOR_NAME[c]}`} />
+            <input type="checkbox" checked={colors.has(c)} onChange={() => toggleColor(c)} aria-label={`Show colours that fit ${COLOR_NAME[c]}`} style={{ width: 'auto', margin: '0 0.35rem 0 0' }} />
             {COLOR_NAME[c]}
           </label>
         ))}
-        <p className="meta-text">Select colours to show discoveries whose combined colour identity fits within them. Colourless discoveries always fit.</p>
+        <p className="meta-text">Tick the colours you can play. A discovery shows when every colour it needs is ticked. Colourless discoveries always show.</p>
       </fieldset>
 
       <label>Mechanical theme
@@ -71,7 +71,9 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
       <label>Evidence
         <select aria-label="Evidence" value={evidence} onChange={(e) => setEvidence(e.target.value as Evidence | '')}>
           <option value="">Any evidence</option>
-          {(Object.keys(EVIDENCE_LABEL) as Evidence[]).map((e) => <option key={e} value={e}>{EVIDENCE_LABEL[e]}</option>)}
+          {(Object.keys(EVIDENCE_LABEL) as Evidence[]).map((e) => (
+            <option key={e} value={e}>{EVIDENCE_LABEL[e]} ({report.concepts.filter((c) => c.evidence === e).length})</option>
+          ))}
         </select>
       </label>{' '}
       <label>Card
@@ -82,6 +84,7 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
       </label>
 
       <p role="status">{shown.length} of {report.concepts.length} discoveries shown</p>
+      {shown.length === 0 && <p className="meta-text">No discovery matches these filters. Clear a filter to see more.</p>}
 
       <ul className="collection-discovery-list" style={{ listStyle: 'none', padding: 0 }}>
         {shown.map((c) => (
@@ -97,24 +100,24 @@ function ConceptRow({ concept: c, open, onToggle }: { concept: Concept; open: bo
   const colours = c.requiredColors.length ? c.requiredColors.map((x) => COLOR_NAME[x] ?? x).join(' + ') : 'Colourless';
   return (
     <li style={{ borderTop: '1px solid var(--border, #ddd)', padding: '0.5rem 0' }}>
-      <button className="management-button" aria-expanded={open} onClick={onToggle} style={{ textAlign: 'left', width: '100%' }}>
+      <button className="management-button" aria-expanded={open} onClick={onToggle} style={{ textAlign: 'left', width: '100%', overflowWrap: 'anywhere', whiteSpace: 'normal' }}>
         <strong>{a.name}</strong> + <strong>{b.name}</strong>
-        <span className="meta-text"> · {colours} · {c.availableNow ? 'copies available' : 'copies in a deck'} · {EVIDENCE_LABEL[c.evidence]}</span>
+        <span className="meta-text"> · {colours} · {c.availableNow ? 'you have copies not in a deck' : 'some copies are in a deck'} · {EVIDENCE_LABEL[c.evidence]}</span>
       </button>
       {open && (
         <div style={{ paddingLeft: '0.75rem', marginTop: '0.5rem' }}>
           <p>{c.text}.</p>
-          <p><strong>Participants</strong></p>
+          <p><strong>Cards involved</strong></p>
           <ul>
             {c.participants.map((p) => (
               <li key={p.scryfallId}>
-                {p.name} <span className="meta-text">({p.role}; {p.ownedUnassigned} unassigned of {p.ownedTotal} owned)</span>
+                {p.name} <span className="meta-text">({p.role === 'producer' ? 'provides' : 'uses'}; {p.ownedUnassigned} of your {p.ownedTotal} copies not in a deck)</span>
                 {c.alreadyInDeck.includes(p.name) && <span className="meta-text"> · already in a saved deck</span>}
               </li>
             ))}
           </ul>
-          <p><strong>Sequence</strong>: the {a.role === 'producer' ? a.name : b.name} creates or enables the effect; the {a.role === 'consumer' ? a.name : b.name} responds to it.</p>
-          <p><strong>Compatible owned commanders</strong>: {c.potentialCommanders.length ? `${c.potentialCommanders.slice(0, 8).map((x) => x.name).join(', ')}${c.potentialCommanders.length > 8 ? ` and ${c.potentialCommanders.length - 8} more` : ''}` : 'none owned with this colour identity'}</p>
+          <p><strong>How it works</strong>: {a.role === 'producer' ? a.name : b.name} creates or enables the effect, and {a.role === 'consumer' ? a.name : b.name} responds to it.</p>
+          <p><strong>Commanders you own that fit</strong>: {c.potentialCommanders.length ? `${c.potentialCommanders.slice(0, 8).map((x) => x.name).join(', ')}${c.potentialCommanders.length > 8 ? ` and ${c.potentialCommanders.length - 8} more` : ''}` : 'none owned with this colour identity'}</p>
           <p><strong>Evidence</strong>: {EVIDENCE_LABEL[c.evidence]}. {c.limitation}</p>
         </div>
       )}

@@ -238,4 +238,51 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     const c = out.find((x) => x.kind === 'sacrifice-death-engine')!;
     expect(c.potentialCommanders).toHaveLength(6);
   });
+
+  it('negative control: a Food sacrifice in a trigger is not a sacrifice cost (Nuka-Cola)', () => {
+    const NUKA2 = card({ name: 'Nuka-Cola Vending Machine', scryfallId: 'nuka3', typeLine: 'Artifact', colorIdentity: [],
+      oracleText: '{1}, {T}: Create a Food token.\nWhenever you sacrifice a Food, create a tapped Treasure token.' });
+    const out = discoverCollection([NUKA2, SOLEMN_FOR_TEST]);
+    expect(out.filter((c) => c.kind === 'sacrifice-death-engine' && c.participants.some((p) => p.name === 'Nuka-Cola Vending Machine'))).toHaveLength(0);
+  });
+
+  it('negative control: Gilded Goose sacrificing a Food is not a death outlet for Solemn Simulacrum', () => {
+    const GOOSE3 = card({ name: 'Gilded Goose', scryfallId: 'goose3', typeLine: 'Creature — Bird', colorIdentity: ['G'],
+      oracleText: '{1}, {T}: Create a Food token.\n{T}, Sacrifice a Food: Add one mana of any color.' });
+    const out = discoverCollection([GOOSE3, SOLEMN_FOR_TEST]);
+    expect(out.filter((c) => c.kind === 'sacrifice-death-engine')).toHaveLength(0);
+  });
+
+  it('negative control: an ability that adds a counter is not a mana ability (Clue sacrifice)', () => {
+    const COUNTER = card({ name: 'Counter Clue Thing', scryfallId: 'cct', typeLine: 'Artifact', colorIdentity: ['G'],
+      oracleText: 'Sacrifice a Clue: Add a +1/+1 counter on target creature.' });
+    const out = discoverCollection([COUNTER, BILL]);
+    expect(out.filter((c) => c.kind === 'artifact-mana-conversion')).toHaveLength(0);
+  });
+
+  it('negative control: a counter doubler is not a token multiplier even if the card also makes tokens elsewhere', () => {
+    const DOUBLER = card({ name: 'Counter Doubler', scryfallId: 'cdbl', typeLine: 'Enchantment', colorIdentity: ['G'],
+      oracleText: 'If an effect would put one or more +1/+1 counters on a permanent you control, it puts twice that many of those counters on that permanent instead. Whenever you create a token, draw a card.' });
+    const out = discoverCollection([PUPPET_FOR_TEST, DOUBLER]);
+    expect(out.filter((c) => c.kind === 'token-multiplier' && c.participants.some((p) => p.name === 'Counter Doubler'))).toHaveLength(0);
+  });
+
+  it('negative control: "another creature enters" cannot be the blinked card itself (Soul Warden)', () => {
+    const WARDEN = card({ name: 'Soul Warden', scryfallId: 'warden', typeLine: 'Creature — Human Cleric', colorIdentity: ['W'],
+      oracleText: 'Whenever another creature enters, you gain 1 life.' });
+    const out = discoverCollection([DAYDREAM_FOR_TEST, WARDEN]);
+    expect(out.filter((c) => c.kind === 'blink-enter-engine' && c.participants.some((p) => p.name === 'Soul Warden'))).toHaveLength(0);
+  });
+
+  it('negative control: a blink that returns the card to hand is not a re-entry producer', () => {
+    const BOUNCE = card({ name: 'Bounce Blink', scryfallId: 'bounce', typeLine: 'Instant', colorIdentity: ['W'],
+      oracleText: 'Exile target creature you control, then return it to its owner\'s hand.' });
+    const out = discoverCollection([BOUNCE, PUPPET_FOR_TEST]);
+    expect(out.filter((c) => c.kind === 'blink-enter-engine')).toHaveLength(0);
+  });
 });
+
+const SOLEMN_FOR_TEST = card({ name: 'Solemn Simulacrum', scryfallId: 'solemn2', typeLine: 'Artifact Creature — Golem', colorIdentity: [],
+  oracleText: 'When Solemn Simulacrum enters, you may search your library for a basic land card.\nWhen Solemn Simulacrum dies, you may draw a card.' });
+const DAYDREAM_FOR_TEST = card({ name: 'Daydream', scryfallId: 'daydream2', typeLine: 'Sorcery', colorIdentity: ['W'],
+  oracleText: 'Exile target creature you control, then return that card to the battlefield under your control. Put a +1/+1 counter on it.' });

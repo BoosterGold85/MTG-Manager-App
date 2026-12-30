@@ -89,15 +89,16 @@ export const ROLES = {
   // Must be about tokens: a counter doubler ("twice that many ... counters") is not a token multiplier.
   // A replacement effect: it must say "would" ("If you would create ..."). A conditional add-on inside a trigger
   // ("If you rolled 6 or higher, instead create that token and a Treasure") is not a multiplier.
-  multipliesTokens: (t: string) => /\btokens?\b/i.test(t) && /\bwould (create|be created)\b|twice that many/i.test(t),
-  sacrificesOwnPermanent: (t: string) => /\bSacrifice (a|an|another|one or more|two) (creature|artifact|Food|Treasure|Clue|token)s?\b/i.test(t),
+  multipliesTokens: (t: string) => sentences(t).some((x) => /\btokens?\b/i.test(x) && /\bwould (create|be created)\b|twice that many|instead create/i.test(x)),
+  sacrificesOwnPermanent: (t: string) => sentences(t).some((x) => isSacrificeCost(x) && /\bSacrifice (a|an|another|one or more|two) (creature|artifact|Food|Treasure|Clue|token)s?\b/i.test(x)),
+  sacrificesCreatureOrArtifact: (t: string) => sentences(t).some((x) => isSacrificeCost(x) && /\bsacrifice (a|an|another|one or more|two) (creature|artifact)s?\b/i.test(x)),
   sacrificePayoff: (t: string) => /\bwhenever you sacrifice\b|\bwhen you sacrifice\b|\bwhenever (a|another) [^.]*\b(is sacrificed|dies)\b/i.test(t),
   deathTrigger: (t: string) => /\b(whenever|when) [^.,]*\bdies\b/i.test(t),
-  etbCreature: (t: string) => /\b(when|whenever) [^.,]*\benters\b/i.test(t),
-  blinks: (t: string) => /\bexile (target|up to one|a|another) [^.]*, then return\b/i.test(t),
+  etbCreature: (t: string) => /\b(when|whenever) (?!another\b)[^.,]*\benters\b/i.test(t),
+  blinks: (t: string) => /\bexile (target|up to one|a|another) [^.]*, then return [^.]*\bto the battlefield\b/i.test(t),
   returnsFromGraveyard: (t: string) => /\breturn (target|up to|a|an|all|each)? ?[^.]*\bfrom (your|a|an|your) graveyard\b/i.test(t),
   putsIntoGraveyard: (t: string) => /\bdies\b|\bdiscard|\bput into (your|a) graveyard|\bmill\b/i.test(t),
-  artifactSacMana: (t: string) => /\bSacrifice (an|a) (artifact|Food|Treasure|Clue)[^:.\n]*:\s*Add\b/i.test(t),
+  artifactSacMana: (t: string) => /\bSacrifice (an|a) (artifact|Food|Treasure|Clue)[^:.\n]*:\s*Add (\{|one |two |three |\w+ mana)/i.test(t),
   sacrificeDraws: (t: string) => /\bSacrifice[^:.\n]*:[^.\n]*\bdraw\b/i.test(t) || /\bwhen(ever)? you sacrifice[^.]*\bdraw\b/i.test(t),
 };
 
@@ -137,6 +138,9 @@ export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: 
     case 'artifact-mana-conversion':
       // The sacrifice-for-mana ability must sacrifice a token type the producer actually creates (Goose: Food, not Treasure).
       return intersects(createdTypes(p.oracleText), sacrificedTypes(q.oracleText));
+    case 'sacrifice-death-engine':
+      // The outlet must sacrifice a creature or artifact; a Food sacrifice never kills a creature (Gilded Goose).
+      return ROLES.sacrificesCreatureOrArtifact(p.oracleText);
     case 'token-multiplier': {
       // A multiplier that names token types only applies to those types (Academy Manufactor: Clue, Food, Treasure).
       // "artifact tokens" restricts the replacement to artifact tokens: the producer must create one (Food, Treasure, Clue,
@@ -186,7 +190,14 @@ export function createdTypes(t: string): Set<string> {
   return new Set([...unconditional(t).matchAll(CREATED)].map((m) => m[1]));
 }
 export function sacrificedTypes(t: string): Set<string> {
-  return new Set([...t.matchAll(/\bsacrifice (?:a|an|another|one or more|two)?\s*(Food|Treasure|Clue)\b/gi)].map((m) => m[1]));
+  return new Set([...t.matchAll(/\bsacrifice (?:a|an|another|one or more|two|three)?\s*(Food|Treasure|Clue)s?\b/gi)].map((m) => m[1]));
+}
+export function sentences(t: string): string[] {
+  return t.split(/(?<=[.\n])\s+|\n/).filter(Boolean);
+}
+/** A sacrifice that is a cost: in an activated ability (before a colon) or an additional-cost sentence. */
+export function isSacrificeCost(sentence: string): boolean {
+  return /^[^:]*:/.test(sentence) && !/^\s*(Whenever|When|If|At)\b/i.test(sentence) || /\badditional cost\b/i.test(sentence);
 }
 const intersects = (a: Set<string>, b: Set<string>) => [...a].some((x) => b.has(x));
 
