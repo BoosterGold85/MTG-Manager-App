@@ -96,4 +96,26 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
     const out = discoverCollection([IRONWORKS, DISPUTE_REMINDER]);
     expect(out.filter((c) => c.kind === 'artifact-mana-conversion' && c.participants.some((p) => p.role === 'consumer' && p.name === 'Deadly Dispute'))).toHaveLength(0);
   });
+
+  it('negative control: two printings of one Oracle identity never pair with each other', () => {
+    const printingA = { ...PLUNDERER, scryfallId: 'plund-a', oracleId: 'same-oracle' };
+    const printingB = { ...CROOK, scryfallId: 'plund-b', oracleId: 'same-oracle', name: 'Pitiless Plunderer', oracleText: 'Whenever another creature you control dies, create a Treasure token.' };
+    const out = discoverCollection([DISPUTE, printingA, printingB]);
+    expect(out.some((c) => c.participants[0].oracleId === c.participants[1].oracleId)).toBe(false);
+  });
+
+  it('flags a participant already in a deck instead of presenting it as free', () => {
+    const out = discoverCollection([BILL, PLUNDERER], { deckOracleIds: [PLUNDERER.oracleId] });
+    const food = out.find((c) => c.kind === 'treasure-food-clue-sacrifice')!;
+    expect(food.alreadyInDeck).toEqual(['Pitiless Plunderer']);
+  });
+
+  it('per-card cap holds across printings of the same Oracle identity', () => {
+    const many = [BILL, CARROT, PLUNDERER, CROOK, DISPUTE, MANUFACTOR, SUNBORN, IRONWORKS,
+      { ...CROOK, scryfallId: 'crook-2' }];
+    const out = discoverCollection(many, { perKind: 6, perCard: 2 });
+    const use = new Map<string, number>();
+    for (const c of out) for (const p of c.participants) use.set(p.oracleId, (use.get(p.oracleId) ?? 0) + 1);
+    for (const n of use.values()) expect(n).toBeLessThanOrEqual(2);
+  });
 });

@@ -24,6 +24,14 @@ export interface CollectionDiscoveryCard {
   ownedTotal: number;
 }
 
+/** Optional deck context. Collection Discovery is deck-free; a concept that uses a card already in a deck is flagged, not hidden. */
+export interface DiscoveryOptions {
+  perKind?: number;
+  perCard?: number;
+  /** Oracle identities already present in any deck (any quantity). */
+  deckOracleIds?: string[];
+}
+
 export type ConceptKind =
   | 'treasure-food-clue-sacrifice'
   | 'token-multiplier'
@@ -48,6 +56,7 @@ export type Evidence = 'text-matched' | 'engine-verified' | 'engine-verified-wit
 
 export interface Participant {
   scryfallId: string;
+  oracleId: string;
   name: string;
   role: 'producer' | 'consumer';
   colorIdentity: string[];
@@ -64,6 +73,8 @@ export interface Concept {
   requiredColors: string[];
   /** True when both participants are commander legal and have at least one unassigned physical copy. */
   availableNow: boolean;
+  /** Participants whose Oracle identity is already in a deck. A legal upgrade for that deck must not reuse them. */
+  alreadyInDeck: string[];
   potentialCommanders: { name: string; scryfallId: string }[];
   evidence: Evidence;
   limitation: string;
@@ -129,9 +140,10 @@ const sortIds = (a: string[]) => [...new Set(a)].sort();
  * Builds concepts from owned cards. Bounded: at most `perKind` concepts per kind and each card appears in at most
  * `perCard` concepts, so common pairings do not flood the result.
  */
-export function discoverCollection(cards: CollectionDiscoveryCard[], options: { perKind?: number; perCard?: number } = {}): Concept[] {
+export function discoverCollection(cards: CollectionDiscoveryCard[], options: DiscoveryOptions = {}): Concept[] {
   const perKind = options.perKind ?? 3;
   const perCard = options.perCard ?? 2;
+  const inDeck = new Set(options.deckOracleIds ?? []);
   const usage = new Map<string, number>();
   const out: Concept[] = [];
   // Reminder text is not an ability of the card (it describes a token's or keyword's rules), so it is removed before matching.
@@ -143,7 +155,8 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: { 
     const consumers = eligible.filter((c) => isConsumerOf(kind, c));
     const candidates: Concept[] = [];
     for (const p of producers) for (const q of consumers) {
-      if (p.scryfallId === q.scryfallId) continue;
+      // Two printings of one card are one card; a concept needs two different Oracle identities.
+      if (p.oracleId === q.oracleId) continue;
       const requiredColors = sortIds([...p.colorIdentity, ...q.colorIdentity]);
       const participants: [Participant, Participant] = [toParticipant(p, 'producer'), toParticipant(q, 'consumer')];
       const availableNow = participants.every((x) => x.ownedUnassigned > 0);
@@ -160,6 +173,7 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: { 
         participants,
         requiredColors,
         availableNow,
+        alreadyInDeck: participants.filter((x) => inDeck.has(x.oracleId)).map((x) => x.name),
         potentialCommanders,
         evidence: verified && VERIFIED_CONCEPTS[id] ? verified.evidence : 'text-matched',
         limitation: verified && VERIFIED_CONCEPTS[id] ? verified.limitation : 'Oracle text matched only. Outcome not demonstrated; needs engine verification or review.',
@@ -174,7 +188,7 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: { 
     let taken = 0;
     for (const c of candidates) {
       if (taken >= perKind) break;
-      const ids = c.participants.map((x) => x.scryfallId);
+      const ids = c.participants.map((x) => x.oracleId);
       if (ids.some((id) => (usage.get(id) ?? 0) >= perCard)) continue;
       ids.forEach((id) => usage.set(id, (usage.get(id) ?? 0) + 1));
       out.push(c);
@@ -185,5 +199,5 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: { 
 }
 
 function toParticipant(c: CollectionDiscoveryCard, role: Participant['role']): Participant {
-  return { scryfallId: c.scryfallId, name: c.name, role, colorIdentity: c.colorIdentity, ownedUnassigned: c.ownedUnassigned, ownedTotal: c.ownedTotal, commanderLegal: c.commanderLegal };
+  return { scryfallId: c.scryfallId, oracleId: c.oracleId, name: c.name, role, colorIdentity: c.colorIdentity, ownedUnassigned: c.ownedUnassigned, ownedTotal: c.ownedTotal, commanderLegal: c.commanderLegal };
 }
