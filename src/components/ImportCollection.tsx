@@ -18,6 +18,9 @@ import { collectionRepository } from "../storage/collectionRepository";
 import { parseFile } from "../import/parseFile";
 import { prepareImport } from "../import/prepare";
 import { Dialog } from "./Dialog";
+import { inventoryReplacement } from "../import/replacement";
+import type { ReplacementPreview } from "../import/replacement";
+import { collectionBackup } from "../storage/collectionManagement";
 function downloadProblems(problems: ImportProblem[]) {
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(problems, null, 2)], { type: "application/json" }),
@@ -92,6 +95,21 @@ export function ImportCollection({
   const [plan, setPlan] = useState<ImportPlan | null>(null);
   const [saved, setSaved] = useState<CollectionState | null>(null);
   const [error, setError] = useState("");
+  const [mode, setMode] = useState<"merge" | "replace">("merge");
+  const [replacement, setReplacement] = useState<ReplacementPreview | null>(null);
+  const [backupRevision, setBackupRevision] = useState<number | null>(null);
+  const [backupSaved, setBackupSaved] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [backingUp, setBackingUp] = useState(false);
+  const previewGeneration = useRef(0);
+  const backupInFlight = useRef(false);
+  function resetReplacement() {
+    previewGeneration.current++;
+    setReplacement(null);
+    setBackupRevision(null);
+    setBackupSaved(false);
+    setConfirmed(false);
+  }
   const resumeInput=useRef<{parsed:ParsedImport;filename:string}|null>(null);
   const input = useRef<HTMLInputElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -121,7 +139,12 @@ export function ImportCollection({
     resumeInput.current={parsed,filename};
     try {
       const preview=await prepareImport(parsed,filename,repository,next.signal,message=>{if(mounted.current)setProgress(message);});
-      if(mounted.current && !next.signal.aborted) {setPlan(preview);setPhase('preview');}
+      const result = mode === "replace" ? inventoryReplacement(await repository.load(), preview) : null;
+      if(mounted.current && !next.signal.aborted) {
+        setReplacement(result);
+        setPlan(result && result.blocked === null ? result.plan : preview);
+        setPhase('preview');
+      }
     } catch(reason) {
       if(mounted.current && !next.signal.aborted) {
         setPlan(null);
@@ -133,12 +156,12 @@ export function ImportCollection({
   async function retryUnresolved() {
     const input=resumeInput.current;if(!input) return;
     controller.current?.abort();const next=new AbortController();controller.current=next;
-    setError('');setPlan(null);setPhase('parsing');setProgress('Retrying remaining card lookups. Successful matches are cached…');
+    resetReplacement();setError('');setPlan(null);setPhase('parsing');setProgress('Retrying remaining card lookups. Successful matches are cached…');
     await lookup(input.parsed,input.filename,next);
   }
   async function choose(file:File) {
     controller.current?.abort();const next=new AbortController();controller.current=next;
-    resumeInput.current=null;setError('');setPlan(null);setPhase('parsing');setProgress('Reading your export…');
+    resetReplacement();resumeInput.current=null;setError('');setPlan(null);setPhase('parsing');setProgress('Reading your export…');
     try {
       const parsed=await parseFile(file,next.signal);
       if(!next.signal.aborted) await lookup(parsed,file.name,next);
@@ -146,8 +169,43 @@ export function ImportCollection({
       if(mounted.current && !next.signal.aborted) {setError(reason instanceof Error?reason.message:'Could not read this CSV.');setPhase('error');}
     }
   }
+  const canReplace = mode === "replace" && plan !== null && replacement?.blocked === null
+    && backupRevision === plan.baseRevision && backupSaved && confirmed && !backingUp;
+  async function backupBeforeReplacement() {
+    if (!plan || replacement?.blocked !== null || backupInFlight.current) return;
+    const generation = previewGeneration.current;
+    backupInFlight.current = true;
+    setBackingUp(true);
+    setBackupRevision(null);
+    setBackupSaved(false);
+    setError("");
+    try {
+      const json = await collectionBackup(repository);
+      const revision = (JSON.parse(json) as { collection: CollectionState }).collection.revision;
+      if (generation !== previewGeneration.current || !mounted.current) return;
+      if (revision !== plan.baseRevision)
+        throw new Error("Your collection changed. Choose the CSV again before saving a backup.");
+      const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `mtg-manager-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      try {
+        document.body.append(link); link.click(); link.remove();
+      } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      setBackupRevision(revision);
+    } catch (reason) {
+      if (mounted.current && generation === previewGeneration.current)
+        setError(reason instanceof Error ? reason.message : "Could not save the current backup.");
+    } finally {
+      backupInFlight.current = false;
+      if (mounted.current) setBackingUp(false);
+    }
+  }
   async function commit() {
-    if (!plan || committing.current) return;
+    if (!plan || committing.current || (mode === "replace" && !canReplace)) return;
     committing.current = true;
     setError("");
     setPhase("importing");
@@ -217,6 +275,21 @@ export function ImportCollection({
         />
         {(phase === "upload" || phase === "error") && (
           <>
+            <fieldset className="sync-note">
+              <legend>Import mode</legend>
+              <label>
+                <input type="radio" name="collection-import-mode" checked={mode === "merge"}
+                  onChange={() => { resetReplacement(); setMode("merge"); }} />
+                Update inventory
+              </label>
+              <p>Cards omitted from the file stay in your inventory.</p>
+              <label>
+                <input type="radio" name="collection-import-mode" checked={mode === "replace"}
+                  onChange={() => { resetReplacement(); setMode("replace"); }} />
+                Replace complete inventory
+              </label>
+              <p>Use a complete export. Your saved decks stay intact; absent cards are removed from owned inventory.</p>
+            </fieldset>
             <section className="import-upload">
               <span className="import-emblem">
                 <FileUp size={30} strokeWidth={1.3} />
@@ -244,8 +317,8 @@ export function ImportCollection({
                 Matching rows are combined by printing, finish, language,
                 condition, and binder/list. Their quantities are summed within
                 this file, then <strong>replace</strong> the saved totals—not
-                added again. Cards absent from the export stay in your
-                collection.
+                added again. {mode === "merge" ? "Cards absent from the export stay in your collection." :
+                  "Cards absent from the export cease to count as owned. Saved deck reservations are preserved."}
               </p>
               <p>
                 Use Scryfall IDs or set codes + collector numbers for the most
@@ -313,15 +386,41 @@ export function ImportCollection({
               {plan.summary.totalRows.toLocaleString()} CSV rows ·{" "}
               {plan.summary.copies.toLocaleString()} recognized copies.
               Quantities in this file replace matching saved totals. Duplicate
-              rows are summed, not discarded. Omitted records are kept.
+              rows are summed, not discarded. {mode === "merge" ? "Omitted records are kept." :
+                "This replacement treats the CSV as your complete owned inventory."}
             </p>
+            {mode === "replace" && replacement && (replacement.blocked !== null ? (
+              <p className="import-error" role="alert">{replacement.blocked}</p>
+            ) : (
+              <section className="sync-note">
+                <h3>Replace inventory — preserve decks</h3>
+                <p>{replacement.removed} owned records removed · {replacement.retainedZero} records kept because saved decks still need those copies (0 owned).</p>
+                <p>Deck copies missing: {replacement.shortfalls.reduce((sum, item) => sum + item.missing, 0)}. Existing reservations are unchanged.</p>
+                {replacement.shortfalls.map(({item, name, missing, affectedDecks}) => (
+                  <div key={item.id}>
+                    <strong>{name} · {item.setCode.toUpperCase()} #{item.collectorNumber} · {item.finish} · {item.language} · {item.condition} · {item.binderName || "(no binder)"}</strong>
+                    <p>Owned {item.quantityOwned} · reserved {item.quantityAssigned} · available {item.quantityUnassigned} · shortage {missing}</p>
+                    <p>Affected decks: {affectedDecks.map((deck) => `${deck.name} (${deck.reserved} reserved)`).join(", ") || "Unresolved reservations"}. No deck receives priority automatically.</p>
+                  </div>
+                ))}
+                <button className="primary-button" disabled={backingUp} onClick={() => void backupBeforeReplacement()}>
+                  {backingUp ? "Preparing backup…" : "Download current backup"}
+                </button>
+                <label><input type="checkbox" checked={backupSaved} disabled={backingUp || backupRevision !== plan.baseRevision} onChange={(e) => setBackupSaved(e.target.checked)} />
+                  I have saved the downloaded backup somewhere I can find it.
+                </label>
+                <label><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
+                  I understand this replaces my owned inventory. My saved decks will not be deleted or modified.
+                </label>
+              </section>
+            ))}
             {plan.warnings.map((w) => (
               <p key={w} className="import-warning">
                 <TriangleAlert size={16} />
                 {w}
               </p>
             ))}
-            {!plan.summary.recognized && (
+            {mode === "merge" && !plan.summary.recognized && (
               <p className="import-warning">
                 No cards are ready to import. Confirming will save problem rows
                 for review only; it will not add cards.
@@ -359,8 +458,7 @@ export function ImportCollection({
                 {plan.entries.length > 30 && (
                   <p>
                     Showing the first 30 of{" "}
-                    {plan.entries.length.toLocaleString()} records. All
-                    recognized records will be saved.
+                    {plan.entries.length.toLocaleString()} records. {mode === "replace" && replacement?.blocked !== null ? "Replacement is blocked." : "All recognized records will be saved."}
                   </p>
                 )}
               </section>
@@ -380,7 +478,7 @@ export function ImportCollection({
               </span>
               <p className="eyebrow">SAVED IN THIS BROWSER</p>
               <h3>
-                {plan.problems.length
+                {mode === "replace" ? "Inventory replaced — decks preserved" : plan.problems.length
                   ? "Imported, with rows to review"
                   : "Collection imported"}
               </h3>
@@ -388,6 +486,9 @@ export function ImportCollection({
                 {plan.summary.newRecords} new · {plan.summary.updated} updated ·{" "}
                 {plan.summary.unchanged} unchanged records.
               </p>
+              {mode === "replace" && replacement?.blocked === null && (
+                <p>{replacement.removed} owned records removed · {replacement.retainedZero} records kept at zero ownership · {replacement.shortfalls.reduce((sum, item) => sum + item.missing, 0)} deck copies missing. Review allocation conflicts in Decks.</p>
+              )}
               <p>
                 {plan.problems.length
                   ? `${plan.problems.length} problem rows were saved for correction. Your recognized cards are ready in the binder.`
@@ -404,14 +505,15 @@ export function ImportCollection({
             <button
               className="text-button"
               onClick={() => {
+                resetReplacement();
                 setPhase("upload");
                 setError("");
               }}
             >
               Back to upload
             </button>
-            <button className="primary-button" onClick={() => void commit()}>
-              {plan?.summary.recognized
+            <button className="primary-button" disabled={mode === "replace" && !canReplace} onClick={() => void commit()}>
+              {mode === "replace" ? "Confirm inventory replacement" : plan?.summary.recognized
                 ? "Confirm import"
                 : "Save problem rows"}
             </button>
