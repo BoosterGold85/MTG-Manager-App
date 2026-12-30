@@ -107,6 +107,8 @@ export function ImportCollection({
   const [progress, setProgress] = useState("Reading your export…");
   const [plan, setPlan] = useState<ReplacementPlan | null>(null);
   const [mode, setMode] = useState<ImportMode>("merge");
+  // A replacement cannot be confirmed until a restorable backup of the current collection was downloaded for this preview.
+  const [backupSaved, setBackupSaved] = useState(false);
   const [saved, setSaved] = useState<CollectionState | null>(null);
   const [error, setError] = useState("");
   const resumeInput=useRef<{parsed:ParsedImport;filename:string}|null>(null);
@@ -141,7 +143,7 @@ export function ImportCollection({
       const preview = mode === "replace"
         ? await prepareReplacementImport(parsed,filename,repository,next.signal,onProgress)
         : mergePreview(await prepareImport(parsed,filename,repository,next.signal,onProgress));
-      if(mounted.current && !next.signal.aborted) {setPlan(preview);setPhase('preview');}
+      if(mounted.current && !next.signal.aborted) {setPlan(preview);setBackupSaved(false);setPhase('preview');}
     } catch(reason) {
       if(mounted.current && !next.signal.aborted) {
         setPlan(null);
@@ -247,7 +249,7 @@ export function ImportCollection({
                 file. You’ll review every change before saving.
               </p>
               <fieldset className="import-mode">
-                <legend>How should this file change your collection?</legend>
+                <legend>What does this file represent?</legend>
                 <label>
                   <input
                     type="radio"
@@ -256,8 +258,8 @@ export function ImportCollection({
                     onChange={() => setMode("merge")}
                   />
                   <span>
-                    <strong>Merge</strong> — add or update the cards in this
-                    file. Cards absent from it stay in your collection.
+                    <strong>Update inventory</strong> — add or update the cards
+                    in this file. Keep everything else.
                   </span>
                 </label>
                 <label>
@@ -268,9 +270,9 @@ export function ImportCollection({
                     onChange={() => setMode("replace")}
                   />
                   <span>
-                    <strong>Replace whole collection</strong> — this file is
-                    your complete inventory. Cards absent from it are removed,
-                    unless a deck still holds copies; those are shown as missing.
+                    <strong>Replace inventory</strong> — this file is my full
+                    inventory. Cards not in it leave my inventory. Decks are
+                    never changed.
                   </span>
                 </label>
               </fieldset>
@@ -359,18 +361,45 @@ export function ImportCollection({
             </dl>
             {plan.summary.mode === "replace" && (
               <section className="import-replace">
-                <h3>Replace whole collection</h3>
-                <p>
-                  {plan.summary.removed} record(s) will be removed.{" "}
-                  {plan.summary.missing} record(s) are absent from this file
-                  but still held by a deck: they stay in the deck as missing
-                  copies. Nothing is assigned to a different printing.
-                </p>
+                <h3>Replace inventory</h3>
+                {plan.entries.some((e) => e.status === "removed" && e.item.quantityAssigned === 0) && (
+                  <>
+                    <p>These cards leave your inventory:</p>
+                    <ul>
+                      {plan.entries
+                        .filter((e) => e.status === "removed" && e.item.quantityAssigned === 0)
+                        .map((e) => (
+                          <li key={e.item.id}>
+                            {e.name}: {e.previousQuantity} owned → 0
+                          </li>
+                        ))}
+                    </ul>
+                  </>
+                )}
+                {plan.shortfalls.length > 0 && (
+                  <p>
+                    {plan.shortfalls.reduce((n, g) => n + g.short, 0)} copies that
+                    decks use will show as missing. Nothing is assigned to a
+                    different printing.
+                  </p>
+                )}
                 <button
-                  className="text-button"
-                  onClick={() => void downloadBackup(repository)}
+                  className="secondary-button"
+                  onClick={() =>
+                    void downloadBackup(repository)
+                      .then(() => setBackupSaved(true))
+                      .catch((reason) =>
+                        setError(
+                          reason instanceof Error
+                            ? `Backup not saved: ${reason.message} Replacement is locked until a backup is saved.`
+                            : "Backup not saved. Replacement is locked until a backup is saved.",
+                        ),
+                      )
+                  }
                 >
-                  Download backup first
+                  {backupSaved
+                    ? "Backup saved ✓"
+                    : "Save backup of my current collection (required)"}
                 </button>
               </section>
             )}
@@ -379,15 +408,14 @@ export function ImportCollection({
                 <TriangleAlert size={16} />
                 <div>
                   <p>
-                    {plan.shortfalls.length} card(s) are assigned to decks in
-                    more copies than you own. Those decks keep their list; the
-                    missing copies are not filled in automatically.
+                    {plan.shortfalls.length} card(s) have fewer owned copies than
+                    decks use. Missing copies are not moved between decks.
                   </p>
                   <ul>
-                    {plan.shortfalls.slice(0, 10).map((gap) => (
+                    {plan.shortfalls.map((gap) => (
                       <li key={gap.itemId}>
-                        {gap.name}: owned {gap.owned} · assigned {gap.assigned}{" "}
-                        (short {gap.short})
+                        {gap.name}: {gap.owned} owned, {gap.assigned} in decks,{" "}
+                        {gap.short} missing. Your decks keep these cards.
                       </li>
                     ))}
                   </ul>
@@ -498,10 +526,14 @@ export function ImportCollection({
             >
               Back to upload
             </button>
-            <button className="primary-button" onClick={() => void commit()}>
+            <button
+              className="primary-button"
+              disabled={plan?.summary.mode === "replace" && !backupSaved}
+              onClick={() => void commit()}
+            >
               {plan?.summary.recognized
                 ? plan.summary.mode === "replace"
-                  ? "Replace collection"
+                  ? "Replace inventory; my decks stay unchanged"
                   : "Confirm import"
                 : "Save problem rows"}
             </button>

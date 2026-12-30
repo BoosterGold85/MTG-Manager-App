@@ -42,21 +42,22 @@ test("replace mode previews removals, offers a backup, and saves only after conf
 
   // Replace with a file that no longer lists Sol Ring.
   dialog = await open(page);
-  await dialog.getByLabel(/Replace whole collection/).check();
+  await dialog.getByLabel(/Replace inventory/).check();
   await upload(page, exportCsv([fixtureRow(forest, 5)]));
-  await expect(dialog.getByText("1 record(s) will be removed.")).toBeVisible();
-  await expect(
-    dialog.getByRole("button", { name: "Replace collection", exact: true }),
-  ).toBeVisible();
+  await expect(dialog.getByText("These cards leave your inventory:")).toBeVisible();
+  const confirm = dialog.getByRole("button", { name: "Replace inventory; my decks stay unchanged", exact: true });
+  // Replacement is locked until a backup has been saved for this preview.
+  await expect(confirm).toBeDisabled();
 
-  // The backup is offered before anything is saved, and downloads a restorable file.
+  // The backup downloads a restorable file.
   const downloadPromise = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "Download backup first" }).click();
+  await dialog.getByRole("button", { name: "Save backup of my current collection (required)" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("mtg-manager-collection-backup.json");
+  await expect(confirm).toBeEnabled();
 
   // Confirming saves the replacement.
-  await dialog.getByRole("button", { name: "Replace collection", exact: true }).click();
+  await confirm.click();
   await expect(
     page.getByRole("heading", { name: "Collection imported", exact: true }),
   ).toBeVisible();
