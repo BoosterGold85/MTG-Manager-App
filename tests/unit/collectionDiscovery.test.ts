@@ -223,4 +223,19 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     const out = discoverCollection([VAULT, GOOSE_TEXT]);
     expect(out.filter((c) => c.kind === 'artifact-mana-conversion' && c.participants.some((p) => p.name === 'Treasure Vault') && c.participants.some((p) => p.name === 'Gilded Goose'))).toHaveLength(0);
   });
+
+  it('negative control: an equipped-creature death trigger needs equipment this scope does not model (Avarice Amulet)', () => {
+    const AMULET = card({ name: 'Avarice Amulet', scryfallId: 'amulet', typeLine: 'Artifact — Equipment', colorIdentity: [],
+      oracleText: 'Equipped creature gets +0/+2.\nWhenever equipped creature dies, create a Treasure token.\nEquip {2}' });
+    const out = discoverCollection([IRONWORKS, AMULET]);
+    expect(out.filter((c) => c.kind === 'sacrifice-death-engine' && c.participants.some((p) => p.name === 'Avarice Amulet'))).toHaveLength(0);
+  });
+
+  it('potential commanders are not truncated: a legendary commander beyond the first five is still listed', () => {
+    const cmdrs = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot'].map((n, i) => card({ name: `${n}, Commander`, scryfallId: `cmdr${i}`, typeLine: 'Legendary Creature — Human', colorIdentity: ['U'], oracleText: '' }));
+    // A colourless concept (Ironworks sacrifices Barrier): every owned legendary creature fits its identity.
+    const out = discoverCollection([IRONWORKS, BARRIER, ...cmdrs]);
+    const c = out.find((x) => x.kind === 'sacrifice-death-engine')!;
+    expect(c.potentialCommanders).toHaveLength(6);
+  });
 });

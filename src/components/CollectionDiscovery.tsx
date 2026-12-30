@@ -114,7 +114,7 @@ function ConceptRow({ concept: c, open, onToggle }: { concept: Concept; open: bo
             ))}
           </ul>
           <p><strong>Sequence</strong>: the {a.role === 'producer' ? a.name : b.name} creates or enables the effect; the {a.role === 'consumer' ? a.name : b.name} responds to it.</p>
-          <p><strong>Compatible owned commanders</strong>: {c.potentialCommanders.length ? c.potentialCommanders.map((x) => x.name).join(', ') : 'none owned with this colour identity'}</p>
+          <p><strong>Compatible owned commanders</strong>: {c.potentialCommanders.length ? `${c.potentialCommanders.slice(0, 8).map((x) => x.name).join(', ')}${c.potentialCommanders.length > 8 ? ` and ${c.potentialCommanders.length - 8} more` : ''}` : 'none owned with this colour identity'}</p>
           <p><strong>Evidence</strong>: {EVIDENCE_LABEL[c.evidence]}. {c.limitation}</p>
         </div>
       )}

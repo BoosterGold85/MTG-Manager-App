@@ -119,7 +119,8 @@ export function isConsumerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boo
   switch (kind) {
     case 'treasure-food-clue-sacrifice': return ROLES.sacrificePayoff(t) && sacrificedTypes(t).size > 0;
     case 'token-multiplier': return ROLES.multipliesTokens(t);
-    case 'sacrifice-death-engine': return ROLES.deathTrigger(t) && !ROLES.sacrificesOwnPermanent(t);
+    // "Whenever equipped creature dies" needs an equipment setup this scope does not model (Avarice Amulet).
+    case 'sacrifice-death-engine': return ROLES.deathTrigger(t) && !ROLES.sacrificesOwnPermanent(t) && !/\bequipped creature dies\b/i.test(t);
     case 'blink-enter-engine': return ROLES.etbCreature(t) && /\bCreature\b/.test(c.typeLine);
     case 'recursion-loop': return ROLES.putsIntoGraveyard(t) && !ROLES.returnsFromGraveyard(t);
     case 'artifact-mana-conversion': return ROLES.artifactSacMana(t);
@@ -263,7 +264,7 @@ export function discoverCollectionReport(cards: CollectionDiscoveryCard[], optio
       const potentialCommanders = eligible
         .filter((c) => isLegendaryCreature(c) && requiredColors.every((col) => c.colorIdentity.includes(col)))
         .map((c) => ({ name: c.name, scryfallId: c.scryfallId }))
-        .slice(0, 5);
+        .sort((a, b) => a.name.localeCompare(b.name, 'en'));
       const id = `${kind}:${p.oracleId}:${q.oracleId}`;
       const verified = VERIFIED_PAIRS[verifiedKey(kind, p.name, q.name)];
       candidates.push({
