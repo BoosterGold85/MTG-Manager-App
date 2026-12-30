@@ -1,0 +1,123 @@
+import { useMemo, useState } from 'react';
+import type { CollectionState } from '../models/collection';
+import { CONCEPT_TEXT, type Concept, type ConceptKind, type Evidence } from '../experimental/collection/collectionDiscovery';
+import { collectionDiscoveryReport, DISCOVERY_UI_CAPS, filterConcepts } from '../experimental/collection/collectionInput';
+
+const COLORS = ['W', 'U', 'B', 'R', 'G'] as const;
+const COLOR_NAME: Record<string, string> = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
+const EVIDENCE_LABEL: Record<Evidence, string> = {
+  'text-matched': 'Text-matched · not tested',
+  'engine-verified': 'Engine-verified',
+  'engine-verified-with-limitations': 'Engine-verified · with limitations',
+};
+
+/**
+ * Collection-wide discovery. Separate from deck upgrades: nothing shown here is a legal change to a saved deck.
+ * Read-only: no collection, allocation, storage or scoring writes.
+ */
+export function CollectionDiscovery({ state }: { state: CollectionState }) {
+  const report = useMemo(() => collectionDiscoveryReport(state), [state]);
+  const [colors, setColors] = useState<Set<string>>(new Set());
+  const [kind, setKind] = useState<ConceptKind | ''>('');
+  const [evidence, setEvidence] = useState<Evidence | ''>('');
+  const [cardName, setCardName] = useState('');
+  const [selected, setSelected] = useState<string>('');
+
+  const cardNames = useMemo(() => {
+    const names = new Set<string>();
+    for (const c of report.concepts) for (const p of c.participants) names.add(p.name);
+    return [...names].sort((a, b) => a.localeCompare(b, 'en'));
+  }, [report]);
+
+  const shown = useMemo(() => filterConcepts(report.concepts, { colors, kind, evidence, cardName }), [report, colors, kind, evidence, cardName]);
+  const toggleColor = (c: string) => setColors((prev) => {
+    const next = new Set(prev);
+    if (next.has(c)) next.delete(c);
+    else next.add(c);
+    return next;
+  });
+
+  return (
+    <section aria-label="Collection discovery" className="collection-discovery">
+      <h3>Collection discovery · experimental</h3>
+      <p className="meta-text">
+        Searches your whole collection for mechanical interactions. These are leads for new decks, not legal upgrades to any saved deck.
+        Counts are provisional, and no result changes scores, allocations or saved data.
+      </p>
+      <p className="meta-text" data-testid="coverage">
+        {report.eligibleCards} owned commander-legal cards searched · {report.classifiedCards} with a recognised role · showing up to {DISCOVERY_UI_CAPS.perKind} discoveries per theme.
+        Disabled themes: {report.disabledKinds.map((k) => CONCEPT_TEXT[k]).join('; ')}.
+      </p>
+
+      <fieldset>
+        <legend>Colour identity</legend>
+        {COLORS.map((c) => (
+          <label key={c} style={{ marginRight: '0.75rem' }}>
+            <input type="checkbox" checked={colors.has(c)} onChange={() => toggleColor(c)} aria-label={`Within ${COLOR_NAME[c]}`} />
+            {COLOR_NAME[c]}
+          </label>
+        ))}
+        <p className="meta-text">Select colours to show discoveries whose combined colour identity fits within them. Colourless discoveries always fit.</p>
+      </fieldset>
+
+      <label>Mechanical theme
+        <select aria-label="Mechanical theme" value={kind} onChange={(e) => setKind(e.target.value as ConceptKind | '')}>
+          <option value="">All themes</option>
+          {Object.entries(CONCEPT_TEXT).filter(([k]) => !report.disabledKinds.includes(k as ConceptKind)).map(([k, text]) => (
+            <option key={k} value={k}>{text}</option>
+          ))}
+        </select>
+      </label>{' '}
+      <label>Evidence
+        <select aria-label="Evidence" value={evidence} onChange={(e) => setEvidence(e.target.value as Evidence | '')}>
+          <option value="">Any evidence</option>
+          {(Object.keys(EVIDENCE_LABEL) as Evidence[]).map((e) => <option key={e} value={e}>{EVIDENCE_LABEL[e]}</option>)}
+        </select>
+      </label>{' '}
+      <label>Card
+        <select aria-label="Card" value={cardName} onChange={(e) => setCardName(e.target.value)}>
+          <option value="">Any card</option>
+          {cardNames.map((n) => <option key={n} value={n}>{n}</option>)}
+        </select>
+      </label>
+
+      <p role="status">{shown.length} of {report.concepts.length} discoveries shown</p>
+
+      <ul className="collection-discovery-list" style={{ listStyle: 'none', padding: 0 }}>
+        {shown.map((c) => (
+          <ConceptRow key={c.id} concept={c} open={selected === c.id} onToggle={() => setSelected(selected === c.id ? '' : c.id)} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ConceptRow({ concept: c, open, onToggle }: { concept: Concept; open: boolean; onToggle: () => void }) {
+  const [a, b] = c.participants;
+  const colours = c.requiredColors.length ? c.requiredColors.map((x) => COLOR_NAME[x] ?? x).join(' + ') : 'Colourless';
+  return (
+    <li style={{ borderTop: '1px solid var(--border, #ddd)', padding: '0.5rem 0' }}>
+      <button className="management-button" aria-expanded={open} onClick={onToggle} style={{ textAlign: 'left', width: '100%' }}>
+        <strong>{a.name}</strong> + <strong>{b.name}</strong>
+        <span className="meta-text"> · {colours} · {c.availableNow ? 'copies available' : 'copies in a deck'} · {EVIDENCE_LABEL[c.evidence]}</span>
+      </button>
+      {open && (
+        <div style={{ paddingLeft: '0.75rem', marginTop: '0.5rem' }}>
+          <p>{c.text}.</p>
+          <p><strong>Participants</strong></p>
+          <ul>
+            {c.participants.map((p) => (
+              <li key={p.scryfallId}>
+                {p.name} <span className="meta-text">({p.role}; {p.ownedUnassigned} unassigned of {p.ownedTotal} owned)</span>
+                {c.alreadyInDeck.includes(p.name) && <span className="meta-text"> · already in a saved deck</span>}
+              </li>
+            ))}
+          </ul>
+          <p><strong>Sequence</strong>: the {a.role === 'producer' ? a.name : b.name} creates or enables the effect; the {a.role === 'consumer' ? a.name : b.name} responds to it.</p>
+          <p><strong>Compatible owned commanders</strong>: {c.potentialCommanders.length ? c.potentialCommanders.map((x) => x.name).join(', ') : 'none owned with this colour identity'}</p>
+          <p><strong>Evidence</strong>: {EVIDENCE_LABEL[c.evidence]}. {c.limitation}</p>
+        </div>
+      )}
+    </li>
+  );
+}

@@ -44,7 +44,7 @@ export type ConceptKind =
 export const CONCEPT_TEXT: Record<ConceptKind, string> = {
   'treasure-food-clue-sacrifice': 'Makes Food, Treasure or Clue tokens and rewards sacrificing them',
   'token-multiplier': 'Creates tokens and multiplies or substitutes token creation',
-  'sacrifice-death-engine': 'Sacrifices creatures to trigger death payoffs',
+  'sacrifice-death-engine': 'Sacrifices a creature to trigger a death payoff (usually one-shot value, not a loop)',
   'blink-enter-engine': 'Blinks a creature to trigger its enters-the-battlefield ability again',
   'recursion-loop': 'Returns cards from the graveyard that other cards put there',
   'artifact-mana-conversion': 'Turns sacrificed artifact tokens into mana',
@@ -132,6 +132,9 @@ export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: 
   switch (kind) {
     case 'treasure-food-clue-sacrifice':
       // The producer must create the very token type the consumer sacrifices (Nuka-Cola needs Food, not Treasure).
+      return intersects(createdTypes(p.oracleText), sacrificedTypes(q.oracleText));
+    case 'artifact-mana-conversion':
+      // The sacrifice-for-mana ability must sacrifice a token type the producer actually creates (Goose: Food, not Treasure).
       return intersects(createdTypes(p.oracleText), sacrificedTypes(q.oracleText));
     case 'token-multiplier': {
       // A multiplier that names token types only applies to those types (Academy Manufactor: Clue, Food, Treasure).

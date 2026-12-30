@@ -13,12 +13,13 @@ import {AnalyzerSession} from './ExperimentalSynergyAnalyzer';
 import {analyzerAvailable} from '../experimental/universal/activation';
 import '../styles/brewLab.css';
 import {BrewLabDiscovery,RemovalPreview} from './BrewLabDiscovery';
+import {CollectionDiscovery} from './CollectionDiscovery';
 
 export function BrewLab({state,deck,legacyCandidates}:{state:CollectionState;deck:Deck;legacyCandidates?:StandardCandidate[]}){
  const [open,setOpen]=useState(false);
  return <section aria-label="Experimental Brew Lab" className="overview-block brew-lab-panel"><h2>Brew Lab · Experimental</h2>
  <p>Compare the authoritative production Brew Engine with provisional mechanical evidence. No second numerical score, ranking changes, or saved changes.</p>
- {!analyzerAvailable()?<p>Developer release is not enabled in this build.</p>:<><button className="management-button" onClick={()=>setOpen(v=>!v)}>{open?'Close Brew Lab':'Open Brew Lab'}</button>{open&&<OpenLab key={`${deck.id}:${state.revision}`} state={state} deck={deck} legacyCandidates={legacyCandidates}/>}</>}
+ {!analyzerAvailable()?<p>Developer release is not enabled in this build.</p>:<><button className="management-button" onClick={()=>setOpen(v=>!v)}>{open?'Close Brew Lab':'Open Brew Lab'}</button>{open&&<CollectionDiscovery state={state}/>}{open&&<OpenLab key={`${deck.id}:${state.revision}`} state={state} deck={deck} legacyCandidates={legacyCandidates}/>}</>}
  </section>;
 }
 function OpenLab(props:{state:CollectionState;deck:Deck;legacyCandidates?:StandardCandidate[]}){return formatOf(props.deck)==='commander'?<LabSession {...props}/>:<LegacyLab {...props}/>;}

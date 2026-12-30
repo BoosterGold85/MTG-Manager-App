@@ -214,4 +214,13 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     const out = discoverCollection([PUPPET_FOR_TEST, STRIDE]);
     expect(out.filter((c) => c.kind === 'token-multiplier')).toHaveLength(0);
   });
+
+  it('negative control: a Treasure producer is not paired with a Food-sacrifice mana ability (Gilded Goose)', () => {
+    const VAULT = card({ name: 'Treasure Vault', scryfallId: 'vault', typeLine: 'Land', colorIdentity: ['G'],
+      oracleText: '{T}: Add {C}.\n{X}{X}, {T}, Sacrifice this land: Create X Treasure tokens.' });
+    const GOOSE_TEXT = card({ name: 'Gilded Goose', scryfallId: 'goose2', typeLine: 'Creature — Bird', colorIdentity: ['G'],
+      oracleText: '{1}, {T}: Create a Food token.\n{T}, Sacrifice a Food: Add one mana of any color.' });
+    const out = discoverCollection([VAULT, GOOSE_TEXT]);
+    expect(out.filter((c) => c.kind === 'artifact-mana-conversion' && c.participants.some((p) => p.name === 'Treasure Vault') && c.participants.some((p) => p.name === 'Gilded Goose'))).toHaveLength(0);
+  });
 });
