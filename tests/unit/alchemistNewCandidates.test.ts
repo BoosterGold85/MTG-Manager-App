@@ -31,7 +31,8 @@ describe('Krark-Clan Ironworks turns a sacrificed Food into mana', () => {
   });
 });
 
-describe('Academy Manufactor, two copies (ruling: three times that many)', () => {
+// Engine arithmetic check only. Two copies are illegal in a singleton Commander deck; this is NOT deck evidence.
+describe('Academy Manufactor, two copies (engine arithmetic only; illegal in Commander)', () => {
   it('Bill ETB with two Manufactors: 6 Food, 6 Treasure, 6 Clue', () => {
     const r = verified(execute(scenario([{ card: bill, zone: 'hand', id: 'bill' }, manufactor('m1'), manufactor('m2')], { mana: { ...emptyMana(), W: 1, C: 3 } }), cast('bill')));
     expect(r.length).toBeGreaterThan(0);
