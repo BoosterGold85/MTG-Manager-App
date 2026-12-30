@@ -41,5 +41,6 @@ Reviewer results for these concepts are recorded in the sections below as they a
 - **Concepts after fixes (backup, counts only):** 18, from 3,997 eligible owned commander-legal oracles. Still text-matched; none engine-verified.
 - **Architect (first pass):** its top ten was drawn from the unreviewed list and included two concepts the Mechanist rejected (Vat plus Sphere; Thopterist). Those are dropped. Its commander concepts (colourless Altar and Solemn engine; green Doubling Season; white blink deck) need re-checking against the revised list.
 - **Auditor:** applied in commit `5918510` (same-identity pairs rejected; caps keyed on Oracle identity; `alreadyInDeck` flag). Zulaport record (F-012) remains open.
-- **Re-review:** a focused Mechanist pass on the five unreviewed cards is running; its result will be recorded here before the register is final.
+- **Re-review of the five unreviewed cards (Mechanist, Scryfall-checked):** 8 RULES-VALID, 1 INCORRECT. The INCORRECT pair (Spider-Ham to Innkeeper's Talent) came from a multiplier that matched "twice that many" without requiring tokens; fixed, with a counter-doubler negative control. Rosie Cotton and Eastfarthing Farmer to Sierra are RULES-VALID with a limitation: Sierra's +X/+X starts at 0 until quest counters accumulate, so the sacrifice reward is conditional. Mechanically valid is not a judgement of deck value.
+- **Status:** the text check confirmed all 15 module texts match Scryfall once reminder text is removed.
 

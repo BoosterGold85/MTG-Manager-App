@@ -86,7 +86,8 @@ const isLegendaryCreature = (c: CollectionDiscoveryCard) => /\bLegendary\b/.test
 export const ROLES = {
   makesFoodTreasureClue: (t: string) => /\bcreate\b[^.]*\b(Food|Treasure|Clue)\b[^.]*\btoken/i.test(t) || /\bcreate (a|an|two|three|\w+) (Food|Treasure|Clue)\b/i.test(t),
   makesTokens: (t: string) => /\bcreate\b[^.]*\btokens?\b/i.test(t) || /\bcreate (a|an|two|three|\w+) [^.]*\btoken/i.test(t),
-  multipliesTokens: (t: string) => /would create|twice that many|instead create|create (twice|half)/i.test(t),
+  // Must be about tokens: a counter doubler ("twice that many ... counters") is not a token multiplier.
+  multipliesTokens: (t: string) => /\btokens?\b/i.test(t) && /would create|twice that many|instead create|create (twice|half)/i.test(t),
   sacrificesOwnPermanent: (t: string) => /\bSacrifice (a|an|another|one or more|two) (creature|artifact|Food|Treasure|Clue|token)s?\b/i.test(t),
   sacrificePayoff: (t: string) => /\bwhenever you sacrifice\b|\bwhen you sacrifice\b|\bwhenever (a|another) [^.]*\b(is sacrificed|dies)\b/i.test(t),
   deathTrigger: (t: string) => /\b(whenever|when) [^.,]*\bdies\b/i.test(t),

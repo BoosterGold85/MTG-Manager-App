@@ -173,4 +173,11 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     const out = discoverCollection([IRONWORKS, DISPUTE, PLUNDERER, CROOK, MANUFACTOR, SUNBORN]);
     expect(out.some((c) => c.kind === 'recursion-loop' || c.kind === 'sacrifice-draw')).toBe(false);
   });
+
+  it('negative control: a counter doubler is not a token multiplier (Innkeeper\'s Talent)', () => {
+    const TALENT = card({ name: "Innkeeper's Talent", scryfallId: 'talent', typeLine: 'Enchantment', colorIdentity: ['G'],
+      oracleText: 'If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.' });
+    const out = discoverCollection([SPIDER, TALENT]);
+    expect(out.filter((c) => c.kind === 'token-multiplier' && c.participants.some((p) => p.name === "Innkeeper's Talent"))).toHaveLength(0);
+  });
 });
