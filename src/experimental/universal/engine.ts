@@ -1,4 +1,4 @@
-import type { Ability, Action, CardPlacement, Check, Color, CompiledCard, Discovery, Effect, Event, Limits, Mana, ObjectState, Proof, ResourcePayment, Selector, State, Status, TargetRef, Zone } from './model';
+import type { Ability, Action, CardPlacement, Check, Color, CompiledCard, Discovery, Effect, Event, Limits, Mana, NotSimulated, ObjectState, Proof, ResourcePayment, Selector, State, Status, TargetRef, Zone } from './model';
 import { DEFAULT_LIMITS, emptyMana, VERSION } from './model';
 import { compile, fingerprint } from './compiler';
 
@@ -29,7 +29,7 @@ function clone(s: State): State {
     spent: { life: s.spent.life || 0, payments: [...(s.spent.payments || [])], mana: { ...s.spent.mana }, counters: [...s.spent.counters], tapped: [...s.spent.tapped], discarded: [...s.spent.discarded], sacrificed: [...s.spent.sacrificed] } };
 }
 interface Pending { bindings?: Record<string, TargetRef[]>; sourceSnapshot: ObjectState; source: string; incarnation: number; ability: Ability; event: Event }
-interface World { resolvingSource?: ObjectState; putBack?: Action['putBack']; bindings: Record<string, TargetRef[]>; state: State; pending: Pending[]; copies: { original: string; parent: Event; nonlegendary: boolean }[]; checks: Check[]; steps: number; complete: boolean }
+interface World { extraEvidence?: Ability['evidence'][]; resolvingSource?: ObjectState; putBack?: Action['putBack']; bindings: Record<string, TargetRef[]>; state: State; pending: Pending[]; copies: { original: string; parent: Event; nonlegendary: boolean }[]; checks: Check[]; steps: number; complete: boolean }
 function fork(w: World): World { return { ...w, state: clone(w.state), pending: [...w.pending], copies: [...w.copies], bindings: { ...w.bindings }, checks: [...w.checks] }; }
 class Rejection extends Error { constructor(readonly status: Status, message: string) { super(message); } }
 function requireCheck(checks: Check[], requirement: string, value: boolean | null, evidence?: Ability['evidence']) {
@@ -43,6 +43,20 @@ function unknownInfluence(o: ObjectState, source: ObjectState): boolean {
   // A narrowly recognized default battlefield-only replacement is dormant here.
   // All other unresolved off-zone text remains a blocker, not an ignored clause.
   return !o.card.unsupported.every(line => /^Each other creature you control enters with a number of additional \+1\/\+1 counters on it equal to SELF's power and as a [A-Za-z]+ in addition to its other types\.$/.test(line));
+}
+// Combat-only abilities: the simulator has no combat step, so these cannot change a noncombat outcome. Crew only makes a vehicle a creature for attacking or blocking.
+const COMBAT_ONLY = /^Crew \d+$|^(?:[^:]+: )?(?:Until end of turn, )?target creature (?:you control )?assigns combat damage equal to its (?:toughness|power) rather than its (?:power|toughness)\.$|^Whenever .+? (?:attacks?|blocks?|deals? combat damage to (?:a player|an opponent|one or more players)),/;
+function disclosure(s: State): NotSimulated[] {
+  return s.objects.flatMap(o => o.card.deferred.map(line => {
+    const combat = COMBAT_ONLY.test(line);
+    // Warp is an alternative cast cost; once the object is already on the battlefield it cannot change the outcome.
+    const castOnly = /^Warp /.test(line) && o.zone === 'battlefield';
+    const affectsClaim = !combat && !castOnly;
+    const reason = combat ? 'Combat ability: the simulator has no combat step, so it cannot change this outcome.'
+      : castOnly ? 'Alternative cast cost: irrelevant once this permanent is on the battlefield.'
+      : 'Recognised ability outside the simulated subset; its effect is not modelled.';
+    return { card: o.card.name, zone: o.zone, line, affectsClaim, reason };
+  }));
 }
 function active(s: State) { return s.objects.filter(o => o.zone === 'battlefield'); }
 function statics(s: State, kind: Ability['static']) { return active(s).flatMap(o => o.card.abilities.filter(a => a.static === kind).map(a => ({ object: o, ability: a }))); }
@@ -311,11 +325,19 @@ function apply(w: World, effect: Effect, sourceId: string, a: Ability, parent: E
       return apply(w, draws ? { kind: 'draw', count: effect.draw } : { kind: 'counter', count: effect.counters, recipient: 'event', maximum: 1 }, sourceId, a, parent, limits);
     }
     case 'artifact-tokens': {
-      if (effect.count > limits.automaticSteps - w.steps) throw new Rejection('Unknown', 'Artifact token materialization exceeds budget.');
-      for (let i = 0; i < effect.count; i++) {
+      // Rulings: Exalted Sunborn doubles the event (twice that many); each Academy Manufactor replaces each Clue/Food/Treasure
+      // creation event with that many of EACH of Clue, Food and Treasure, so k copies multiply by 3^(k-1) per type.
+      const doublers = statics(w.state, 'token-doubling').filter(x => x.object.controller === source.controller);
+      const substitutions = statics(w.state, 'token-substitution').filter(x => x.object.controller === source.controller);
+      const substitutes = substitutions.length > 0 && ['Food', 'Clue', 'Treasure'].includes(effect.subtype);
+      const perType = effect.count * 2 ** doublers.length * (substitutes ? 3 ** (substitutions.length - 1) : 1);
+      const subtypes = substitutes ? ['Food', 'Clue', 'Treasure'] : [effect.subtype];
+      if (perType * subtypes.length > limits.automaticSteps - w.steps) throw new Rejection('Unknown', 'Artifact token materialization exceeds budget.');
+      w.extraEvidence = [...(w.extraEvidence || []), ...doublers.map(x => x.ability.evidence), ...substitutions.map(x => x.ability.evidence)];
+      for (const subtype of subtypes) for (let i = 0; i < perType; i++) {
         const id = `token-${w.state.objects.length}`;
-        const ability: Ability = { id: `${id}:predefined-token`, kind: 'activated', evidence: { ...a.evidence, rule: `subset:predefined-${effect.subtype}-token` }, cost: { mana: effect.subtype === 'Treasure' ? '' : '{2}', tap: effect.subtype !== 'Clue', sacrifice: { type: 'Any', zone: 'battlefield', controller: 'you', self: true } }, effects: effect.subtype === 'Treasure' ? [{ kind: 'mana', symbols: [], choose: true }] : effect.subtype === 'Clue' ? [{ kind: 'draw', count: 1 }] : [{ kind: 'gain-life', count: 3 }] };
-        const token: ObjectState = { instance: id, incarnation: 0, zone: 'stack', owner: source.controller, controller: source.controller, counters: {}, tapped: false, ready: false, token: true, restrictions: [], card: { ...source.card, key: fingerprint([effect.subtype, id]), oracleId: 'predefined-token', name: `${effect.subtype} token`, types: ['Artifact', effect.subtype], colors: [], manaValue: 0, manaCost: '', power: null, toughness: null, keywords: [], legendary: false, abilities: [ability], castCost: undefined, unsupported: [], deferred: [] } };
+        const ability: Ability = { id: `${id}:predefined-token`, kind: 'activated', evidence: { ...a.evidence, rule: `subset:predefined-${subtype}-token` }, cost: { mana: subtype === 'Treasure' ? '' : '{2}', tap: subtype !== 'Clue', sacrifice: { type: 'Any', zone: 'battlefield', controller: 'you', self: true } }, effects: subtype === 'Treasure' ? [{ kind: 'mana', symbols: [], choose: true }] : subtype === 'Clue' ? [{ kind: 'draw', count: 1 }] : [{ kind: 'gain-life', count: 3 }] };
+        const token: ObjectState = { instance: id, incarnation: 0, zone: 'stack', owner: source.controller, controller: source.controller, counters: {}, tapped: false, ready: false, token: true, restrictions: [], card: { ...source.card, key: fingerprint([subtype, id]), oracleId: 'predefined-token', name: `${subtype} token`, types: ['Artifact', subtype], colors: [], manaValue: 0, manaCost: '', power: null, toughness: null, keywords: [], legendary: false, abilities: [ability], castCost: undefined, unsupported: [], deferred: [] } };
         w.state.objects.push(token); w.state.payoff.tokens++; enter(w, token, source, a, parent);
       }
       return [w];
@@ -612,8 +634,10 @@ export function execute(input: State, action: Action, supplied: Partial<Limits> 
       if (w.checks.some(c => c.role === 'required' && c.result !== true)) throw new Rejection('Unknown', 'An unresolved mandatory predicate prevents certification.');
       // Recognised but not simulated abilities on battlefield objects in the terminal state are disclosed on the proof. Status is unchanged:
       // combat-only deferred abilities cannot alter a noncombat outcome (combat never occurs in these scenarios).
-      const notSimulated = active(w.state).flatMap(o => o.card.deferred.map(line => ({ card: o.card.name, line })));
-      return { status: 'Verified', executable: 'now', action, checks: w.checks, notSimulated, prerequisites: [], participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
+      const notSimulated = disclosure(w.state);
+      const affecting = notSimulated.filter(d => d.affectsClaim);
+      const verification: Proof['verification'] = notSimulated.length === 0 ? 'complete' : affecting.length ? 'unverified' : 'limited';
+      return { status: 'Verified', executable: 'now', action, checks: w.checks, notSimulated, verification, prerequisites: affecting.map(d => `Not simulated and may affect this outcome: ${d.card} (${d.zone}): ${d.line}`), participants: [...new Set(events.flatMap(e => e.participants))].sort(), evidence: [...new Map([a.evidence, ...(w.extraEvidence || []), ...(w.state.spent.payments || []).slice(input.spent.payments?.length || 0).map(p => p.evidence), ...events.flatMap(e => e.evidence)].map(e => [e.id, e])).values()], assumptions: input.assumptions, events, dependencies, terminal: w.state, complete: true, boundTargets: w.bindings, searchTruncated: !w.complete };
     });
     if (action.kind === 'play-land') {
       requireCheck(checks, 'Playing a land is a main-phase special action with an empty stack', !!input.mainPhase && input.stackEmpty === true);
@@ -753,7 +777,7 @@ export function execute(input: State, action: Action, supplied: Partial<Limits> 
 }
 /** Claims are about a completed action/sequence, not every possible future turn. */
 export function verifyClaim(proof: Proof, claim: { kind: Event['kind']; subject?: string; minimum: number; noteIncludes?: string }): { status: Status; count: number; explanation: string } {
-  if (proof.status !== 'Verified') return { status: proof.status, count: 0, explanation: proof.prerequisites.join(' ') };
+  if (proof.status !== 'Verified' || proof.verification === 'unverified') return { status: proof.status === 'Verified' ? 'Unknown' : proof.status, count: 0, explanation: proof.prerequisites.join(' ') || 'Not certified: unsimulated ability may affect this outcome.' };
   const count = proof.events.filter(e => e.kind === claim.kind && (!claim.subject || e.subject === claim.subject) && (!claim.noteIncludes || e.note.includes(claim.noteIncludes))).reduce((n, e) => n + e.count, 0);
   return { status: count >= claim.minimum ? 'Verified' : 'Invalid', count, explanation: count >= claim.minimum ? 'Claim witnessed in this completed scoped sequence.' : 'The required event/payoff did not occur in this completed sequence; this is not a claim of global impossibility.' };
 }

@@ -36,7 +36,8 @@ describe('Bill the Pony regression fixture (Scryfall-verified text)', () => {
     for (const p of results) {
       expect(onBattlefield(p.terminal, 'bill').zone).toBe('battlefield');
       expect(p.terminal!.objects.filter((o: ObjectState) => o.token).length).toBe(2);
-      expect(p.notSimulated).toEqual([{ card: 'Bill the Pony', line: COMBAT_LINE }]);
+      expect(p.notSimulated).toEqual([expect.objectContaining({ card: 'Bill the Pony', line: COMBAT_LINE, affectsClaim: false })]);
+      expect(p.verification).toBe('limited');
     }
   });
 

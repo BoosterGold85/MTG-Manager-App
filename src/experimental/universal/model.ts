@@ -50,7 +50,7 @@ export interface Ability {
   trigger?: Trigger;
   condition?: Condition;
   cost?: Cost;
-  static?: 'vehicle-flying' | 'counter-mana' | 'counter-addition' | 'graveyard-cast-prohibition' | 'graveyard-entry-prohibition';
+  static?: 'vehicle-flying' | 'counter-mana' | 'counter-addition' | 'graveyard-cast-prohibition' | 'graveyard-entry-prohibition' | 'token-doubling' | 'token-substitution';
   permission?: 'discarded-this-turn' | 'flashback';
 }
 export interface CompiledCard {
@@ -127,6 +127,7 @@ export interface State {
 }
 export interface Action { kind: 'cast' | 'activate' | 'play-land'; instance: string; ability?: string; mayhem?: boolean; counterSource?: string; discard?: string; sacrifice?: string; flashback?: boolean; putBack?: (TargetRef | null)[]; targets?: Record<string, TargetRef[]> }
 export interface Check { requirement: string; result: true | false | 'unknown'; role?: 'required' | 'branch'; evidence?: Evidence }
+export interface NotSimulated { card: string; zone: Zone; line: string; reason: string; affectsClaim: boolean }
 export interface Proof {
   status: Status;
   executable: 'now' | 'unknown' | 'unavailable';
@@ -141,8 +142,10 @@ export interface Proof {
   terminal?: State;
   complete: boolean;
   searchTruncated?: boolean;
-  // Recognised abilities on battlefield objects that were not simulated. Disclosed on every proof.
-  notSimulated?: { card: string; line: string }[];
+  // Recognised but unsimulated abilities on any object seen in this sequence (entered, left, or initial), with reasons.
+  notSimulated?: NotSimulated[];
+  // complete: nothing unsimulated. limited: only abilities that cannot affect this outcome. unverified: at least one may affect it.
+  verification?: 'complete' | 'limited' | 'unverified';
   boundTargets?: Record<string, TargetRef[]>;
 }
 export interface Limits { depth: number; states: number; branches: number; automaticSteps: number; proofs: number }

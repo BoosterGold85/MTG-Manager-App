@@ -120,6 +120,10 @@ export function compile(card: CardMetadata): CompiledCard {
       || /^(?:Cycling|Ward|Equip) (?:\{[^}]+\})+$/.test(line)) { result.deferred.push(line); deferModes = /choose one —$/.test(line); continue; }
     if (deferModes && line.startsWith('• ')) { result.deferred.push(line); continue; }
     deferModes = false;
+    if (line === 'If one or more tokens would be created under your control, twice that many of those tokens are created instead.') { add(line, i, { kind: 'static', static: 'token-doubling' }); continue; }
+    if (line === 'If you would create a Clue, Food, or Treasure token, instead create one of each.') { add(line, i, { kind: 'static', static: 'token-substitution' }); continue; }
+    // Warp is an alternative cast cost. Casting from a battlefield-setup scenario never uses it, so it is disclosed, not simulated.
+    if (/^Warp (?:\{[^}]+\})+$/.test(line)) { result.deferred.push(line); continue; }
     if (line === 'Vehicles you control have flying.') { add(line, i, { kind: 'static', static: 'vehicle-flying' }); continue; }
     if (line === 'Each creature you control with a counter on it has "{T}: Add {G}."') { add(line, i, { kind: 'static', static: 'counter-mana' }); continue; }
     if (/^If one or more \+1\/\+1 counters would be put on a creature you control, that many plus one \+1\/\+1 counters are put on it instead\.$/.test(line)) { add(line, i, { kind: 'static', static: 'counter-addition' }); continue; }
