@@ -351,7 +351,7 @@ export function DeckLibrary({
                 {state!.metadata[item.scryfallId].name} ·{" "}
                 {item.setCode.toUpperCase()} #{item.collectorNumber} ·{" "}
                 {item.finish} · Owned {item.quantityOwned} · Assigned{" "}
-                {item.quantityAssigned}
+                {item.quantityAssigned} · Missing {item.quantityAssigned - item.quantityOwned}
               </p>
               {usage(cardFor(item.id))}
             </div>

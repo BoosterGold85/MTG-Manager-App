@@ -64,3 +64,7 @@ Runtime policy currently blocks this host (fresh curl CONNECT 403); no Cloudflar
 ## Known limits
 
 Subset noncombat engine, not a universal Magic simulator. Broad continuous layers, combat, delayed/stack interactions and many clauses remain unsupported. Independent semantic correctness/precision is incomplete. “Verified within this hypothetical supported subset” is not a whole-deck certificate or real-game availability. No numerical Synergy Surplus / Transformative Fit / Marginal Deck Value is approved for production scoring.
+
+## Inventory replacement recovery candidate (draft, 2026-12-29)
+
+Reported local-only feature branch could not be found here or on GitHub; a narrow recovery implementation was prepared on a new isolated branch from `fd6540c`. See `docs/INVENTORY-REPLACEMENT-RECOVERY.md` for exact scope/validation. Direct synthetic planner tests 9/9 passed via Node 24; full build, Vitest, browser, cross-build storage and physical device gates remain pending. Protected UI hash changes are intentionally unapproved/unrefreshed. No merge or production deploy.
