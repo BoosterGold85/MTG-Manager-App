@@ -10,14 +10,30 @@ import {
 import type {
   CollectionRepository,
   CollectionState,
-  ImportPlan,
   ImportProblem,
   ParsedImport,
 } from "../models/collection";
 import { collectionRepository } from "../storage/collectionRepository";
+import { collectionBackup } from "../storage/collectionManagement";
 import { parseFile } from "../import/parseFile";
 import { prepareImport } from "../import/prepare";
+import {
+  mergePreview,
+  prepareReplacementImport,
+} from "../import/replacement";
+import type { ImportMode, ReplacementPlan } from "../import/replacement";
 import { Dialog } from "./Dialog";
+async function downloadBackup(repository: CollectionRepository) {
+  // The same restorable backup as Manage collection, taken before a replacement is saved.
+  const json = await collectionBackup(repository);
+  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "mtg-manager-collection-backup.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function downloadProblems(problems: ImportProblem[]) {
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(problems, null, 2)], { type: "application/json" }),
@@ -89,7 +105,8 @@ export function ImportCollection({
     "upload" | "parsing" | "preview" | "importing" | "success" | "error" | "interrupted"
   >("upload");
   const [progress, setProgress] = useState("Reading your export…");
-  const [plan, setPlan] = useState<ImportPlan | null>(null);
+  const [plan, setPlan] = useState<ReplacementPlan | null>(null);
+  const [mode, setMode] = useState<ImportMode>("merge");
   const [saved, setSaved] = useState<CollectionState | null>(null);
   const [error, setError] = useState("");
   const resumeInput=useRef<{parsed:ParsedImport;filename:string}|null>(null);
@@ -120,7 +137,10 @@ export function ImportCollection({
   async function lookup(parsed:ParsedImport,filename:string,next:AbortController) {
     resumeInput.current={parsed,filename};
     try {
-      const preview=await prepareImport(parsed,filename,repository,next.signal,message=>{if(mounted.current)setProgress(message);});
+      const onProgress=(message:string)=>{if(mounted.current)setProgress(message);};
+      const preview = mode === "replace"
+        ? await prepareReplacementImport(parsed,filename,repository,next.signal,onProgress)
+        : mergePreview(await prepareImport(parsed,filename,repository,next.signal,onProgress));
       if(mounted.current && !next.signal.aborted) {setPlan(preview);setPhase('preview');}
     } catch(reason) {
       if(mounted.current && !next.signal.aborted) {
@@ -226,6 +246,34 @@ export function ImportCollection({
                 Export your collection as a CSV from ManaBox, then choose that
                 file. You’ll review every change before saving.
               </p>
+              <fieldset className="import-mode">
+                <legend>How should this file change your collection?</legend>
+                <label>
+                  <input
+                    type="radio"
+                    name="import-mode"
+                    checked={mode === "merge"}
+                    onChange={() => setMode("merge")}
+                  />
+                  <span>
+                    <strong>Merge</strong> — add or update the cards in this
+                    file. Cards absent from it stay in your collection.
+                  </span>
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="import-mode"
+                    checked={mode === "replace"}
+                    onChange={() => setMode("replace")}
+                  />
+                  <span>
+                    <strong>Replace whole collection</strong> — this file is
+                    your complete inventory. Cards absent from it are removed,
+                    unless a deck still holds copies; those are shown as missing.
+                  </span>
+                </label>
+              </fieldset>
               <button
                 className="primary-button"
                 onClick={() => input.current?.click()}
@@ -309,11 +357,51 @@ export function ImportCollection({
                 </div>
               ))}
             </dl>
+            {plan.summary.mode === "replace" && (
+              <section className="import-replace">
+                <h3>Replace whole collection</h3>
+                <p>
+                  {plan.summary.removed} record(s) will be removed.{" "}
+                  {plan.summary.missing} record(s) are absent from this file
+                  but still held by a deck: they stay in the deck as missing
+                  copies. Nothing is assigned to a different printing.
+                </p>
+                <button
+                  className="text-button"
+                  onClick={() => void downloadBackup(repository)}
+                >
+                  Download backup first
+                </button>
+              </section>
+            )}
+            {plan.shortfalls.length > 0 && (
+              <section className="import-warning">
+                <TriangleAlert size={16} />
+                <div>
+                  <p>
+                    {plan.shortfalls.length} card(s) are assigned to decks in
+                    more copies than you own. Those decks keep their list; the
+                    missing copies are not filled in automatically.
+                  </p>
+                  <ul>
+                    {plan.shortfalls.slice(0, 10).map((gap) => (
+                      <li key={gap.itemId}>
+                        {gap.name}: owned {gap.owned} · assigned {gap.assigned}{" "}
+                        (short {gap.short})
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
             <p className="sync-note">
               {plan.summary.totalRows.toLocaleString()} CSV rows ·{" "}
               {plan.summary.copies.toLocaleString()} recognized copies.
               Quantities in this file replace matching saved totals. Duplicate
-              rows are summed, not discarded. Omitted records are kept.
+              rows are summed, not discarded.{" "}
+              {plan.summary.mode === "replace"
+                ? "Records this file does not list are removed, except copies a deck still holds."
+                : "Omitted records are kept."}
             </p>
             {plan.warnings.map((w) => (
               <p key={w} className="import-warning">
@@ -412,7 +500,9 @@ export function ImportCollection({
             </button>
             <button className="primary-button" onClick={() => void commit()}>
               {plan?.summary.recognized
-                ? "Confirm import"
+                ? plan.summary.mode === "replace"
+                  ? "Replace collection"
+                  : "Confirm import"
                 : "Save problem rows"}
             </button>
           </>
