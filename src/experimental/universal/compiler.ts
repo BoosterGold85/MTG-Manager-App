@@ -27,6 +27,14 @@ export function compile(card: CardMetadata): CompiledCard {
   for (const name of [...new Set([card.name, card.name.split(',')[0]])].sort((a, b) => b.length - a.length)) {
     if (name.length > 2) text = text.split(name).join('SELF');
   }
+  // Legendary creatures are often referred to by their first name in subject position ("When Elanor enters").
+  // Only that position is rewritten; "named Elanor" or "another Elanor" stays as printed.
+  if (/\bLegendary\b/.test(card.typeLine) && /\bCreature\b/.test(card.typeLine)) {
+    const first = card.name.split(' ')[0];
+    if (card.name.includes(' ') && first.length > 2) {
+      text = text.replace(new RegExp(`(^|(?<=\\b(?:When|Whenever|At|and|or|you|Then)\\s))${first}(?=\\s+(?:enters|dies|attacks|blocks|deals|gets|gains|has|can|becomes|is|are|leaves|taps|untaps|sacrifices|creates|loses|gains)\\b)`, 'gm'), 'SELF');
+    }
+  }
   text = text.replace(/this (?:creature|vehicle|enchantment|artifact|permanent|spell)/gi, 'SELF');
   const result: CompiledCard = {
     key,

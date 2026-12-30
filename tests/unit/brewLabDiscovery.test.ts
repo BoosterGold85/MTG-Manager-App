@@ -20,6 +20,10 @@ const glider = oracleCard('Test Glider', '{2}', 2, 'Artifact — Vehicle', 'Flyi
 const levitator = oracleCard('Test Levitator', '{2}{U}{U}', 4, 'Enchantment', 'Creatures you control have flying.', ['U']);
 const scholar = oracleCard('Test Scholar', '{4}{U}', 5, 'Creature — Elemental', 'Flying\nWhen this creature enters, draw two cards.', ['U'], { keywords: ['Flying'], power: '2', toughness: '2' });
 const observer = oracleCard('Test Observer', '{W}', 1, 'Creature — Human Cleric', 'Whenever another creature enters, you gain 1 life.', ['W'], { power: '1', toughness: '1' });
+// Crew-free variants: the same names and stats without Crew text, for chains where Crew cannot affect the claim.
+const wagonNC = oracleCard('Test Wagon', '{3}', 3, 'Artifact — Vehicle', '', [], { power: '5', toughness: '4' });
+const cartNC = oracleCard('Test Cart', '{2}', 2, 'Artifact — Vehicle', '', [], { power: '3', toughness: '3' });
+const gliderNC = oracleCard('Test Glider', '{2}', 2, 'Artifact — Vehicle', 'Flying', [], { keywords: ['Flying'], power: '2', toughness: '2' });
 const bear = oracleCard('Test Bear', '{1}', 1, 'Creature — Bear', '', [], { power: '2', toughness: '2' });
 const brute = oracleCard('Test Brute', '{2}', 2, 'Creature — Ogre', '', [], { power: '3', toughness: '3' });
 const exile = oracleCard('Test Exile', '{W}', 1, 'Instant', "Exile target creature. Its controller gains life equal to its power.", ['W']);
@@ -30,8 +34,13 @@ const request = (focus: CardMetadata, deck: CardMetadata[], anchors: CardMetadat
 });
 const names = (cards: { name: string }[]) => cards.map(c => c.name).sort();
 
-it('finds a static enabler that changes the commander payoff, with the commander named as required', () => {
-  const input = request(marshal, [wagon, cart, glider, bear]), before = JSON.stringify(input);
+it('Crew-dependent vehicle chains are not witnessed: Crew can change the vehicle type the chain depends on', () => {
+  const result = discoverFocus(request(marshal, [wagon, cart, glider, bear]));
+  expect(result.findings.find(f => f.gains.some(g => g.dimension === 'draw'))).toBeUndefined();
+});
+
+it('a Crew-free vehicle chain keeps its witnessed commander requirement and partners', () => {
+  const input = request(marshal, [wagonNC, cartNC, gliderNC, bear]), before = JSON.stringify(input);
   const result = discoverFocus(input);
   const draw = result.findings.find(f => f.gains.some(g => g.dimension === 'draw'))!;
   expect(draw).toBeDefined();
@@ -120,7 +129,7 @@ class FakeWorker implements DiscoveryWorker {
   terminate() { this.terminated++; }
   reply(data: DiscoveryResponse) { this.onmessage?.({ data } as MessageEvent<DiscoveryResponse>); }
 }
-const clientInput = () => { const { id, version, ...rest } = request(marshal, [wagon, cart]); void id; void version; return rest; };
+const clientInput = () => { const { id, version, ...rest } = request(marshal, [wagonNC, cartNC]); void id; void version; return rest; };
 
 it('client returns a real result, terminates its worker and ignores stale replies', async () => {
   const workers: FakeWorker[] = [], client = new DiscoveryClient(() => { const w = new FakeWorker(); workers.push(w); return w; });

@@ -50,7 +50,9 @@ describe('Tails static grant, entry event and resolution-time payoff', () => {
     const p = first(tails(false), cast('vehicle'));
     expect(p.terminal!.payoff.draw).toBe(0);
     expect(p.terminal!.objects.find(o => o.instance === 'vehicle')!.counters.flying).toBe(1);
-    expect(verifyClaim(p, { kind: 'draw', minimum: 1 }).status).toBe('Invalid');
+    // Renegade Freighter has Crew, which can change its permanent type. The proof is therefore unverified, so the claim is not certified as Invalid.
+    expect(p.verification).toBe('unverified');
+    expect(verifyClaim(p, { kind: 'draw', minimum: 1 }).status).toBe('Unknown');
   });
   it('recomputes a static grant from the state at the check, rather than cached printed keywords', () => {
     const s = tails(); const vehicle = s.objects.find(o => o.instance === 'vehicle')!; vehicle.zone = 'battlefield';

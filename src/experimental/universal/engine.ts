@@ -44,8 +44,8 @@ function unknownInfluence(o: ObjectState, source: ObjectState): boolean {
   // All other unresolved off-zone text remains a blocker, not an ignored clause.
   return !o.card.unsupported.every(line => /^Each other creature you control enters with a number of additional \+1\/\+1 counters on it equal to SELF's power and as a [A-Za-z]+ in addition to its other types\.$/.test(line));
 }
-// Combat-only abilities: the simulator has no combat step, so these cannot change a noncombat outcome. Crew only makes a vehicle a creature for attacking or blocking.
-const COMBAT_ONLY = /^Crew \d+$|^(?:[^:]+: )?(?:Until end of turn, )?target creature (?:you control )?assigns combat damage equal to its (?:toughness|power) rather than its (?:power|toughness)\.$|^Whenever (?![^,]*\b(?:enters?|dies|leaves|cast|put onto|is put)\b)[^,]*? (?:attacks?|blocks?|deals? combat damage to (?:a player|an opponent|one or more players)),/;
+// Combat-only abilities: the simulator has no combat step, so these cannot change a noncombat outcome. Crew is NOT here: it changes permanent types and taps creatures, which can affect sacrifice eligibility, creature counts and targeting.
+const COMBAT_ONLY = /^(?:[^:]+: )?(?:Until end of turn, )?target creature (?:you control )?assigns combat damage equal to its (?:toughness|power) rather than its (?:power|toughness)\.$|^Whenever (?![^,]*\b(?:enters?|dies|leaves|cast|put onto|is put)\b)[^,]*? (?:attacks?|blocks?|deals? combat damage to (?:a player|an opponent|one or more players)),/;
 function disclosure(s: State): NotSimulated[] {
   return s.objects.flatMap(o => o.card.deferred.map(line => {
     const combat = COMBAT_ONLY.test(line);
