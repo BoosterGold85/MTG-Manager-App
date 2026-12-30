@@ -135,6 +135,12 @@ export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: 
       return intersects(createdTypes(p.oracleText), sacrificedTypes(q.oracleText));
     case 'token-multiplier': {
       // A multiplier that names token types only applies to those types (Academy Manufactor: Clue, Food, Treasure).
+      // "artifact tokens" restricts the replacement to artifact tokens: the producer must create one (Food, Treasure, Clue,
+      // or text that says it creates an artifact). A creature token is not affected (Stridehangar Automaton).
+      if (/\bartifact tokens\b/i.test(q.oracleText)) {
+        const makesArtifact = createdTypes(p.oracleText).size > 0 || /\bcreate\b[^.]*\bartifact\b/i.test(unconditional(p.oracleText));
+        if (!makesArtifact) return false;
+      }
       const named = new Set([...q.oracleText.matchAll(/\b(Food|Treasure|Clue)\b/g)].map((m) => m[1]));
       if (!named.size) return true;
       return intersects(createdTypes(p.oracleText), named);

@@ -121,6 +121,7 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
   });
 });
 
+const PUPPET_FOR_TEST = card({ name: 'Inquisitive Puppet', scryfallId: 'puppet2', typeLine: 'Creature — Homunculus', colorIdentity: ['U'], oracleText: 'When this creature enters, create a 1/1 white Human creature token.' });
 describe('Collection Discovery: Mechanist review fixes', () => {
   const NUKA = card({ name: 'Nuka-Cola Vending Machine', scryfallId: 'nuka', typeLine: 'Artifact', colorIdentity: [],
     oracleText: '{1}, {T}: Create a Food token.\nWhenever you sacrifice a Food, create a tapped Treasure token.' });
@@ -205,5 +206,12 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     expect(verified.evidence).toBe('engine-verified-with-limitations');
     expect(verified.limitation).toMatch(/Deadly Dispute/);
     for (const c of out.filter((x) => x !== verified)) expect(c.evidence).toBe('text-matched');
+  });
+
+  it('negative control: an artifact-token replacement does not multiply a creature token (Stridehangar Automaton vs Inquisitive Puppet)', () => {
+    const STRIDE = card({ name: 'Stridehangar Automaton', scryfallId: 'stride', typeLine: 'Artifact Creature — Robot', colorIdentity: [],
+      oracleText: 'If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.' });
+    const out = discoverCollection([PUPPET_FOR_TEST, STRIDE]);
+    expect(out.filter((c) => c.kind === 'token-multiplier')).toHaveLength(0);
   });
 });
