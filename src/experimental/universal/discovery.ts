@@ -53,6 +53,8 @@ export interface DiscoveryFinding {
   verification: 'complete' | 'limited' | 'unverified';
   /** Recognised abilities that were not simulated, with the object, reason and whether they affect this chain. */
   notSimulated: NotSimulated[];
+  /** Commander anchors that were on the battlefield in the example scenario. */
+  anchors: { id: string; name: string }[];
 }
 export interface DiscoveryResult {
   id: string; revision: string; version: string; focusId: string; focusName: string;
@@ -234,6 +236,7 @@ export function discoverFocus(request: DiscoveryRequest, now: () => number = () 
         branches: incidental.size ? [] : [...new Set(best.proof.checks.filter(c => c.role === 'branch').map(c => `${c.requirement}: ${c.result}`))].slice(0, 6),
         example: { placements: best.placements.filter(p => !incidental.has(p.id)).map(p => ({ ...p, name: name(p.id) })), mana: manaFor(best.placements.filter(p => !incidental.has(p.id))) || best.mana, steps: best.proof.actions.length },
         verification: best.proof.verification ?? 'unverified', notSimulated: best.proof.notSimulated ?? [],
+        anchors: request.anchorIds.filter(id => best.placements.some(p => p.id === id)).map(id => ({ id, name: name(id) })),
       };
       groups.set(key, group);
     }

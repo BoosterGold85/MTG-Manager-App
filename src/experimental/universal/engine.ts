@@ -51,9 +51,12 @@ function disclosure(s: State): NotSimulated[] {
     const combat = COMBAT_ONLY.test(line);
     // Warp is an alternative cast cost; once the object is already on the battlefield it cannot change the outcome.
     const castOnly = /^Warp /.test(line) && o.zone === 'battlefield';
-    const affectsClaim = !combat && !castOnly;
+    // Rebound's delayed cast happens after this sequence (next upkeep), so it cannot change what this sequence shows.
+    const outsideSequence = /^Rebound\b/.test(line);
+    const affectsClaim = !combat && !castOnly && !outsideSequence;
     const reason = combat ? 'Combat ability: the simulator has no combat step, so it cannot change this outcome.'
       : castOnly ? 'Alternative cast cost: irrelevant once this permanent is on the battlefield.'
+      : outsideSequence ? 'Delayed second cast happens after this sequence (next upkeep); not part of this claim.'
       : 'Recognised ability outside the simulated subset; its effect is not modelled.';
     return { card: o.card.name, zone: o.zone, line, affectsClaim, reason };
   }));

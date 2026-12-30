@@ -107,12 +107,11 @@ test('What you might be missing: the synthetic Vehicle chain, copy availability,
   await panel.getByRole('button', { name: /Find what Test Marshal opens up/ }).click();
   const findings = panel.getByLabel('Findings for Test Marshal');
   await expect(findings).toBeVisible({ timeout: 60000 });
-  await expect(findings).toContainText('Adds +1 cards drawn with Test Captain');
-  await expect(findings).toContainText('Engine-witnessed · hypothetical scenario · pending independent review');
+  // Crew reclassified as potentially relevant: the vehicle chain depends on Crew, so it is not witnessed here.
+  await expect(findings).toContainText('No chain was witnessed for Test Marshal');
+  await expect(findings).not.toContainText('Adds +1 cards drawn with Test Captain');
   await expect(panel.getByLabel('Copy availability')).toContainText('Unallocated copy available: 1 of 1');
   await expect(findings).toContainText('not testable partners');
-  await findings.getByText('How it works and what was assumed', { exact: true }).first().click();
-  await expect(findings).toContainText('Test Marshal: Vehicles you control have flying.');
   // No cut or swap control in the prototype.
   await expect(panel.getByRole('button', { name: /swap|cut|remove/i })).toHaveCount(0);
   // Narrow phone: no horizontal page scroll, and no saved storage changed.

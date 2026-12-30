@@ -130,6 +130,8 @@ export function compile(card: CardMetadata): CompiledCard {
     deferModes = false;
     if (line === 'If one or more tokens would be created under your control, twice that many of those tokens are created instead.') { add(line, i, { kind: 'static', static: 'token-doubling' }); continue; }
     if (line === 'If you would create a Clue, Food, or Treasure token, instead create one of each.') { add(line, i, { kind: 'static', static: 'token-substitution' }); continue; }
+    // Rebound: a delayed second cast at the next upkeep, outside the sequence being simulated; disclosed, not simulated.
+    if (/^Rebound (?:\{[^}]+\})?/.test(line) || /^Rebound$/.test(line)) { result.deferred.push(line); continue; }
     // Warp is an alternative cast cost. Casting from a battlefield-setup scenario never uses it, so it is disclosed, not simulated.
     if (/^Warp (?:\{[^}]+\})+$/.test(line)) { result.deferred.push(line); continue; }
     if (line === 'Vehicles you control have flying.') { add(line, i, { kind: 'static', static: 'vehicle-flying' }); continue; }
