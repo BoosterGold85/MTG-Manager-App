@@ -1,0 +1,189 @@
+// Collection Discovery: a collection-wide scope, separate from Deck Discovery.
+//
+// It searches owned cards for complementary mechanical roles (producer and consumer pairs) without a selected deck.
+// Output is a set of CONCEPTS. A concept is a text-level pattern match on Oracle text plus ownership and identity
+// checks. It is NOT a legal deck upgrade and NOT an outcome claim. Engine verification is recorded only for concepts
+// whose outcome has been demonstrated by a test (see VERIFIED_CONCEPTS), and is labelled as such.
+//
+// Eligibility is checked per card: commander legality from metadata, available physical copies (quantityUnassigned),
+// and the combined colour identity a concept requires. Potential commanders are owned legendary creatures whose colour
+// identity contains that combined identity.
+
+export interface CollectionDiscoveryCard {
+  scryfallId: string;
+  oracleId: string;
+  name: string;
+  typeLine: string;
+  oracleText: string;
+  colorIdentity: string[];
+  /** Commander legality from card metadata (`legalities.commander === 'legal'`). */
+  commanderLegal: boolean;
+  /** Owned physical copies not assigned to any deck. */
+  ownedUnassigned: number;
+  /** Owned physical copies in total. */
+  ownedTotal: number;
+}
+
+export type ConceptKind =
+  | 'treasure-food-clue-sacrifice'
+  | 'token-multiplier'
+  | 'sacrifice-death-engine'
+  | 'blink-enter-engine'
+  | 'recursion-loop'
+  | 'artifact-mana-conversion'
+  | 'sacrifice-draw';
+
+export const CONCEPT_TEXT: Record<ConceptKind, string> = {
+  'treasure-food-clue-sacrifice': 'Makes Food, Treasure or Clue tokens and rewards sacrificing them',
+  'token-multiplier': 'Creates tokens and multiplies or substitutes token creation',
+  'sacrifice-death-engine': 'Sacrifices creatures to trigger death payoffs',
+  'blink-enter-engine': 'Blinks a creature to trigger its enters-the-battlefield ability again',
+  'recursion-loop': 'Returns cards from the graveyard that other cards put there',
+  'artifact-mana-conversion': 'Turns sacrificed artifact tokens into mana',
+  'sacrifice-draw': 'Sacrifices a permanent to draw cards',
+};
+
+/** Evidence tiers, kept distinct. Only `engine-verified` requires a demonstrated outcome. */
+export type Evidence = 'text-matched' | 'engine-verified' | 'engine-verified-with-limitations';
+
+export interface Participant {
+  scryfallId: string;
+  name: string;
+  role: 'producer' | 'consumer';
+  colorIdentity: string[];
+  ownedUnassigned: number;
+  ownedTotal: number;
+  commanderLegal: boolean;
+}
+
+export interface Concept {
+  id: string;
+  kind: ConceptKind;
+  text: string;
+  participants: [Participant, Participant];
+  requiredColors: string[];
+  /** True when both participants are commander legal and have at least one unassigned physical copy. */
+  availableNow: boolean;
+  potentialCommanders: { name: string; scryfallId: string }[];
+  evidence: Evidence;
+  limitation: string;
+}
+
+const TOKEN_KIND = /\b(Food|Treasure|Clue)\b/;
+const isLegendaryCreature = (c: CollectionDiscoveryCard) => /\bLegendary\b/.test(c.typeLine) && /\bCreature\b/.test(c.typeLine);
+
+// Role predicates. Each matches Oracle text only; none asserts an outcome.
+export const ROLES = {
+  makesFoodTreasureClue: (t: string) => /\bcreate\b[^.]*\b(Food|Treasure|Clue)\b[^.]*\btoken/i.test(t) || /\bcreate (a|an|two|three|\w+) (Food|Treasure|Clue)\b/i.test(t),
+  makesTokens: (t: string) => /\bcreate\b[^.]*\btokens?\b/i.test(t) || /\bcreate (a|an|two|three|\w+) [^.]*\btoken/i.test(t),
+  multipliesTokens: (t: string) => /would create|twice that many|instead create|create (twice|half)/i.test(t),
+  sacrificesOwnPermanent: (t: string) => /\bSacrifice (a|an|another|one or more|two) (creature|artifact|Food|Treasure|Clue|token)s?\b/i.test(t),
+  sacrificePayoff: (t: string) => /\bwhenever you sacrifice\b|\bwhen you sacrifice\b|\bwhenever (a|another) [^.]*\b(is sacrificed|dies)\b/i.test(t),
+  deathTrigger: (t: string) => /\b(whenever|when) [^.,]*\bdies\b/i.test(t),
+  etbCreature: (t: string) => /\b(when|whenever) [^.,]*\benters\b/i.test(t),
+  blinks: (t: string) => /\bexile (target|up to one|a|another) [^.]*, then return\b/i.test(t),
+  returnsFromGraveyard: (t: string) => /\breturn (target|up to|a|an|all|each)? ?[^.]*\bfrom (your|a|an|your) graveyard\b/i.test(t),
+  putsIntoGraveyard: (t: string) => /\bdies\b|\bdiscard|\bput into (your|a) graveyard|\bmill\b/i.test(t),
+  artifactSacMana: (t: string) => /\bSacrifice (an|a) (artifact|Food|Treasure|Clue)[^:.\n]*:\s*Add\b/i.test(t),
+  sacrificeDraws: (t: string) => /\bSacrifice[^:.\n]*:[^.\n]*\bdraw\b/i.test(t) || /\bwhen(ever)? you sacrifice[^.]*\bdraw\b/i.test(t),
+};
+
+export function isProducerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boolean {
+  const t = c.oracleText;
+  switch (kind) {
+    case 'treasure-food-clue-sacrifice': return ROLES.makesFoodTreasureClue(t);
+    case 'token-multiplier': return ROLES.makesTokens(t) && !ROLES.multipliesTokens(t);
+    case 'sacrifice-death-engine': return ROLES.sacrificesOwnPermanent(t);
+    case 'blink-enter-engine': return ROLES.blinks(t);
+    case 'recursion-loop': return ROLES.returnsFromGraveyard(t);
+    case 'artifact-mana-conversion': return ROLES.makesFoodTreasureClue(t);
+    case 'sacrifice-draw': return ROLES.sacrificesOwnPermanent(t);
+  }
+}
+
+export function isConsumerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boolean {
+  const t = c.oracleText;
+  switch (kind) {
+    case 'treasure-food-clue-sacrifice': return ROLES.sacrificePayoff(t) && TOKEN_KIND.test(t);
+    case 'token-multiplier': return ROLES.multipliesTokens(t);
+    case 'sacrifice-death-engine': return ROLES.deathTrigger(t) && !ROLES.sacrificesOwnPermanent(t);
+    case 'blink-enter-engine': return ROLES.etbCreature(t) && /\bCreature\b/.test(c.typeLine);
+    case 'recursion-loop': return ROLES.putsIntoGraveyard(t) && !ROLES.returnsFromGraveyard(t);
+    case 'artifact-mana-conversion': return ROLES.artifactSacMana(t);
+    case 'sacrifice-draw': return ROLES.sacrificeDraws(t);
+  }
+}
+
+export const KINDS = Object.keys(CONCEPT_TEXT) as ConceptKind[];
+
+/** Concepts whose outcome is demonstrated by a passing engine test. Keys are concept kinds plus the card names. */
+export const VERIFIED_CONCEPTS: Record<string, { evidence: Evidence; limitation: string }> = {};
+
+export function stripReminderText(text: string): string {
+  return text.replace(/\([^)]*\)/g, '');
+}
+
+const sortIds = (a: string[]) => [...new Set(a)].sort();
+
+/**
+ * Builds concepts from owned cards. Bounded: at most `perKind` concepts per kind and each card appears in at most
+ * `perCard` concepts, so common pairings do not flood the result.
+ */
+export function discoverCollection(cards: CollectionDiscoveryCard[], options: { perKind?: number; perCard?: number } = {}): Concept[] {
+  const perKind = options.perKind ?? 3;
+  const perCard = options.perCard ?? 2;
+  const usage = new Map<string, number>();
+  const out: Concept[] = [];
+  // Reminder text is not an ability of the card (it describes a token's or keyword's rules), so it is removed before matching.
+  const eligible = cards
+    .filter((c) => c.commanderLegal && c.ownedTotal > 0)
+    .map((c) => ({ ...c, oracleText: stripReminderText(c.oracleText) }));
+  for (const kind of KINDS) {
+    const producers = eligible.filter((c) => isProducerOf(kind, c));
+    const consumers = eligible.filter((c) => isConsumerOf(kind, c));
+    const candidates: Concept[] = [];
+    for (const p of producers) for (const q of consumers) {
+      if (p.scryfallId === q.scryfallId) continue;
+      const requiredColors = sortIds([...p.colorIdentity, ...q.colorIdentity]);
+      const participants: [Participant, Participant] = [toParticipant(p, 'producer'), toParticipant(q, 'consumer')];
+      const availableNow = participants.every((x) => x.ownedUnassigned > 0);
+      const potentialCommanders = eligible
+        .filter((c) => isLegendaryCreature(c) && requiredColors.every((col) => c.colorIdentity.includes(col)))
+        .map((c) => ({ name: c.name, scryfallId: c.scryfallId }))
+        .slice(0, 5);
+      const id = `${kind}:${p.oracleId}:${q.oracleId}`;
+      const verified = VERIFIED_CONCEPTS[id] ?? VERIFIED_CONCEPTS[`${kind}`];
+      candidates.push({
+        id,
+        kind,
+        text: CONCEPT_TEXT[kind],
+        participants,
+        requiredColors,
+        availableNow,
+        potentialCommanders,
+        evidence: verified && VERIFIED_CONCEPTS[id] ? verified.evidence : 'text-matched',
+        limitation: verified && VERIFIED_CONCEPTS[id] ? verified.limitation : 'Oracle text matched only. Outcome not demonstrated; needs engine verification or review.',
+      });
+    }
+    // Rank: available first, then fewer required colours (easier to build), then more commander options.
+    candidates.sort((a, b) =>
+      Number(b.availableNow) - Number(a.availableNow) ||
+      a.requiredColors.length - b.requiredColors.length ||
+      b.potentialCommanders.length - a.potentialCommanders.length ||
+      a.id.localeCompare(b.id, 'en'));
+    let taken = 0;
+    for (const c of candidates) {
+      if (taken >= perKind) break;
+      const ids = c.participants.map((x) => x.scryfallId);
+      if (ids.some((id) => (usage.get(id) ?? 0) >= perCard)) continue;
+      ids.forEach((id) => usage.set(id, (usage.get(id) ?? 0) + 1));
+      out.push(c);
+      taken++;
+    }
+  }
+  return out;
+}
+
+function toParticipant(c: CollectionDiscoveryCard, role: Participant['role']): Participant {
+  return { scryfallId: c.scryfallId, name: c.name, role, colorIdentity: c.colorIdentity, ownedUnassigned: c.ownedUnassigned, ownedTotal: c.ownedTotal, commanderLegal: c.commanderLegal };
+}
