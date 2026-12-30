@@ -3,7 +3,7 @@
 // It searches owned cards for complementary mechanical roles (producer and consumer pairs) without a selected deck.
 // Output is a set of CONCEPTS. A concept is a text-level pattern match on Oracle text plus ownership and identity
 // checks. It is NOT a legal deck upgrade and NOT an outcome claim. Engine verification is recorded only for concepts
-// whose outcome has been demonstrated by a test (see VERIFIED_CONCEPTS), and is labelled as such.
+// whose outcome has been demonstrated by a test (see VERIFIED_PAIRS), and is labelled as such.
 //
 // Eligibility is checked per card: commander legality from metadata, available physical copies (quantityUnassigned),
 // and the combined colour identity a concept requires. Potential commanders are owned legendary creatures whose colour
@@ -87,7 +87,9 @@ export const ROLES = {
   makesFoodTreasureClue: (t: string) => /\bcreate\b[^.]*\b(Food|Treasure|Clue)\b[^.]*\btoken/i.test(t) || /\bcreate (a|an|two|three|\w+) (Food|Treasure|Clue)\b/i.test(t),
   makesTokens: (t: string) => /\bcreate\b[^.]*\btokens?\b/i.test(t) || /\bcreate (a|an|two|three|\w+) [^.]*\btoken/i.test(t),
   // Must be about tokens: a counter doubler ("twice that many ... counters") is not a token multiplier.
-  multipliesTokens: (t: string) => /\btokens?\b/i.test(t) && /would create|twice that many|instead create|create (twice|half)/i.test(t),
+  // A replacement effect: it must say "would" ("If you would create ..."). A conditional add-on inside a trigger
+  // ("If you rolled 6 or higher, instead create that token and a Treasure") is not a multiplier.
+  multipliesTokens: (t: string) => /\btokens?\b/i.test(t) && /\bwould (create|be created)\b|twice that many/i.test(t),
   sacrificesOwnPermanent: (t: string) => /\bSacrifice (a|an|another|one or more|two) (creature|artifact|Food|Treasure|Clue|token)s?\b/i.test(t),
   sacrificePayoff: (t: string) => /\bwhenever you sacrifice\b|\bwhen you sacrifice\b|\bwhenever (a|another) [^.]*\b(is sacrificed|dies)\b/i.test(t),
   deathTrigger: (t: string) => /\b(whenever|when) [^.,]*\bdies\b/i.test(t),
@@ -150,8 +152,17 @@ export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: 
 export const DISABLED_KINDS: ConceptKind[] = ['recursion-loop', 'sacrifice-draw'];
 export const KINDS = (Object.keys(CONCEPT_TEXT) as ConceptKind[]).filter((k) => !DISABLED_KINDS.includes(k));
 
-/** Concepts whose outcome is demonstrated by a passing engine test. Keys are concept kinds plus the card names. */
-export const VERIFIED_CONCEPTS: Record<string, { evidence: Evidence; limitation: string }> = {};
+/**
+ * Pairs whose outcome is demonstrated by a passing engine test (tests/unit/collectionEngineVerified.test.ts).
+ * Keyed by kind and the two card names, sorted. Only a test in the repository may add an entry.
+ */
+export const VERIFIED_PAIRS: Record<string, { evidence: Evidence; limitation: string }> = {
+  'token-multiplier|Academy Manufactor|Gleaming Barrier': {
+    evidence: 'engine-verified-with-limitations',
+    limitation: 'Demonstrated with Deadly Dispute as the sacrifice outlet (an extra card, not part of this pair). Barrier must die; a sacrifice or destruction is required. Engine verifies Manufactor replacement and Barrier death Treasure only.',
+  },
+};
+export const verifiedKey = (kind: ConceptKind, a: string, b: string) => `${kind}|${[a, b].sort().join('|')}`;
 
 /** Reminder text is removed, except rules-bearing reminders that describe a replacement (e.g. finality counters). */
 export function stripReminderText(text: string): string {
@@ -175,12 +186,52 @@ const sortIds = (a: string[]) => [...new Set(a)].sort();
  * Builds concepts from owned cards. Bounded: at most `perKind` concepts per kind and each card appears in at most
  * `perCard` concepts, so common pairings do not flood the result.
  */
+export interface KindStats {
+  kind: ConceptKind;
+  producers: number;
+  consumers: number;
+  /** Ordered pairs with two different Oracle identities, before the type check. */
+  candidatePairs: number;
+  rejectedSameIdentity: number;
+  rejectedTypeCheck: number;
+  /** Pairs that passed every filter. */
+  passingPairs: number;
+  /** Passing pairs left out by the per-card cap (after the per-kind rank). */
+  rejectedPerCard: number;
+  /** Passing pairs left out because the per-kind limit was reached. */
+  rejectedPerKind: number;
+  emitted: number;
+}
+
+export interface DiscoveryReport {
+  concepts: Concept[];
+  /** Eligible cards after the commander-legal and owned filters. */
+  eligibleCards: number;
+  /** Eligible cards with at least one recognised producer or consumer role. */
+  classifiedCards: number;
+  /** Eligible cards that are not disabled-kind producers/consumers and have no recognised role. */
+  unclassifiedCards: number;
+  kinds: KindStats[];
+  /** Concepts whose participant pair also appears under another kind (kept once, by first kind). */
+  duplicateAcrossKinds: number;
+  /** Multi-card chains (three or more cards). Not modelled by this scope. */
+  multiCardChains: number;
+  disabledKinds: ConceptKind[];
+}
+
 export function discoverCollection(cards: CollectionDiscoveryCard[], options: DiscoveryOptions = {}): Concept[] {
+  return discoverCollectionReport(cards, options).concepts;
+}
+
+export function discoverCollectionReport(cards: CollectionDiscoveryCard[], options: DiscoveryOptions = {}): DiscoveryReport {
   const perKind = options.perKind ?? 3;
   const perCard = options.perCard ?? 2;
   const inDeck = new Set(options.deckOracleIds ?? []);
   const usage = new Map<string, number>();
   const out: Concept[] = [];
+  const kindStats: KindStats[] = [];
+  const seenPairs = new Set<string>();
+  let duplicateAcrossKinds = 0;
   // Reminder text is not an ability of the card (it describes a token's or keyword's rules), so it is removed before matching.
   const eligible = cards
     .filter((c) => c.commanderLegal && c.ownedTotal > 0)
@@ -188,11 +239,15 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: Di
   for (const kind of KINDS) {
     const producers = eligible.filter((c) => isProducerOf(kind, c));
     const consumers = eligible.filter((c) => isConsumerOf(kind, c));
+    const st: KindStats = { kind, producers: producers.length, consumers: consumers.length, candidatePairs: 0, rejectedSameIdentity: 0, rejectedTypeCheck: 0, passingPairs: 0, rejectedPerCard: 0, rejectedPerKind: 0, emitted: 0 };
+    kindStats.push(st);
     const candidates: Concept[] = [];
     for (const p of producers) for (const q of consumers) {
+      st.candidatePairs++;
       // Two printings of one card are one card; a concept needs two different Oracle identities.
-      if (p.oracleId === q.oracleId) continue;
-      if (!pairTypeCheck(kind, p, q)) continue;
+      if (p.oracleId === q.oracleId) { st.rejectedSameIdentity++; continue; }
+      if (!pairTypeCheck(kind, p, q)) { st.rejectedTypeCheck++; continue; }
+      st.passingPairs++;
       const requiredColors = sortIds([...p.colorIdentity, ...q.colorIdentity]);
       const participants: [Participant, Participant] = [toParticipant(p, 'producer'), toParticipant(q, 'consumer')];
       const availableNow = participants.every((x) => x.ownedUnassigned > 0);
@@ -201,7 +256,7 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: Di
         .map((c) => ({ name: c.name, scryfallId: c.scryfallId }))
         .slice(0, 5);
       const id = `${kind}:${p.oracleId}:${q.oracleId}`;
-      const verified = VERIFIED_CONCEPTS[id] ?? VERIFIED_CONCEPTS[`${kind}`];
+      const verified = VERIFIED_PAIRS[verifiedKey(kind, p.name, q.name)];
       candidates.push({
         id,
         kind,
@@ -211,8 +266,8 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: Di
         availableNow,
         alreadyInDeck: participants.filter((x) => inDeck.has(x.oracleId)).map((x) => x.name),
         potentialCommanders,
-        evidence: verified && VERIFIED_CONCEPTS[id] ? verified.evidence : 'text-matched',
-        limitation: verified && VERIFIED_CONCEPTS[id] ? verified.limitation : 'Oracle text matched only. Outcome not demonstrated; needs engine verification or review.',
+        evidence: verified ? verified.evidence : 'text-matched',
+        limitation: verified ? verified.limitation : 'Oracle text matched only. Outcome not demonstrated; needs engine verification or review.',
       });
     }
     // Rank: available first, then fewer required colours (easier to build), then more commander options.
@@ -223,15 +278,32 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: Di
       a.id.localeCompare(b.id, 'en'));
     let taken = 0;
     for (const c of candidates) {
-      if (taken >= perKind) break;
+      const pairKey = [...c.participants.map((x) => x.oracleId)].sort().join('|');
+      if (seenPairs.has(pairKey)) { duplicateAcrossKinds++; continue; }
+      if (taken >= perKind) { st.rejectedPerKind++; continue; }
       const ids = c.participants.map((x) => x.oracleId);
-      if (ids.some((id) => (usage.get(id) ?? 0) >= perCard)) continue;
+      if (ids.some((id) => (usage.get(id) ?? 0) >= perCard)) { st.rejectedPerCard++; continue; }
       ids.forEach((id) => usage.set(id, (usage.get(id) ?? 0) + 1));
+      seenPairs.add(pairKey);
       out.push(c);
       taken++;
+      st.emitted++;
     }
   }
-  return out;
+  const hasRole = (c: CollectionDiscoveryCard) => KINDS.some((k) => isProducerOf(k, c) || isConsumerOf(k, c));
+  const classifiedCards = eligible.filter(hasRole).length;
+  const allKinds = Object.keys(CONCEPT_TEXT) as ConceptKind[];
+  const anyRoleIncludingDisabled = (c: CollectionDiscoveryCard) => allKinds.some((k) => isProducerOf(k, c) || isConsumerOf(k, c));
+  return {
+    concepts: out,
+    eligibleCards: eligible.length,
+    classifiedCards,
+    unclassifiedCards: eligible.filter((c) => !anyRoleIncludingDisabled(c)).length,
+    kinds: kindStats,
+    duplicateAcrossKinds,
+    multiCardChains: 0,
+    disabledKinds: DISABLED_KINDS,
+  };
 }
 
 function toParticipant(c: CollectionDiscoveryCard, role: Participant['role']): Participant {

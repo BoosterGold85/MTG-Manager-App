@@ -180,4 +180,30 @@ describe('Collection Discovery: Mechanist review fixes', () => {
     const out = discoverCollection([SPIDER, TALENT]);
     expect(out.filter((c) => c.kind === 'token-multiplier' && c.participants.some((p) => p.name === "Innkeeper's Talent"))).toHaveLength(0);
   });
+
+  it('negative control: a conditional add-on trigger is not a replacement multiplier (Mr. House)', () => {
+    const HOUSE = card({ name: 'Mr. House, President and CEO', scryfallId: 'house', typeLine: 'Legendary Creature — Human', colorIdentity: ['U'],
+      oracleText: 'Whenever you roll a 4 or higher, create a 3/3 colorless Robot artifact creature token. If you rolled 6 or higher, instead create that token and a Treasure token.' });
+    const out = discoverCollection([SPIDER, HOUSE]);
+    expect(out.filter((c) => c.kind === 'token-multiplier' && c.participants.some((p) => p.name === 'Mr. House, President and CEO'))).toHaveLength(0);
+  });
+
+  it('positive control: Xorn (a replacement that names Treasure) multiplies a Treasure producer', () => {
+    const XORN = card({ name: 'Xorn', scryfallId: 'xorn', typeLine: 'Creature — Elemental', colorIdentity: ['R'],
+      oracleText: 'If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.' });
+    const out = discoverCollection([BARRIER, XORN]);
+    expect(out.some((c) => c.kind === 'token-multiplier' && c.participants.some((p) => p.name === 'Xorn'))).toBe(true);
+  });
+
+  it('an engine-verified pair carries its evidence class and limitation; unverified pairs stay text-matched', () => {
+    const BARRIER_M = card({ name: 'Gleaming Barrier', scryfallId: 'gb', typeLine: 'Artifact Creature — Wall', colorIdentity: [],
+      oracleText: 'Defender\nWhen this creature dies, create a Treasure token.' });
+    const MFR = card({ name: 'Academy Manufactor', scryfallId: 'mfr2', typeLine: 'Artifact Creature — Assembly-Worker', colorIdentity: [],
+      oracleText: 'If you would create a Clue, Food, or Treasure token, instead create one of each.' });
+    const out = discoverCollection([BARRIER_M, MFR, SUNBORN]);
+    const verified = out.find((c) => c.participants.some((p) => p.name === 'Gleaming Barrier') && c.participants.some((p) => p.name === 'Academy Manufactor'))!;
+    expect(verified.evidence).toBe('engine-verified-with-limitations');
+    expect(verified.limitation).toMatch(/Deadly Dispute/);
+    for (const c of out.filter((x) => x !== verified)) expect(c.evidence).toBe('text-matched');
+  });
 });
