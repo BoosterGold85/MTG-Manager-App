@@ -64,3 +64,8 @@ Runtime policy currently blocks this host (fresh curl CONNECT 403); no Cloudflar
 ## Known limits
 
 Subset noncombat engine, not a universal Magic simulator. Broad continuous layers, combat, delayed/stack interactions and many clauses remain unsupported. Independent semantic correctness/precision is incomplete. “Verified within this hypothetical supported subset” is not a whole-deck certificate or real-game availability. No numerical Synergy Surplus / Transformative Fit / Marginal Deck Value is approved for production scoring.
+
+## Checkpoint: full inventory replacement (branch feat/full-inventory-replacement)
+
+- Based on fd6540c. Replacement engine in `src/import/replacement.ts`; UI wiring in `ImportCollection.tsx` pending owner approval for its protection-manifest hash refresh (new hash f38c18cc…, expected 1009b432…). Evidence: `docs/INVENTORY-REPLACEMENT.md`.
+- Not merged or deployed. Scoring, recommendation weights and experimental mechanics untouched.
