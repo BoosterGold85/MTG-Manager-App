@@ -93,9 +93,9 @@ export function Finding({ name, finding }: { name: string; finding: DiscoveryFin
 /** Verification tier for one witnessed chain. Only "complete" is a card-level claim that nothing was left out. */
 export function VerificationLabel({ finding }: { finding: DiscoveryFinding }) {
   const n = finding.notSimulated.length;
-  if (finding.verification === 'complete') return <p className="meta-text">Verified interaction. Every ability on this chain's cards is simulated.</p>;
-  if (finding.verification === 'limited') return <p className="meta-text">Verified interaction, with limitations: {n} {n === 1 ? 'ability is' : 'abilities are'} not simulated and cannot change this chain. Not a complete card simulation.</p>;
-  return <p className="meta-text" role="note"><strong>Unverified:</strong> an ability that is not simulated could change this result, so it is not certified.</p>;
+  if (finding.verification === 'complete') return <p className="verification-tier" data-tier="complete"><strong>Fully simulated:</strong> every ability on these cards is modeled.</p>;
+  if (finding.verification === 'limited') return <p className="verification-tier" data-tier="limited"><strong>Combo verified, with {n} unmodeled {n === 1 ? 'ability' : 'abilities'}:</strong> {n === 1 ? 'it does' : 'they do'} not affect this result. Not a complete card simulation.</p>;
+  return <p className="verification-tier" data-tier="unverified" role="note"><strong>Not verified:</strong> an unmodeled ability could change this result.</p>;
 }
 /** Exact list of abilities the engine did not simulate, with the reason and whether each affects the chain. */
 export function NotSimulatedList({ items }: { items: NotSimulated[] }) {
