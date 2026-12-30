@@ -80,7 +80,6 @@ export interface Concept {
   limitation: string;
 }
 
-const TOKEN_KIND = /\b(Food|Treasure|Clue)\b/;
 const isLegendaryCreature = (c: CollectionDiscoveryCard) => /\bLegendary\b/.test(c.typeLine) && /\bCreature\b/.test(c.typeLine);
 
 // Role predicates. Each matches Oracle text only; none asserts an outcome.
@@ -102,12 +101,12 @@ export const ROLES = {
 export function isProducerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boolean {
   const t = c.oracleText;
   switch (kind) {
-    case 'treasure-food-clue-sacrifice': return ROLES.makesFoodTreasureClue(t);
+    case 'treasure-food-clue-sacrifice': return createdTypes(t).size > 0;
     case 'token-multiplier': return ROLES.makesTokens(t) && !ROLES.multipliesTokens(t);
     case 'sacrifice-death-engine': return ROLES.sacrificesOwnPermanent(t);
     case 'blink-enter-engine': return ROLES.blinks(t);
     case 'recursion-loop': return ROLES.returnsFromGraveyard(t);
-    case 'artifact-mana-conversion': return ROLES.makesFoodTreasureClue(t);
+    case 'artifact-mana-conversion': return createdTypes(t).size > 0;
     case 'sacrifice-draw': return ROLES.sacrificesOwnPermanent(t);
   }
 }
@@ -115,7 +114,7 @@ export function isProducerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boo
 export function isConsumerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boolean {
   const t = c.oracleText;
   switch (kind) {
-    case 'treasure-food-clue-sacrifice': return ROLES.sacrificePayoff(t) && TOKEN_KIND.test(t);
+    case 'treasure-food-clue-sacrifice': return ROLES.sacrificePayoff(t) && sacrificedTypes(t).size > 0;
     case 'token-multiplier': return ROLES.multipliesTokens(t);
     case 'sacrifice-death-engine': return ROLES.deathTrigger(t) && !ROLES.sacrificesOwnPermanent(t);
     case 'blink-enter-engine': return ROLES.etbCreature(t) && /\bCreature\b/.test(c.typeLine);
@@ -125,14 +124,49 @@ export function isConsumerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boo
   }
 }
 
-export const KINDS = Object.keys(CONCEPT_TEXT) as ConceptKind[];
+/** Pair-level checks the regex roles cannot express. Each one is required by the Mechanist review. */
+export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: CollectionDiscoveryCard): boolean {
+  switch (kind) {
+    case 'treasure-food-clue-sacrifice':
+      // The producer must create the very token type the consumer sacrifices (Nuka-Cola needs Food, not Treasure).
+      return intersects(createdTypes(p.oracleText), sacrificedTypes(q.oracleText));
+    case 'token-multiplier': {
+      // A multiplier that names token types only applies to those types (Academy Manufactor: Clue, Food, Treasure).
+      const named = new Set([...q.oracleText.matchAll(/\b(Food|Treasure|Clue)\b/g)].map((m) => m[1]));
+      if (!named.size) return true;
+      return intersects(createdTypes(p.oracleText), named);
+    }
+    default:
+      return true;
+  }
+}
+
+/**
+ * Kinds disabled until their checks exist. Recursion needs the returned card's type checked against the
+ * consumer's chosen types; sacrifice-draw has no producer that can feed it (a sacrifice-draw card draws only on its
+ * own sacrifice). See the Mechanist review in docs/PERSONAL-BREW-FINDINGS-REGISTER.md.
+ */
+export const DISABLED_KINDS: ConceptKind[] = ['recursion-loop', 'sacrifice-draw'];
+export const KINDS = (Object.keys(CONCEPT_TEXT) as ConceptKind[]).filter((k) => !DISABLED_KINDS.includes(k));
 
 /** Concepts whose outcome is demonstrated by a passing engine test. Keys are concept kinds plus the card names. */
 export const VERIFIED_CONCEPTS: Record<string, { evidence: Evidence; limitation: string }> = {};
 
+/** Reminder text is removed, except rules-bearing reminders that describe a replacement (e.g. finality counters). */
 export function stripReminderText(text: string): string {
-  return text.replace(/\([^)]*\)/g, '');
+  return text.replace(/\(([^)]*)\)/g, (match, inner: string) => (/\bwould\b/i.test(inner) ? match : ''));
 }
+
+/** Unconditional sentences only: a sentence that begins with "If" is a condition, not a guaranteed event. */
+const unconditional = (t: string) => t.split(/(?<=[.\n])\s+|\n/).filter((sentence) => !/^\s*If\b/.test(sentence)).join(' ');
+const CREATED = /\bcreate\b[^.]*?\b(Food|Treasure|Clue)\b/gi;
+export function createdTypes(t: string): Set<string> {
+  return new Set([...unconditional(t).matchAll(CREATED)].map((m) => m[1]));
+}
+export function sacrificedTypes(t: string): Set<string> {
+  return new Set([...t.matchAll(/\bsacrifice (?:a|an|another|one or more|two)?\s*(Food|Treasure|Clue)\b/gi)].map((m) => m[1]));
+}
+const intersects = (a: Set<string>, b: Set<string>) => [...a].some((x) => b.has(x));
 
 const sortIds = (a: string[]) => [...new Set(a)].sort();
 
@@ -157,6 +191,7 @@ export function discoverCollection(cards: CollectionDiscoveryCard[], options: Di
     for (const p of producers) for (const q of consumers) {
       // Two printings of one card are one card; a concept needs two different Oracle identities.
       if (p.oracleId === q.oracleId) continue;
+      if (!pairTypeCheck(kind, p, q)) continue;
       const requiredColors = sortIds([...p.colorIdentity, ...q.colorIdentity]);
       const participants: [Participant, Participant] = [toParticipant(p, 'producer'), toParticipant(q, 'consumer')];
       const availableNow = participants.every((x) => x.ownedUnassigned > 0);

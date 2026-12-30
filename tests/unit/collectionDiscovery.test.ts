@@ -21,6 +21,7 @@ const PLUNDERER = card({ name: 'Pitiless Plunderer', scryfallId: 'plund', typeLi
   oracleText: 'Whenever another creature you control dies, create a Treasure token.' });
 const CROOK = card({ name: 'Common Crook', scryfallId: 'crook', typeLine: 'Creature — Human Rogue Villain', colorIdentity: ['B'],
   oracleText: 'When this creature dies, create a Treasure token.' });
+const BLACK_FOOD_PAYOFF = card({ name: 'Black Food Payoff', scryfallId: 'bfp', typeLine: 'Enchantment', colorIdentity: ['B'], oracleText: 'Whenever you sacrifice a Food, you lose 1 life.' });
 const DISPUTE = card({ name: 'Deadly Dispute', scryfallId: 'dispute', typeLine: 'Instant', colorIdentity: ['B'],
   oracleText: 'As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards and create a Treasure token.' });
 const MANUFACTOR = card({ name: 'Academy Manufactor', scryfallId: 'mfr', typeLine: 'Artifact Creature — Assembly-Worker', colorIdentity: [],
@@ -33,16 +34,16 @@ const LEGENDARY_WHITE = card({ name: 'Elanor', scryfallId: 'elanor', typeLine: '
 
 describe('Collection Discovery: separate scope with owned, legal, identity checks', () => {
   it('pairs a Food producer with a sacrifice payoff and reports the combined colour identity', () => {
-    const out = discoverCollection([BILL, CARROT, PLUNDERER]);
+    const out = discoverCollection([BILL, CARROT, BLACK_FOOD_PAYOFF]);
     const food = out.find((c) => c.kind === 'treasure-food-clue-sacrifice');
     expect(food).toBeDefined();
-    expect(food!.participants.map((p) => p.name)).toEqual(['Bill the Pony', 'Pitiless Plunderer']);
+    expect(food!.participants.map((p) => p.name)).toEqual(['Bill the Pony', 'Black Food Payoff']);
     // Bill's Food is a token from a white card; Plunderer's payoff is black; combined identity is B and W.
     expect(food!.requiredColors).toEqual(['B', 'W']);
   });
 
   it('is available only when both participants have an unassigned physical copy', () => {
-    const inDeck = { ...PLUNDERER, ownedUnassigned: 0 };
+    const inDeck = { ...BLACK_FOOD_PAYOFF, ownedUnassigned: 0 };
     const out = discoverCollection([BILL, inDeck]);
     const food = out.find((c) => c.kind === 'treasure-food-clue-sacrifice');
     expect(food).toBeDefined();
@@ -50,9 +51,9 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
   });
 
   it('excludes cards that are not commander legal', () => {
-    const illegal = { ...PLUNDERER, commanderLegal: false };
+    const illegal = { ...BLACK_FOOD_PAYOFF, commanderLegal: false };
     const out = discoverCollection([BILL, illegal]);
-    expect(out.some((c) => c.participants.some((p) => p.name === 'Pitiless Plunderer'))).toBe(false);
+    expect(out.some((c) => c.participants.some((p) => p.name === 'Black Food Payoff'))).toBe(false);
   });
 
   it('negative control: a card that only makes Food, with no payoff, is not paired', () => {
@@ -61,7 +62,7 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
   });
 
   it('lists only legendary creatures whose identity contains the required colours as potential commanders', () => {
-    const out = discoverCollection([BILL, CARROT, PLUNDERER, LEGENDARY_WHITE]);
+    const out = discoverCollection([BILL, CARROT, BLACK_FOOD_PAYOFF, LEGENDARY_WHITE]);
     const food = out.find((c) => c.kind === 'treasure-food-clue-sacrifice')!;
     // Required identity B+W: no owned legendary creature in both colours, so no commander is listed.
     expect(food.potentialCommanders).toEqual([]);
@@ -105,9 +106,9 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
   });
 
   it('flags a participant already in a deck instead of presenting it as free', () => {
-    const out = discoverCollection([BILL, PLUNDERER], { deckOracleIds: [PLUNDERER.oracleId] });
+    const out = discoverCollection([BILL, BLACK_FOOD_PAYOFF], { deckOracleIds: [BLACK_FOOD_PAYOFF.oracleId] });
     const food = out.find((c) => c.kind === 'treasure-food-clue-sacrifice')!;
-    expect(food.alreadyInDeck).toEqual(['Pitiless Plunderer']);
+    expect(food.alreadyInDeck).toEqual(['Black Food Payoff']);
   });
 
   it('per-card cap holds across printings of the same Oracle identity', () => {
@@ -117,5 +118,59 @@ describe('Collection Discovery: separate scope with owned, legal, identity check
     const use = new Map<string, number>();
     for (const c of out) for (const p of c.participants) use.set(p.oracleId, (use.get(p.oracleId) ?? 0) + 1);
     for (const n of use.values()) expect(n).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('Collection Discovery: Mechanist review fixes', () => {
+  const NUKA = card({ name: 'Nuka-Cola Vending Machine', scryfallId: 'nuka', typeLine: 'Artifact', colorIdentity: [],
+    oracleText: '{1}, {T}: Create a Food token.\nWhenever you sacrifice a Food, create a tapped Treasure token.' });
+  const BARRIER = card({ name: 'Gleaming Barrier', scryfallId: 'barrier', typeLine: 'Artifact Creature — Wall', colorIdentity: [],
+    oracleText: 'Defender\nWhen this creature dies, create a Treasure token.' });
+  const TRACKER = card({ name: 'Tireless Tracker', scryfallId: 'tracker', typeLine: 'Creature — Human Scout', colorIdentity: ['G'],
+    oracleText: 'Whenever you sacrifice a Clue, put a +1/+1 counter on this creature.' });
+  const SPIDER = card({ name: 'Spider-Ham, Peter Porker', scryfallId: 'spider', typeLine: 'Legendary Creature — Pig', colorIdentity: ['G'],
+    oracleText: 'When Spider-Ham enters, create a Food token.' });
+  const CACHE = card({ name: 'Cache Grab', scryfallId: 'cache', typeLine: 'Instant', colorIdentity: ['G'],
+    oracleText: 'Mill five cards. You may put a permanent card from among them into your hand. If you control a Squirrel or returned a Squirrel card to your hand this way, create a Food token.' });
+  const GOOSE = card({ name: 'Gilded Goose', scryfallId: 'goose', typeLine: 'Creature — Bird', colorIdentity: ['G'],
+    oracleText: '{1}, {T}: Create a Food token.\n{T}, Sacrifice a Food: Add one mana of any color.' });
+  const PUPPET = card({ name: 'Inquisitive Puppet', scryfallId: 'puppet', typeLine: 'Creature — Homunculus', colorIdentity: ['U'],
+    oracleText: 'When this creature enters, create a 1/1 white Human creature token.' });
+  const DOUBLING = card({ name: 'Doubling Season', scryfallId: 'doubling', typeLine: 'Enchantment', colorIdentity: ['G'],
+    oracleText: 'If an effect would create one or more tokens under your control, twice that many of those tokens are created instead.' });
+
+  it('negative control: a Treasure producer is not paired with a Food-sacrifice payoff (Nuka-Cola)', () => {
+    const out = discoverCollection([NUKA, BARRIER, TRACKER]);
+    expect(out.some((c) => c.kind === 'treasure-food-clue-sacrifice' && c.participants.some((p) => p.name === 'Nuka-Cola Vending Machine') && c.participants.some((p) => p.name === 'Gleaming Barrier'))).toBe(false);
+  });
+
+  it('negative control: a Food producer is not paired with a Clue-sacrifice payoff (Tireless Tracker)', () => {
+    const out = discoverCollection([SPIDER, TRACKER]);
+    expect(out.filter((c) => c.kind === 'treasure-food-clue-sacrifice')).toHaveLength(0);
+  });
+
+  it('a conditional token line is not an unconditional producer (Cache Grab)', () => {
+    const out = discoverCollection([CACHE, GOOSE]);
+    expect(out.filter((c) => c.kind === 'artifact-mana-conversion' && c.participants.some((p) => p.name === 'Cache Grab'))).toHaveLength(0);
+  });
+
+  it('positive control: Food producer and Food-sacrifice mana consumer still pair (Gilded Goose)', () => {
+    const out = discoverCollection([SPIDER, GOOSE]);
+    expect(out.some((c) => c.kind === 'artifact-mana-conversion')).toBe(true);
+  });
+
+  it('a Food/Treasure/Clue-specific multiplier does not multiply a creature token (Academy Manufactor vs Inquisitive Puppet)', () => {
+    const out = discoverCollection([PUPPET, MANUFACTOR]);
+    expect(out.filter((c) => c.kind === 'token-multiplier')).toHaveLength(0);
+  });
+
+  it('a generic doubling effect still multiplies a creature token (Doubling Season)', () => {
+    const out = discoverCollection([PUPPET, DOUBLING]);
+    expect(out.some((c) => c.kind === 'token-multiplier')).toBe(true);
+  });
+
+  it('recursion and sacrifice-draw are disabled until typed checks exist', () => {
+    const out = discoverCollection([IRONWORKS, DISPUTE, PLUNDERER, CROOK, MANUFACTOR, SUNBORN]);
+    expect(out.some((c) => c.kind === 'recursion-loop' || c.kind === 'sacrifice-draw')).toBe(false);
   });
 });
