@@ -56,3 +56,41 @@ Diff for review: `git diff fd6540c -- src/components/ImportCollection.tsx` (95 i
 1. Replacement lives in a new module that wraps the merge planner, so the protected import planner and storage files stay byte-identical.
 2. Unmatched rows block replacement entirely, rather than trying to identify which saved cards they might be.
 3. Deck-held copies are kept at zero owned rather than deleted. The alternative (deleting them) would silently break decks.
+
+## Final validation (candidate: this branch head)
+
+| Check | Result |
+|---|---|
+| `npx eslint .` | pass (exit 0) |
+| `npx tsc -b` | pass |
+| `npx vitest run tests/unit tests/prototype` | 76 files, 1351 tests pass, 0 fail (includes the protection guards after the hash refresh commit) |
+| `npm run build` | pass |
+| Playwright, full suite, desktop + mobile-360, `--trace off` | 270 passed, 8 skipped, 0 failed |
+| Cross-build storage test, fd6540c vs candidate, same origin and browser profile | 18/18 pass (see below) |
+
+### Sol Ring acceptance sequence (unit, `tests/unit/inventoryReplacementScenarios.test.ts`)
+Six Commander decks each hold one Sol Ring; the weekly inventory goes 8, 10, 3, 0, 8. At every step reserved stays 6, available/missing match the translator's table (2/0, 4/0, 0/3, 0/6, 2/0), and the six decks are deep-equal to their original state. Zero-owned Sol Ring is excluded from owned collection cards. A commander linked to a missing copy stays in its decklist. A binder change does not move allocations.
+
+### Cross-build storage test (fd6540c old build, candidate build, one origin, one browser profile)
+Driver: scratch script, not committed. Steps and results:
+- The old build imports Sol Ring x8 and Forest x5 through its import dialog, then six decks are written into the stored record (shape as the old build saves it).
+- The candidate opens the same data: stored state is byte-equal to the old build's.
+- Replacement via the real dialog with Sol Ring x3: backup gate locks confirm until the download; backup equals the pre-replacement state; six decks, commanders, intent and saved candidates are byte-equal afterwards; shortage reported as 3 missing copies.
+- Reimport Sol Ring x8 restores availability (2 available, 6 reserved); decks unchanged.
+- Replacement omitting Sol Ring: zero owned, six still assigned; deck lists unchanged; the zero-owned card is not shown as owned.
+- The old build reopens the candidate's data: decks intact, no corruption message, no page errors.
+
+Limit of this test: the six decks were written directly into the stored record, because the old build has no fast UI path to create six decks. The collection itself came through the real CSV import in both builds.
+
+## Remaining limitations
+- A partial export (for example a single-binder CSV) in Replace mode removes every record it does not list, except copies a deck still holds. The preview names removed cards and the backup is required, but there is no threshold or typed confirmation. This needs an owner decision.
+- Binder rename is remove plus add: deck copies become missing. The preview does not mention binders.
+- Zero-owned records accumulate as ghosts, and they count in collection statistics and recovery counts. Clearing them requires unassigning deck copies first.
+- Physical iPhone testing has not been done; all browser evidence is Chromium.
+- Not verified: a mid-preview abort and a failing save (only a pre-aborted signal and a stale revision are tested).
+- The shortfall list in the preview is shown in full; very large lists are not paginated.
+
+## Preview deployment requirements
+- Cloudflare Preview for this branch must build with `npm run build` (default). Brew Lab mode is not needed for this feature.
+- Production and shared preview defaults must not change.
+- Verify on the deployed preview: replace flow locked until backup, Sol Ring sequence, and an old-data reopen.
