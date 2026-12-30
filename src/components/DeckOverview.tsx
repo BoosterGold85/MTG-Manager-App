@@ -201,7 +201,7 @@ export function DeckOverview({
             count equally. Synergy uses a separate deck strategy profile, contextual role needs, efficiency and explicit penalties.
             Canonical facts and verified rules relationships earn points; generic tags alone do not.
           </p>
-          <p className="meta-text">Color identity is enforced. Other Commander rules, singleton limits, banned cards and Partner combinations are not fully validated.</p>
+          <p className="meta-text">Color identity is enforced. Suggested additions skip any card whose Oracle identity is already in the deck, with the printed exceptions (basic lands, “any number of cards”, “up to N cards”). Banned cards and Partner pairings are not fully validated.</p>
           {dna.themes.map((theme) => (
             <details key={theme.id}>
               <summary>
