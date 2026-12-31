@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectionDiscoveryCards, filterConcepts, collectionDiscoveryReport } from '../../src/experimental/collection/collectionInput';
+import { collectionDiscoveryCards, collectionDiscoveryInput, filterConcepts, collectionDiscoveryReport } from '../../src/experimental/collection/collectionInput';
 import type { Concept } from '../../src/experimental/collection/collectionDiscovery';
 
 const meta = (id: string, name: string, extra: object = {}) => ({ scryfallId: id, name, oracleId: `oid-${name}`, typeLine: 'Artifact', oracleText: '', colorIdentity: [], legalities: { commander: 'legal' }, ...extra }) as never;
@@ -42,5 +42,20 @@ describe('collection discovery input adapter', () => {
     expect(filterConcepts(list, { colors: new Set(), kind: 'blink-enter-engine' })).toHaveLength(1);
     expect(filterConcepts(list, { colors: new Set(), evidence: 'engine-verified-with-limitations' })).toHaveLength(1);
     expect(filterConcepts(list, { colors: new Set(), cardName: 'A' })).toHaveLength(3);
+  });
+
+  it('incomplete metadata is excluded from discovery but listed in diagnostics, with owned quantities untouched', () => {
+    const incomplete = {
+      items: [item('zul', 2, 2)],
+      metadata: { zul: { scryfallId: 'zul', name: 'Zulaport Cutthroat', typeLine: 'Creature — Human Rogue Ally', oracleText: 'Whenever a creature you control dies, each opponent loses 1 life.', colorIdentity: ['B'] } },
+      decks: [],
+    } as never;
+    const before = JSON.stringify(incomplete);
+    const input = collectionDiscoveryInput(incomplete);
+    expect(input.excluded).toEqual([{ scryfallId: 'zul', name: 'Zulaport Cutthroat', ownedTotal: 2, reason: 'missing Oracle ID' }]);
+    expect(input.cards.every((c) => !c.commanderLegal)).toBe(true);
+    const report = collectionDiscoveryReport(incomplete);
+    expect(report.concepts).toHaveLength(0);
+    expect(JSON.stringify(incomplete)).toBe(before);
   });
 });

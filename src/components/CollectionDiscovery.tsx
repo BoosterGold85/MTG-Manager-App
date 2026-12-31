@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CollectionState } from '../models/collection';
 import { CONCEPT_TEXT, type Concept, type ConceptKind, type Evidence } from '../experimental/collection/collectionDiscovery';
-import { collectionDiscoveryReport, DISCOVERY_UI_CAPS, filterConcepts } from '../experimental/collection/collectionInput';
+import { collectionDiscoveryInput, collectionDiscoveryReport, DISCOVERY_UI_CAPS, filterConcepts } from '../experimental/collection/collectionInput';
 
 const COLORS = ['W', 'U', 'B', 'R', 'G'] as const;
 const COLOR_NAME: Record<string, string> = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
@@ -17,6 +17,7 @@ const EVIDENCE_LABEL: Record<Evidence, string> = {
  */
 export function CollectionDiscovery({ state }: { state: CollectionState }) {
   const report = useMemo(() => collectionDiscoveryReport(state), [state]);
+  const excluded = useMemo(() => collectionDiscoveryInput(state).excluded, [state]);
   const [colors, setColors] = useState<Set<string>>(new Set());
   const [kind, setKind] = useState<ConceptKind | ''>('');
   const [evidence, setEvidence] = useState<Evidence | ''>('');
@@ -49,6 +50,11 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
         Not shown yet: {report.disabledKinds.map((k) => CONCEPT_TEXT[k]).join('; ')}.
       </p>
 
+      {excluded.length > 0 && (
+        <p className="meta-text" data-testid="excluded">
+          Not checked: {excluded.length} owned {excluded.length === 1 ? 'record is' : 'records are'} missing data needed for a safe check ({excluded.map((e) => `${e.name}: ${e.reason}`).join('; ')}). Your copies are unchanged.
+        </p>
+      )}
       <fieldset>
         <legend>Colours you can play</legend>
         {COLORS.map((c) => (
