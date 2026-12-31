@@ -68,3 +68,17 @@ Reviewer results for these concepts are recorded in the sections below as they a
 
 **Open.** Engine verification of more concepts; the three-card artifact line; a deck-aware upgrade check; multi-card chains; the commander anchor for deck-linked use; Treasure Chest die-roll condition; metadata gap for Zulaport.
 
+
+## Sprint 5 checkpoint (partial): selectivity and experimental score
+
+**P0 metadata.** Zulaport Cutthroat: Scryfall returns the exact printing (bfz 126, id 5c963d97…) with Oracle ID 76b003e0-15af-4f22-bdf2-1ade5430964a, Commander-legal, colour identity {B}. The refresh itself needs a metadata-only storage action in `src/storage/collectionRepository.ts`, which is on the protection manifest. Escalated, not made. Until then the record is excluded and listed in the panel's "Not checked" line, with owned copies unchanged. Proposed refresh values saved outside the repository.
+
+**P0 commander identities.** 11 of 12 listed commander names checked against Scryfall by name. Nicanzil, Current Conductor is green-blue (the Sprint 4 note that it is blue-red was wrong). Kellan, Daring Traveler failed a name lookup because it is a double-faced card; re-check by front-face name before recommending it.
+
+**P1 measurement (backup snapshot, uncapped).** Raw pairings 18,414 in 36 interaction families. Specific Food, Treasure or Clue resources: 99 Food/Treasure/Clue sacrifice pairs and 31 artifact-mana pairs. Token multipliers: 840 doublers, 546 generic doublers, 246 additive bonuses. Generic sacrifice-and-death pairs 9,513; generic blink pairs 7,139. Ranking runtime about 5.4 s and about 79 MB heap. Two-card concepts validated by the engine: 1 (Gleaming Barrier + Academy Manufactor).
+
+**Ranking (experimental, `src/experimental/collection/rank.ts`).** Weights as proposed (20/25/20/10/10/10/5), explicitly hypotheses. Eligibility checked before scoring. Deterministic. Caps: at most two per family and three per card. The additive-bonus error was found by comparing the top ten and fixed: doubling is now a flag ("twice that many"), and fixed extra tokens are no longer scored as amplifiers.
+
+**Before and after, top ten.** Previous capped top ten: 8 of 10 Food/Treasure sacrifice pairs and 2 Gleaming Barrier token pairs. New ranked top ten: 4 artifact-mana pairs with Gilded Goose, 4 Food/Treasure/Clue direct-synergy pairs, 2 conditional sacrifice-death pairs (Vito's Inquisitor). Not yet independently reviewed by the committee.
+
+**Not done in Sprint 5.** Three-card chain search (P3); engine verification of the three-card artifact line (P4); wiring the ranked list and categories into the panel (P6); Architect rerun on the corrected list (P0); committee reviews of the new result set (P5); the full P7 report with previous and new committee assessments.

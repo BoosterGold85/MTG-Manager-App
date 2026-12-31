@@ -65,12 +65,29 @@ export interface Participant {
   commanderLegal: boolean;
 }
 
+/** Mechanism facts derived from the Oracle text of the two participants. Used for ranking and family grouping. */
+export interface MechanismFlags {
+  /** The producer's created token type is the type the consumer uses (Food to Food, Treasure to Treasure). */
+  specificResource: boolean;
+  /** One side is an activated ability (a cost, then an effect), so it can be used repeatedly. */
+  repeatable: boolean;
+  /** A multiplier that names no token type, so it amplifies anything (Doubling Season). */
+  genericAmplifier: boolean;
+  /** The replacement doubles the count ("twice that many"). False for a fixed extra token (Peregrin Took). */
+  doubling: boolean;
+  /** The payoff is the producer's own death ("When this creature dies"), so it needs a sacrifice or destruction. */
+  selfDeathPayoff: boolean;
+  /** Stable key for an interaction family: the same mechanism with different cards. */
+  familyKey: string;
+}
+
 export interface Concept {
   id: string;
   kind: ConceptKind;
   text: string;
   participants: [Participant, Participant];
   requiredColors: string[];
+  flags: MechanismFlags;
   /** True when both participants are commander legal and have at least one unassigned physical copy. */
   availableNow: boolean;
   /** Participants whose Oracle identity is already in a deck. A legal upgrade for that deck must not reuse them. */
@@ -270,6 +287,7 @@ export function discoverCollectionReport(cards: CollectionDiscoveryCard[], optio
       if (!pairTypeCheck(kind, p, q)) { st.rejectedTypeCheck++; continue; }
       st.passingPairs++;
       const requiredColors = sortIds([...p.colorIdentity, ...q.colorIdentity]);
+      const flags = mechanismFlags(kind, p, q);
       const participants: [Participant, Participant] = [toParticipant(p, 'producer'), toParticipant(q, 'consumer')];
       const availableNow = participants.every((x) => x.ownedUnassigned > 0);
       const potentialCommanders = eligible
@@ -284,6 +302,7 @@ export function discoverCollectionReport(cards: CollectionDiscoveryCard[], optio
         text: CONCEPT_TEXT[kind],
         participants,
         requiredColors,
+        flags,
         availableNow,
         alreadyInDeck: participants.filter((x) => inDeck.has(x.oracleId)).map((x) => x.name),
         potentialCommanders,
@@ -325,6 +344,20 @@ export function discoverCollectionReport(cards: CollectionDiscoveryCard[], optio
     multiCardChains: 0,
     disabledKinds: DISABLED_KINDS,
   };
+}
+
+const ACTIVATED = /^(\{[^}]*\}|Sacrifice|Pay)[^:\n]*:/m;
+export function mechanismFlags(kind: ConceptKind, p: CollectionDiscoveryCard, q: CollectionDiscoveryCard): MechanismFlags {
+  const created = createdTypes(p.oracleText);
+  const sacrificed = sacrificedTypes(q.oracleText);
+  const named = new Set([...q.oracleText.matchAll(/\b(Food|Treasure|Clue)\b/g)].map((m) => m[1]));
+  const specificResource = intersects(created, kind === 'token-multiplier' ? named : sacrificed);
+  const genericAmplifier = kind === 'token-multiplier' && named.size === 0;
+  const repeatable = ACTIVATED.test(p.oracleText) || ACTIVATED.test(q.oracleText);
+  const selfDeathPayoff = kind === 'sacrifice-death-engine' && /\bWhen this creature dies\b/i.test(q.oracleText);
+  const familyKey = [kind, [...created].sort().join('+') || '-', [...(kind === 'token-multiplier' ? named : sacrificed)].sort().join('+') || (genericAmplifier ? 'any-token' : '-'), repeatable ? 'repeatable' : 'one-shot'].join('|');
+  const doubling = kind === 'token-multiplier' && sentences(q.oracleText).some((x) => /\btwice that many\b|\btwice as many\b/i.test(x));
+  return { specificResource, repeatable, genericAmplifier, selfDeathPayoff, doubling, familyKey };
 }
 
 function toParticipant(c: CollectionDiscoveryCard, role: Participant['role']): Participant {
