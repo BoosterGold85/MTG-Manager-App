@@ -82,3 +82,26 @@ Reviewer results for these concepts are recorded in the sections below as they a
 **Before and after, top ten.** Previous capped top ten: 8 of 10 Food/Treasure sacrifice pairs and 2 Gleaming Barrier token pairs. New ranked top ten: 4 artifact-mana pairs with Gilded Goose, 4 Food/Treasure/Clue direct-synergy pairs, 2 conditional sacrifice-death pairs (Vito's Inquisitor). Not yet independently reviewed by the committee.
 
 **Not done in Sprint 5.** Three-card chain search (P3); engine verification of the three-card artifact line (P4); wiring the ranked list and categories into the panel (P6); Architect rerun on the corrected list (P0); committee reviews of the new result set (P5); the full P7 report with previous and new committee assessments.
+
+## Sprint 5 continuation: metadata repair, three-card chains (status)
+
+**P0 metadata repair.** Implemented as a pure, metadata-only function (`src/experimental/collection/metadataRepair.ts`) that persists through the existing atomic `collectionRepository.save(next, expectedRevision)`. `collectionRepository.ts` is NOT modified, so no protection manifest entry changes. Tests (6) prove items, quantities, binders, decks and intelligence are unchanged, the input is not mutated, and a different printing, stale revision or missing Oracle ID is refused. NOT applied to the user's saved browser data: this sandbox cannot reach that storage, and no UI trigger exists yet. Decision needed: a one-time "repair metadata" action in the app, or a manual run by the owner.
+Authoritative record for BFZ 126 (Scryfall, fetched 2026-12-31): Oracle ID 76b003e0-15af-4f22-bdf2-1ade5430964a, Commander legal, colour identity {B}.
+
+**Kellan, Daring Traveler // Journey On (full record).** Adventure (one card, two halves). Colour identity {G, W} is the union of {1}{W} (creature) and {G} (Adventure). Commander legal. The earlier lookup failure was the "//" in the name, not bad data.
+
+**Three-card chains (P1/P2), engine-verified, collection snapshot.** Four families, six concept rows:
+- Death conversion, Gleaming Barrier + Academy Manufactor, outlet Krark-Clan Ironworks: +1 Food, +1 Clue beyond the two-card line (benchmark; the brief's sequence reproduced).
+- Same with outlet Ashnod's Altar: same result.
+- Death conversion with Exalted Sunborn as modifier (Ironworks or Altar): +1 Treasure (doubling); no mana counted because the line doesn't sacrifice the extra Treasure. Weak.
+- Token-to-mana, Stark Industries Executive + Ironworks + Academy Manufactor: net +4 mana per activation.
+- Token-to-mana, Stark + Ironworks + Exalted Sunborn: net +2 mana per activation.
+Distinct interaction families: 4 (2 death-conversion, 2 token-mana). **Shortfall: the brief asks for five.** Blink and ETB engines are not verifiable here: the simulator needs cast/entry sequences for those cards. Gilded Goose is excluded (its Food-sacrifice mana ability is unresolved in the simulator). Most other token makers are blocked by unrelated unresolved abilities on their own cards.
+
+**Mechanist review (independent subagent, fresh context, public card text only).** All four families confirmed. Limits it added:
+- Stark has summoning sickness on its first activation (it cannot tap the turn it enters).
+- Mana empties at the end of the step, so the net gain must be spent in the same step or phase.
+- Stark's {T} can be used once per untap, so the chains are finite per turn, not infinite. Repeatability is capped at one activation per turn.
+- The subagent's rule numbers (CR 614.5, 500.4, 302.6, 502) are from memory and unverified.
+
+**Not done.** Panel wiring of three-card chains (P4); compatible commanders for chains; the fifth distinct concept; the Architect and Auditor committee on the chain set; the three-way benchmark (P6).
