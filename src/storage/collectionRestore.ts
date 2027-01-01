@@ -127,6 +127,33 @@ export function validateBackupShape(state: CollectionState): void {
   }
 }
 
+// Finds the first deck or decklist line that breaks the rules validateState enforces for decklist entries, so the
+// error can say where the problem is. Read-only; it never changes the backup or the stored data.
+export function locateBackupProblem(collection: unknown): string | null {
+  if (!isObject(collection) || !Array.isArray(collection.decks)) return null;
+  const metadata = isObject(collection.metadata) ? collection.metadata : {};
+  for (const [deckIndex, deck] of (collection.decks as unknown[]).entries()) {
+    if (!isObject(deck)) continue;
+    const deckLabel = `Deck ${deckIndex + 1} ("${String(deck.name ?? "unnamed")}")`;
+    if (!Array.isArray(deck.entries)) continue;
+    const seen = new Set<unknown>();
+    for (const [lineIndex, entry] of (deck.entries as unknown[]).entries()) {
+      const where = `${deckLabel}, decklist line ${lineIndex + 1} ("${isObject(entry) ? String(entry.name ?? "unnamed") : "unreadable"}")`;
+      if (!isObject(entry)) return `${where} is not a decklist entry.`;
+      if (!entry.id || seen.has(entry.id)) return `${where} has a missing or duplicate id.`;
+      seen.add(entry.id);
+      if (!["commander", "main", "sideboard"].includes(entry.board as string)) return `${where} has an unknown board "${String(entry.board)}".`;
+      if (!Number.isSafeInteger(entry.quantity) || (entry.quantity as number) < 1) return `${where} has a quantity that is not a positive whole number.`;
+      if (!entry.name || !entry.cardIdentity) return `${where} is missing its card name or identity.`;
+      if (typeof entry.scryfallId !== "string" || !entry.scryfallId)
+        return `${where} has no linked printing. The app kept it as an unresolved import line, but the restore check requires a linked card.`;
+      if (!metadata[entry.scryfallId])
+        return `${where} links to printing ${entry.scryfallId}, which has no card details in the backup.`;
+    }
+  }
+  return null;
+}
+
 // Parses and validates a backup file. Nothing is written here; any failure leaves stored data untouched.
 export function parseBackup(text: string): ParsedBackup {
   if (utf8ByteLength(text) > BACKUP_SIZE_LIMIT_BYTES)
@@ -153,8 +180,11 @@ export function parseBackup(text: string): ParsedBackup {
     state = validateState(envelope.collection);
     validateBackupShape(state);
   } catch (error) {
+    // validateState reports only the rule, so name the deck and line that broke it when we can find them.
+    const rule = error instanceof Error ? error.message : "";
+    const where = locateBackupProblem(envelope.collection);
     throw new Error(
-      `This backup failed integrity checks and was not restored. ${error instanceof Error ? error.message : ""}`.trim(),
+      `This backup failed integrity checks and was not restored. ${where ?? rule} Nothing was changed.`.trim(),
     );
   }
   return {
