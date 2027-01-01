@@ -119,3 +119,38 @@ Scope completed in this checkpoint (experimental, read-only; no scoring, Plan Fi
 Verification: unit+prototype 90 files, 1457 tests passing; eslint clean on changed files; tsc -b clean; npm run build:brew-lab succeeds; production diff since e5f691e is 0 lines; protected manifests unchanged.
 
 Blocked or not yet built: the brewLabDiscovery browser spec fails 3/3 per viewport on this sandbox. The same failures occur with the original panel file, so they are environmental (the spec loads card images from cards.scryfall.io, which the proxy refuses). Not verified as fixed. Not yet built: three-way benchmark, the Build Around prototype, the five-engine Alchemist list, and the Player review.
+
+## Sprint 5 final: Build Around, indirect discovery, validation and preview status
+
+Accepted baseline: f61da5b. Experimental only: no scoring, Plan Fit, Brew Score, upgrade ranking, deck or collection-allocation changes. Production files untouched (protected-file diff since e5f691e: 0 lines; protected manifests and package.json unchanged).
+
+Delivered
+- Build Around (src/experimental/collection/buildAround.ts, src/components/BuildAround.tsx): seed = any owned eligible card, an engine discovered from the collection, or an owned commander. Outputs identity, owned commanders that fit (colour identity covers the core), direct and indirect complements with evidence and limits, preliminary skeleton (owned only, labelled not legal or tested), win conditions from text, alternatives, limitations. Pure and read-only; no hard-coded deck concepts.
+- Indirect relation: copiers of triggered or activated abilities (Strionic Resonator, Peter Parker's Camera) link to cards whose triggers do something worth copying (spell copy ranked first, then draws). Labelled rules-reasoned, with copier-specific limits (tap once per untap; counters finite per game). Modal triggers read with their bullets (Gandalf).
+- Metadata repair UI tests (tests/browser/brewLabCollectionRepair.spec.ts): preview, cancel, confirm, stale revision in another tab, allocation preservation, and visibility after reload. Fixing a real wording bug found in the process: an empty Oracle ID now shows as "missing".
+- Browser determinism: Scryfall card images are served by a local fixture (tests/browser/imageFixtures.ts); brew-lab config now runs a brew-lab-mode server (the old config ran the analyzer harness, which disabled Brew Lab). Assertions not weakened.
+
+Verification
+- tsc -b clean; eslint clean on changed files.
+- Unit + prototype: 91 files, 1468 tests passing.
+- Brew-lab browser: brewLabDiscovery + brewLabCollectionRepair, 35 of 35 passing on desktop, tablet and three mobile widths.
+- brewLab.spec.ts: 15 failures in this sandbox, all requiring PRE_ANALYZER_DIST (a pre-analyzer build for rollback evidence). Environmental; not verified.
+- Collection panel desktop/mobile: covered by the discovery and repair specs above; the older standalone collection check was not re-run on this build.
+
+Benchmark (backup snapshot, pool 4049 commander-legal owned identities)
+- Capped pair discovery (UI caps 8 per theme, 3 per card): 35 pairs, about 5.9 s.
+- Uncapped pairs: 18,414 raw pairs across families.
+- Ranked pair discovery (top 40, at most 2 per family, 3 per card): 40 pairs across 22 families, about 0.06 s ranking.
+- Ranked multi-card (engine-verified three-card chains): 6 chains across 4 families; none truncated; about 0.1 s.
+- Build Around vs the existing recommendation workflow: NOT yet assessed by independent Player and Architect reviews on the same corrected snapshot. Not claimed.
+
+Independent reviews
+- Mechanist (engines and copy limits): Alania + Resonator + Camera CONFIRMED WITH LIMITATION; up to 5 spell copies per turn (3 qualifying casts plus one per copier, copier-dependent); Camera can copy Resonator's activation (two extra trigger copies per turn, no loop); each resolution offers its own gift (controller's choice). Rule citations unverified. Engines 2–5 UNDETERMINED: Oracle text missing in the Alchemist's inputs, so they are not validated.
+- Player: ranking (out of 25): Alania spell-copy gift table 21; graveyard-to-free-spell 19; Ring-bearer 17; Alania copy loop 17; Toxrill 15; Opus trigger doubling 14; counter-to-mana 13; token economy 10. Build Around sample for Alania: not reliable for choosing a deck (template identity text, single complement, generic skeleton, uninformative commander counts).
+- Architect: Alania has one ramp source; its real finishers are Lightning Strike and Playful Shove (Scorching Dragonfire and Impossible Inferno are creature-only). Toxrill and Ring-bearer are thin on win condition and draw. Suggested owned-card fixes (not applied): Inherited Envelope, Swiftfoot Boots, Carrot Cake, Champion's Helm. Build Around overstatement flagged: copy link counts are text matches, not strength; win lists repeat across identities.
+
+Limitations and open items
+- Five validated engines NOT delivered: only one engine (Alania copy loop) is Mechanist-confirmed with limits; the other four need Oracle text that the Alchemist did not have.
+- Build Around wording still templated (Player/Architect criticisms above); not yet tuned.
+- Isolated preview worker: configuration written (wrangler.preview.jsonc, worker/preview.ts, password gate failing closed, no bindings beyond ASSETS; dry run confirms ASSETS only). NOT deployed: Cloudflare token was declined by the user. api.cloudflare.com was approved in the environment.
+- No merge to main; no production deploy.

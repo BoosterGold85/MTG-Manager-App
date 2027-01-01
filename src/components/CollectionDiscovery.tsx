@@ -5,6 +5,7 @@ import { collectionDiscoveryInput, collectionDiscoveryReport, DISCOVERY_UI_CAPS,
 import { threeCardChains, type ChainTheme } from '../experimental/collection/chainDiscovery';
 import { CollectionChains } from './CollectionChains';
 import { CollectionRepair } from './CollectionRepair';
+import { BuildAround } from './BuildAround';
 
 const COLORS = ['W', 'U', 'B', 'R', 'G'] as const;
 const COLOR_NAME: Record<string, string> = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
@@ -122,6 +123,7 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
         </>
       )}
       {size !== 'two' && <CollectionChains report={chains} cardName={cardName} theme={chainTheme} />}
+      <BuildAround state={state} />
       <CollectionRepair state={state} />
     </section>
   );

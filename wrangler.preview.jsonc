@@ -1,0 +1,19 @@
+{
+  // Experimental preview worker. Separate from production (wrangler.jsonc, name "mtg-manager-app").
+  // Deploy only with: npm run deploy:preview   (never `npm run deploy`, which targets production).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mtg-manager-experimental-preview",
+  "main": "worker/preview.ts",
+  "compatibility_date": "2025-04-01",
+  // Builds the brew-lab SPA (Brew Lab is gated on the brew-lab mode) before deploying.
+  "build": {"command": "npx tsc -b && npx vite build --mode brew-lab"},
+  // No routes, no custom domains, no D1/KV/R2/Durable Object bindings: nothing here can reach production data.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "workers_dev": true,
+  "observability": {"enabled": true}
+}

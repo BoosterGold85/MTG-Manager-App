@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seed, section } from './workspaceHelpers';
+import { routeCardImages } from './imageFixtures';
 import { allStorage, addStorageSentinels } from './analyzerStorage';
 import { reignOfDragonsFixture } from '../recommendationFixtures';
 import { dnaFixture } from '../dnaFixtures';
@@ -19,6 +20,8 @@ function fixture() {
   for (const card of [observer, riddle, offColor]) own(card);
   return { ...f, visitor, observer, riddle, offColor };
 }
+
+test.beforeEach(async ({ page }) => { await routeCardImages(page); });
 
 test('automatic discovery reports what an owned candidate adds, abstains on unreadable text, and leaves storage intact', async ({ page }) => {
   const f = fixture();

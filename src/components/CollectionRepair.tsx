@@ -44,8 +44,8 @@ export function CollectionRepair({ state }: { state: CollectionState }) {
       setPreview({
         scryfallId,
         name,
-        before: `Oracle ID ${before?.oracleId ?? 'missing'}; commander ${before?.legalities?.commander ?? 'unknown'}`,
-        after: `Oracle ID ${after.oracleId ?? 'missing'}; commander ${after.legalities?.commander ?? 'unknown'}; colour identity ${(after.colorIdentity ?? []).join('') || 'colourless'}`,
+        before: `Oracle ID ${before?.oracleId || 'missing'}; commander ${before?.legalities?.commander ?? 'unknown'}`,
+        after: `Oracle ID ${after.oracleId || 'missing'}; commander ${after.legalities?.commander ?? 'unknown'}; colour identity ${(after.colorIdentity ?? []).join('') || 'colourless'}`,
         quantities: `owned ${qa[0]}, in decks ${qa[1]}, not in decks ${qa[2]} (before: ${qb[0]}, ${qb[1]}, ${qb[2]})`,
         next,
       });
