@@ -1,0 +1,3 @@
+# Performance log entries stay private.
+log.jsonl
+__pycache__/
