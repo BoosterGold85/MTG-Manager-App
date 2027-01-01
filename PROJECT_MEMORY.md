@@ -78,3 +78,10 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 - Engine verification so far: Gleaming Barrier with Academy Manufactor, with Deadly Dispute as the outlet (engine-verified with limitations; tests in `tests/unit/collectionEngineVerified.test.ts`). Everything else is text-matched.
 - Architect's top ten and three commander/deck concepts, the Mechanist's matching review, the Alchemist's overlooked list and the Player's usability review are recorded in `docs/PERSONAL-BREW-FINDINGS-REGISTER.md`.
 - Not done: replacement-effect citations (not reachable from this sandbox, still unverified); Zulaport Cutthroat metadata gap (reported, not changed); Bumbleflower's Sharepot swap held, Bill's deck unchanged; no Cloudflare preview check this sprint; Sprint 5 not started.
+
+## Checkpoint: Collection Intelligence Graph, Sprint 6 (branch feat/personal-brew-intelligence)
+
+- New experimental, read-only modules under `src/intelligence/graph/` (lattice, graph, webs, fingerprint). No existing production file changed.
+- Report: `docs/COLLECTION-INTELLIGENCE-GRAPH.md`. Lattice explains 56.6% of non-keyword rules atoms; uncovered text is reported as unknown.
+- Tests: `tests/unit/collectionLattice.test.ts`, `tests/unit/graphSynthetic.test.ts`. Unit + prototype suite: 93 files, 1483 tests passing.
+- Not done: personal profile, graph upgrade prototype, held-out recovery experiment, Player/Architect assessments, final browser regression. Experimental outputs must not feed scoring or collection writes.
