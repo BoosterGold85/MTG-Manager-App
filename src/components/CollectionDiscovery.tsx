@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import type { CollectionState } from '../models/collection';
 import { CONCEPT_TEXT, type Concept, type ConceptKind, type Evidence } from '../experimental/collection/collectionDiscovery';
 import { collectionDiscoveryInput, collectionDiscoveryReport, DISCOVERY_UI_CAPS, filterConcepts } from '../experimental/collection/collectionInput';
+import { threeCardChains, type ChainTheme } from '../experimental/collection/chainDiscovery';
+import { CollectionChains } from './CollectionChains';
+import { CollectionRepair } from './CollectionRepair';
 
 const COLORS = ['W', 'U', 'B', 'R', 'G'] as const;
 const COLOR_NAME: Record<string, string> = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
@@ -23,6 +26,9 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
   const [evidence, setEvidence] = useState<Evidence | ''>('');
   const [cardName, setCardName] = useState('');
   const [selected, setSelected] = useState<string>('');
+  const [size, setSize] = useState<'all' | 'two' | 'three'>('all');
+  const [chainTheme, setChainTheme] = useState<ChainTheme | ''>('');
+  const chains = useMemo(() => threeCardChains(state), [state]);
 
   const cardNames = useMemo(() => {
     const names = new Set<string>();
@@ -89,14 +95,34 @@ export function CollectionDiscovery({ state }: { state: CollectionState }) {
         </select>
       </label>
 
-      <p role="status">{shown.length} of {report.concepts.length} discoveries shown</p>
-      {shown.length === 0 && <p className="meta-text">No discovery matches these filters. Clear a filter to see more.</p>}
+      <label>Interaction size
+        <select aria-label="Interaction size" value={size} onChange={(e) => setSize(e.target.value as 'all' | 'two' | 'three')}>
+          <option value="all">Two-card and three-card</option>
+          <option value="two">Two-card only</option>
+          <option value="three">Three-card chains only</option>
+        </select>
+      </label>{' '}
+      <label>Chain theme
+        <select aria-label="Chain theme" value={chainTheme} onChange={(e) => setChainTheme(e.target.value as ChainTheme | '')}>
+          <option value="">All chain themes</option>
+          <option value="sacrifice">Sacrifice and death triggers</option>
+          <option value="tokens">Token mana</option>
+        </select>
+      </label>
 
-      <ul className="collection-discovery-list" style={{ listStyle: 'none', padding: 0 }}>
-        {shown.map((c) => (
-          <ConceptRow key={c.id} concept={c} open={selected === c.id} onToggle={() => setSelected(selected === c.id ? '' : c.id)} />
-        ))}
-      </ul>
+      {size !== 'three' && (
+        <>
+          <p role="status">{shown.length} of {report.concepts.length} discoveries shown</p>
+          {shown.length === 0 && <p className="meta-text">No discovery matches these filters. Clear a filter to see more.</p>}
+          <ul className="collection-discovery-list" style={{ listStyle: 'none', padding: 0 }}>
+            {shown.map((c) => (
+              <ConceptRow key={c.id} concept={c} open={selected === c.id} onToggle={() => setSelected(selected === c.id ? '' : c.id)} />
+            ))}
+          </ul>
+        </>
+      )}
+      {size !== 'two' && <CollectionChains report={chains} cardName={cardName} theme={chainTheme} />}
+      <CollectionRepair state={state} />
     </section>
   );
 }

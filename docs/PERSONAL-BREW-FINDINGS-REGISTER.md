@@ -105,3 +105,17 @@ Distinct interaction families: 4 (2 death-conversion, 2 token-mana). **Shortfall
 - The subagent's rule numbers (CR 614.5, 500.4, 302.6, 502) are from memory and unverified.
 
 **Not done.** Panel wiring of three-card chains (P4); compatible commanders for chains; the fifth distinct concept; the Architect and Auditor committee on the chain set; the three-way benchmark (P6).
+
+## Sprint 5 creative continuation: checkpoint
+
+Scope completed in this checkpoint (experimental, read-only; no scoring, Plan Fit, Brew Score, upgrade ranking, deck or collection writes changed).
+
+- Strionic Resonator reinstated in the Alania list after a challenge to its removal. The Mechanist (independent, public text only; rule citations unverified) found it adds an indirect, bounded interaction: it copies Alania's cast trigger, giving a second copy of the spell and a second gift offer. Maximum four extra copies per turn (Alania triggers at most three times; Resonator taps once). The gift is the controller's choice; the opponent cannot refuse. Correction from the first note: the gift is offered per resolution, not once.
+- Burn Down the House removed from the Alania list (it deals damage to every creature, including the player's own). Replaced by Lightning Strike (one-sided).
+- Independent Auditor re-derived ownership from the backup: 4586 items, all with metadata, zero quantity inconsistencies. Toxrill, Frodo and Alania commanders pass; all listed cards are Commander-legal with an unassigned copy; singleton in all lists; colour identity within each commander's. Sol Ring is the only card in more than one list (three uses against nine unassigned copies, one copy assigned to Bill the Pony Deck, which is unchanged).
+- Three-card chains wired into the Collection Discovery panel as engine-verified entries: owned copies, sequence, resources, gain over the two-card line, compatible owned commanders, evidence class, limitations, grouped into interaction families, filterable by size and theme. Pure logic in src/experimental/collection/chainDiscovery.ts; tests in tests/unit/collectionChainDiscovery.test.ts (5 pass).
+- Metadata repair preview and confirmation added to the panel (src/components/CollectionRepair.tsx). It fetches the exact printing, runs the pure repairCardMetadata, shows before/after and quantities, and saves only on confirmation through collectionRepository.save(next, expectedRevision). Nothing runs on load.
+
+Verification: unit+prototype 90 files, 1457 tests passing; eslint clean on changed files; tsc -b clean; npm run build:brew-lab succeeds; production diff since e5f691e is 0 lines; protected manifests unchanged.
+
+Blocked or not yet built: the brewLabDiscovery browser spec fails 3/3 per viewport on this sandbox. The same failures occur with the original panel file, so they are environmental (the spec loads card images from cards.scryfall.io, which the proxy refuses). Not verified as fixed. Not yet built: three-way benchmark, the Build Around prototype, the five-engine Alchemist list, and the Player review.
