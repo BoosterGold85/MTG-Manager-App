@@ -247,7 +247,7 @@ test("a populated backup replacing a materially different populated collection i
   await restoreFrom(page, backupPath);
 
   // The preview must match the real counts of both sides and name the file.
-  await expect(page.getByText("different-populated.json")).toBeVisible();
+  await expect(page.locator(".restore-preview").getByText("different-populated.json")).toBeVisible();
   await expect(page.getByText(`${current.items.length} records`, { exact: false }).first()).toBeVisible();
   const expectedRemoved = current.items.length - 1;
   await expect(page.getByText(`0 added · ${expectedRemoved} removed · 1 quantity changed · 0 unchanged.`)).toBeVisible();

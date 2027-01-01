@@ -24,7 +24,11 @@ export interface DecklistEntry {
   name: string;
   cardIdentity: string;
   // Canonical reference printing for metadata/art: the requested printing when known.
+  // An explicitly unresolved line (`unresolved`) has no printing; readers must treat a missing printing as unknown.
   scryfallId: string;
+  // Set when the import could not link this line to a printing. The line is kept, never dropped, and is never
+  // allocated to an owned copy, so it contributes no ownership, mana or legality.
+  unresolved?: true;
   requestedPrinting?: { setCode: string; collectorNumber?: string; finish?: "nonfoil" | "foil" | "etched" };
   // An explicit finish can be requested even by a name-only decklist line.
   requestedFinish?: "nonfoil" | "foil" | "etched";

@@ -13,8 +13,27 @@ export const MAX_BACKUP_BYTES = BACKUP_SIZE_LIMIT_BYTES;
 export const SUPPORTED_FORMAT_VERSIONS: readonly number[] = [1, BACKUP_FORMAT_VERSION];
 
 
+// Structural integrity (accepted or refused) is separate from completeness: an accepted backup may still contain
+// unresolved decklist lines, decks without a linked commander, or other gaps that the user should know about.
+export interface BackupCompleteness {
+  unresolvedLines: { deck: string; line: string }[];
+  unresolvedCommanderDecks: string[];
+}
+
+export function backupCompleteness(state: CollectionState): BackupCompleteness {
+  const unresolvedLines: BackupCompleteness["unresolvedLines"] = [];
+  const unresolvedCommanderDecks: string[] = [];
+  for (const deck of state.decks || []) {
+    for (const entry of deck.entries || []) if (entry.unresolved === true) unresolvedLines.push({ deck: deck.name, line: entry.name });
+    if ((deck.format === undefined || deck.format === "commander") && !deck.commanders.length && (deck.entries || []).some(e => e.board === "commander" && e.unresolved === true))
+      unresolvedCommanderDecks.push(deck.name);
+  }
+  return { unresolvedLines, unresolvedCommanderDecks };
+}
+
 export interface ParsedBackup {
   state: CollectionState;
+  completeness: BackupCompleteness;
   applicationVersion: string;
   exportedAt: string;
   formatVersion: number;
@@ -121,7 +140,9 @@ export function validateBackupShape(state: CollectionState): void {
       if (typeof assignment.itemId !== "string") bad(`deck ${deck.id} assignment reference`);
     }
     for (const entry of deck.entries || []) {
-      if (typeof entry.name !== "string" || typeof entry.cardIdentity !== "string" || typeof entry.scryfallId !== "string")
+      const unresolved = entry.unresolved === true;
+      const printingOk = unresolved ? entry.scryfallId === undefined : typeof entry.scryfallId === "string";
+      if (typeof entry.name !== "string" || typeof entry.cardIdentity !== "string" || !printingOk)
         bad(`deck ${deck.id} decklist entry ${entry.id}`);
     }
   }
@@ -145,8 +166,9 @@ export function locateBackupProblem(collection: unknown): string | null {
       if (!["commander", "main", "sideboard"].includes(entry.board as string)) return `${where} has an unknown board "${String(entry.board)}".`;
       if (!Number.isSafeInteger(entry.quantity) || (entry.quantity as number) < 1) return `${where} has a quantity that is not a positive whole number.`;
       if (!entry.name || !entry.cardIdentity) return `${where} is missing its card name or identity.`;
+      if (entry.unresolved === true) continue;
       if (typeof entry.scryfallId !== "string" || !entry.scryfallId)
-        return `${where} has no linked printing. The app kept it as an unresolved import line, but the restore check requires a linked card.`;
+        return `${where} has no linked printing and is not marked unresolved, so the restore check cannot accept it.`;
       if (!metadata[entry.scryfallId])
         return `${where} links to printing ${entry.scryfallId}, which has no card details in the backup.`;
     }
@@ -189,6 +211,7 @@ export function parseBackup(text: string): ParsedBackup {
   }
   return {
     state,
+    completeness: backupCompleteness(state),
     applicationVersion: typeof envelope.applicationVersion === "string" ? envelope.applicationVersion : "unknown",
     exportedAt: typeof envelope.exportedAt === "string" ? envelope.exportedAt : "",
     formatVersion,
@@ -312,3 +335,14 @@ export async function restoreOutcome(
   }
 }
 
+
+// Export never depends on this check: a backup is always written. The result tells the user whether this build can
+// read the file back, and what the file still contains that needs attention (structural problems, unresolved lines).
+export function roundTripBackup(text: string): { restorable: true; completeness: BackupCompleteness } | { restorable: false; reason: string } {
+  try {
+    const parsed = parseBackup(text);
+    return { restorable: true, completeness: parsed.completeness };
+  } catch (error) {
+    return { restorable: false, reason: error instanceof Error ? error.message : "The backup could not be read back." };
+  }
+}

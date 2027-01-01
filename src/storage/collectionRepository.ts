@@ -70,7 +70,7 @@ export function validateState(value: unknown): CollectionState {
     const deckIds = new Set<string>();
     const assigned = new Map<string,number>();
     for (const deck of state.decks) {
-      if (!deck.id || deckIds.has(deck.id) || !deck.name?.trim() || !Array.isArray(deck.commanders) || ((deck.format===undefined || deck.format==='commander') && !deck.commanders.length) || (deck.format!==undefined && !['commander','standard','legacy'].includes(deck.format)) || (deck.format!==undefined && deck.format!=='commander' && deck.commanders.length>0) || !Array.isArray(deck.assignments) || !Number.isFinite(Date.parse(deck.createdAt)) || !Number.isFinite(Date.parse(deck.modifiedAt))) throw new Error('Saved decks are inconsistent. They have not been overwritten.');
+      if (!deck.id || deckIds.has(deck.id) || !deck.name?.trim() || !Array.isArray(deck.commanders) || ((deck.format===undefined || deck.format==='commander') && !deck.commanders.length && !(Array.isArray(deck.entries) && deck.entries.some(e=>e?.board==='commander' && e.unresolved===true))) || (deck.format!==undefined && !['commander','standard','legacy'].includes(deck.format)) || (deck.format!==undefined && deck.format!=='commander' && deck.commanders.length>0) || !Array.isArray(deck.assignments) || !Number.isFinite(Date.parse(deck.createdAt)) || !Number.isFinite(Date.parse(deck.modifiedAt))) throw new Error('Saved decks are inconsistent. They have not been overwritten.');
       deckIds.add(deck.id);
       const assignmentIds = new Set<string>();
       if (deck.intelligenceIntent !== undefined && (typeof deck.intelligenceIntent?.plan !== "string" || deck.intelligenceIntent.plan.length > 500 || !["casual", "competitive"].includes(deck.intelligenceIntent.target))) throw new Error('Saved deck intent is inconsistent. It has not been overwritten.');
@@ -81,7 +81,10 @@ export function validateState(value: unknown): CollectionState {
         if(Array.isArray(entries) && entries.some(e=>(deck.format===undefined || deck.format==='commander')?e.board==='sideboard':e.board==='commander'))throw new Error('Deck boards do not match its format.');
         if (!Array.isArray(entries)) throw new Error('Saved decklist is inconsistent.');
         for (const e of entries) {
-          if (!e?.id || entryIds.has(e.id) || !['commander','main','sideboard'].includes(e.board) || !Number.isSafeInteger(e.quantity) || e.quantity<1 || !e.name || !e.cardIdentity || !state.metadata[e.scryfallId]) throw new Error('Saved decklist entry is inconsistent.');
+          // An unresolved line keeps its name and identity with no printing; it is never allocated to an owned copy.
+          const unresolvedLine = e?.unresolved === true;
+          const printingOk = unresolvedLine ? e.scryfallId === undefined : !!e?.scryfallId && !!state.metadata[e.scryfallId];
+          if (!e?.id || entryIds.has(e.id) || !['commander','main','sideboard'].includes(e.board) || !Number.isSafeInteger(e.quantity) || e.quantity<1 || !e.name || !e.cardIdentity || (e.unresolved !== undefined && e.unresolved !== true) || !printingOk) throw new Error('Saved decklist entry is inconsistent.');
           entryIds.add(e.id);
         }
       }
@@ -96,7 +99,8 @@ export function validateState(value: unknown): CollectionState {
       }
       for (const a of deck.assignments) {
         const key = JSON.stringify([a.itemId,a.entryId||'']);
-        if (!ids.has(a.itemId) || assignmentIds.has(key) || !Number.isSafeInteger(a.quantity) || a.quantity<1 || (a.entryId!==undefined && !entryIds.has(a.entryId))) throw new Error('Saved deck assignment is inconsistent.');
+        const assignedLine = a.entryId===undefined ? undefined : (entries||[]).find(e=>e?.id===a.entryId);
+        if (!ids.has(a.itemId) || assignmentIds.has(key) || !Number.isSafeInteger(a.quantity) || a.quantity<1 || (a.entryId!==undefined && !entryIds.has(a.entryId)) || assignedLine?.unresolved===true) throw new Error('Saved deck assignment is inconsistent.');
         assignmentIds.add(key);assigned.set(a.itemId,(assigned.get(a.itemId)||0)+a.quantity);
         if (a.entryId) linked.set(a.entryId,(linked.get(a.entryId)||0)+a.quantity);
       }

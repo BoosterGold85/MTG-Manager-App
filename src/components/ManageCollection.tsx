@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Dialog } from './Dialog';
 import { collectionRepository } from '../storage/collectionRepository';
 import { collectionBackup, collectionStats, BACKUP_SIZE_LIMIT_BYTES } from '../storage/collectionManagement';
-import { parseBackup, restoreBackup, restoreOutcome, restorePreview } from '../storage/collectionRestore';
+import { parseBackup, restoreBackup, restoreOutcome, restorePreview, roundTripBackup } from '../storage/collectionRestore';
 import type { ParsedBackup, RestorePreview } from '../storage/collectionRestore';
 import type { CollectionState } from '../models/collection';
 
@@ -23,6 +23,10 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   const [restored, setRestored] = useState<CollectionState | null>(null);
   // Set when the outcome of a replacement cannot be confirmed. Nothing else may run until the user reloads.
   const [uncertain, setUncertain] = useState(false);
+  // File-selection feedback and export notices. Export is never blocked by these checks; they only report.
+  const [fileStatus, setFileStatus] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const [exportNotice, setExportNotice] = useState<{ tone: 'ok' | 'warn'; message: string } | null>(null);
   // Single-flight guard: a second confirmation cannot start another transaction.
   const replacing = useRef(false);
 
@@ -36,6 +40,16 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
       anchor.href = url;
       anchor.download = `mtg-manager-backup-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.append(anchor); anchor.click(); anchor.remove();
+      // The file is written first. The check then says whether this build can read it back.
+      const check = roundTripBackup(json);
+      if (check.restorable) {
+        const unresolved = check.completeness.unresolvedLines.length;
+        setExportNotice(unresolved || check.completeness.unresolvedCommanderDecks.length
+          ? { tone: 'warn', message: `Exported. This backup is structurally valid but incomplete: ${unresolved.toLocaleString()} decklist line${unresolved === 1 ? ' is' : 's are'} unresolved (kept, not linked to a printing)${check.completeness.unresolvedCommanderDecks.length ? `, and ${check.completeness.unresolvedCommanderDecks.length} deck${check.completeness.unresolvedCommanderDecks.length === 1 ? '' : 's'} have an unresolved commander` : ''}. Nothing was removed.` }
+          : { tone: 'ok', message: 'Exported. This backup was checked and can be restored.' });
+      } else {
+        setExportNotice({ tone: 'warn', message: `Exported, but this build cannot read the file back: ${check.reason} Your data was exported unchanged. Keep this file and report this message.` });
+      }
       return (JSON.parse(json) as { collection: CollectionState }).collection.revision;
     } finally { if (url) setTimeout(() => URL.revokeObjectURL(url), 1000); }
   }
@@ -52,10 +66,12 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
   }
 
   async function chooseBackup(file: File | undefined) {
-    if (!file) return;
+    if (!file) { setFileStatus('No file was selected. Nothing was changed.'); return; }
     setError(''); setRestore(null); setSafeguardRevision(null); setConfirmed(false); setSavedAcknowledged(false);
+    setFileStatus(`Selected ${file.name} (${(file.size / 1048576).toFixed(2)} MB). Checking…`);
     if (file.size > BACKUP_SIZE_LIMIT_BYTES) {
       setError('This backup is larger than the 25 MB limit, so it cannot be restored. Nothing was changed.');
+      setFileStatus(`${file.name} was not read: it is larger than the 25 MB limit.`);
       return;
     }
     setBusy(true);
@@ -64,8 +80,11 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
       // Preview against a fresh read so the expected revision is the one actually stored now.
       const current = await collectionRepository.load();
       setRestore({ backup: parsed, preview: restorePreview(current, parsed, file.name, file.size) });
+      setFileStatus(`${file.name} passed the integrity check. Review the preview below.`);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'This backup could not be read. Nothing was changed.');
+      const message = caught instanceof Error ? caught.message : 'This backup could not be read. Nothing was changed.';
+      setError(message);
+      setFileStatus(`${file.name} was not restored. ${message}`);
     } finally { setBusy(false); }
   }
 
@@ -130,6 +149,7 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     {!state && <p>The sample binder is a demo, not your stored collection.</p>}
     <p>Last successful import: {state?.lastImport ? <><time dateTime={state.lastImport.importedAt}>{new Date(state.lastImport.importedAt).toLocaleString()}</time> · {state.lastImport.filename}</> : 'No successful import yet'}</p>
     {error && <p role="alert">{error}</p>}
+    {exportNotice && <p role={exportNotice.tone === 'warn' ? 'alert' : 'status'} className={exportNotice.tone === 'warn' ? 'restore-warning' : undefined}>{exportNotice.message}</p>}
     <button className="primary-button" disabled={locked} onClick={backup}>{busy ? 'Working…' : 'Export Backup'}</button>
     <p className="restore-limit">Backups must be 25 MB or smaller to export and restore. How many records fit depends on each card's details and tags: in synthetic tests about 24,000 records fit. A larger collection cannot be exported as a restorable backup in this version, and replacement stays locked until a safeguard can be saved.</p>
 
@@ -146,15 +166,27 @@ export function ManageCollection({ state, onClose, onClear, onRecalculate, taggi
     </section> : <section className="restore-control" aria-labelledby="restore-title">
       <h3 id="restore-title">Restore from backup</h3>
       <p>Restoring replaces everything saved on this device: collection, decks, ownership assignments, tag corrections and saved candidates.</p>
-      <label className="restore-file">
-        <span>Choose a backup file (.json)</span>
-        <input type="file" accept=".json,application/json" aria-label="Backup file" disabled={locked}
-          onChange={event => { void chooseBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
-      </label>
+      <div className={`restore-dropzone${dragging ? ' is-dragging' : ''}`}
+        onDragOver={event => { if (!locked) { event.preventDefault(); setDragging(true); } }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={event => { event.preventDefault(); setDragging(false); if (!locked) void chooseBackup(event.dataTransfer.files[0]); }}>
+        <label className="restore-file">
+          <span>Choose a backup file (.json) or drop it here</span>
+          <input type="file" accept=".json,application/json" aria-label="Backup file" disabled={locked}
+            onChange={event => { void chooseBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
+        </label>
+      </div>
+      {fileStatus && <p role="status" className="restore-file-status">{fileStatus}</p>}
       {preview && restore && <div className="restore-preview">
         <h4>Preview</h4>
         <p><strong>File:</strong> {preview.fileName || 'unnamed file'} · {(preview.sizeBytes / 1048576).toFixed(2)} MB</p>
         <p><strong>Backup:</strong> MTG Manager {preview.applicationVersion} · format {preview.formatVersion} · data schema {preview.schemaVersion} · exported {preview.exportedAt ? new Date(preview.exportedAt).toLocaleString() : 'at an unknown time'}</p>
+        {restore.backup.completeness.unresolvedLines.length > 0 && <div className="restore-warning" role="status">
+          <strong>Incomplete backup.</strong> {restore.backup.completeness.unresolvedLines.length.toLocaleString()} decklist line{restore.backup.completeness.unresolvedLines.length === 1 ? ' is' : 's are'} not linked to a card printing. They will be restored as unresolved lines, not removed: {restore.backup.completeness.unresolvedLines.slice(0, 8).map(l => `${l.line} (${l.deck})`).join('; ')}{restore.backup.completeness.unresolvedLines.length > 8 ? '; …' : ''}.
+        </div>}
+        {restore.backup.completeness.unresolvedCommanderDecks.length > 0 && <div className="restore-warning" role="status">
+          <strong>Commander not linked:</strong> {restore.backup.completeness.unresolvedCommanderDecks.join('; ')}. These decks restore with their commander line unresolved.
+        </div>}
         {preview.incoming.records === 0 && preview.replacesPopulated && <div className="restore-warning" role="alert">
           <strong>This backup is empty.</strong> Replacing will remove all {preview.current.records.toLocaleString()} collection records and {preview.current.decks.toLocaleString()} decks currently on this device.
         </div>}
