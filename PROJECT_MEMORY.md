@@ -93,3 +93,10 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 - Protection audit (2bb63cb, docs/PROTECTION-MANIFEST-AUDIT.md): the four pre-existing mismatches look stale, not accidental. Three refreshed hashes verified. No further refresh made.
 - Sprint 6 demonstration on the authoritative backup: aggregate results only in this repo. Full report is private and stored outside the repo. Headline: coverage 56.7% of atoms explained, leave-one-deck-out preference 6 of 10 (near chance, not a demonstrated preference), prototype upgrade overlap with production 0 to 1 of 10. Nothing from the experimental layer feeds scoring or collection writes.
 - Not yet run: lint; four agent reviews (Mechanist, Alchemist, Architect, Player).
+
+## Checkpoint: universal mechanical lattice (public summary)
+
+- Registry built from the Comprehensive Rules, Scryfall and MTGJSON: 531 entries, 472 confirmed by the rules. Committed as data/universal/registry.v1.json with tooling in tools/universal/.
+- Existing lattice run over all 39,415 Oracle identities: 60.5% with a dimension, 54.8% of atoms explained, 0 engine-verified. Public report: docs/UNIVERSAL-LATTICE.md.
+- Not built: typed relationship matrices across the registry, the per-mechanic functional property schema, and incremental update caching. These are open.
+- Personal benchmark results (collection overlay, concept decks, the recommended list) are stored outside the repository and are not committed.
