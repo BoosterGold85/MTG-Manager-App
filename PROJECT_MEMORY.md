@@ -20,6 +20,10 @@ Updated 2026-11-29 (Phase 1A checkpoint added above). Previous entries follow. S
 - ENG-016 (corrupted-store recovery, P0) design only: `docs/ENG-016-CORRUPTED-STORAGE-RECOVERY.md`.
 - Phase 1B (accessibility) prepared, not started: `docs/PHASE1B-ACCESSIBILITY-PREP.md`.
 
+## Checkpoint 2027-01-01 — Leaves-the-battlefield pairs
+
+- Branch `chore/agent-team` (no PR, not merged, not deployed). Collection Discovery gains the `leaves-battlefield-payoff` kind, text-matched only. Scoring, storage and earlier suggestions unchanged. Rules, known misses and evidence: `docs/LEAVES-BATTLEFIELD-PAIRS.md`.
+
 ## Current work
 
 Repository: BoosterGold85/MTG-Manager-App.

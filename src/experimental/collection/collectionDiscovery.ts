@@ -9,6 +9,8 @@
 // and the combined colour identity a concept requires. Potential commanders are owned legendary creatures whose colour
 // identity contains that combined identity.
 
+import { makesPermanentLeave, paysOffWhenPermanentLeaves, triggersLeavePayoff } from './leavesBattlefield';
+
 export interface CollectionDiscoveryCard {
   scryfallId: string;
   oracleId: string;
@@ -39,7 +41,8 @@ export type ConceptKind =
   | 'blink-enter-engine'
   | 'recursion-loop'
   | 'artifact-mana-conversion'
-  | 'sacrifice-draw';
+  | 'sacrifice-draw'
+  | 'leaves-battlefield-payoff';
 
 export const CONCEPT_TEXT: Record<ConceptKind, string> = {
   'treasure-food-clue-sacrifice': 'Makes Food, Treasure or Clue tokens and rewards sacrificing them',
@@ -49,6 +52,8 @@ export const CONCEPT_TEXT: Record<ConceptKind, string> = {
   'recursion-loop': 'Returns cards from the graveyard that other cards put there',
   'artifact-mana-conversion': 'Turns sacrificed artifact tokens into mana',
   'sacrifice-draw': 'Sacrifices a permanent to draw cards',
+  // Last on purpose: kinds share the per-card limit in this order, so this one never displaces an earlier suggestion.
+  'leaves-battlefield-payoff': 'Makes a permanent leave the battlefield to trigger a payoff for it leaving',
 };
 
 /** Evidence tiers, kept distinct. Only `engine-verified` requires a demonstrated outcome. */
@@ -129,6 +134,7 @@ export function isProducerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boo
     case 'recursion-loop': return ROLES.returnsFromGraveyard(t);
     case 'artifact-mana-conversion': return createdTypes(t).size > 0;
     case 'sacrifice-draw': return ROLES.sacrificesOwnPermanent(t);
+    case 'leaves-battlefield-payoff': return makesPermanentLeave(c);
   }
 }
 
@@ -143,6 +149,7 @@ export function isConsumerOf(kind: ConceptKind, c: CollectionDiscoveryCard): boo
     case 'recursion-loop': return ROLES.putsIntoGraveyard(t) && !ROLES.returnsFromGraveyard(t);
     case 'artifact-mana-conversion': return ROLES.artifactSacMana(t);
     case 'sacrifice-draw': return ROLES.sacrificeDraws(t);
+    case 'leaves-battlefield-payoff': return paysOffWhenPermanentLeaves(c);
   }
 }
 
@@ -170,6 +177,9 @@ export function pairTypeCheck(kind: ConceptKind, p: CollectionDiscoveryCard, q: 
       if (!named.size) return true;
       return intersects(createdTypes(p.oracleText), named);
     }
+    case 'leaves-battlefield-payoff':
+      // The destination, type, token status and every other stated requirement must fit (see leavesBattlefield.ts).
+      return triggersLeavePayoff(p, q);
     default:
       return true;
   }
