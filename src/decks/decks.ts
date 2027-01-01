@@ -174,12 +174,15 @@ export function deckStats(state: CollectionState, deck: Deck) {
   const scryfall = (itemId: string) =>
     state.items.find((i) => i.id === itemId)!.scryfallId;
   // Entry decks describe the whole decklist, owned or missing.
-  const rows = deck.entries
+  const allRows = deck.entries
     ? deck.entries.map((e) => ({ scryfallId: e.scryfallId, quantity: e.quantity }))
     : [
         ...deck.commanders.map((c) => ({ scryfallId: c.itemId ? scryfall(c.itemId) : c.scryfallId, quantity: 1 })),
         ...deck.assignments.map((a) => ({ scryfallId: scryfall(a.itemId), quantity: a.quantity })),
       ];
+  // A line with no linked printing (explicitly unresolved) has no type or mana value. It is left out of these
+  // statistics rather than guessed, so the deck still renders.
+  const rows = allRows.filter((r): r is { scryfallId: string; quantity: number } => !!r.scryfallId && !!state.metadata[r.scryfallId]);
   const types = [
     "Land",
     "Creature",
