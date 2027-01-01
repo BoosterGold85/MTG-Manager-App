@@ -3,7 +3,7 @@
   "src/storage/scryfallCache.ts": "2035a9185003660505acc48b62059c54c1edcf894b5bf0ab45cabd3549641f44",
   "src/storage/collectionSync.ts": "dc582cd9f15e3c278da7a70918e672b1ba536977950f0b93e20e4ae183319ca6",
   "src/storage/collectionManagement.ts": "5f054073067351ff8d7cd645163497af70b830263624ca5f19d9b30ecda626c0",
-  "src/storage/collectionRepository.ts": "cb8c4e5f0ab375b20a7b1b4f8e8067b2d96db29ebc62c52c7808178f4cc29869",
+  "src/storage/collectionRepository.ts": "e970154fabcf3aca656815b7124b52f99b20fdf51c612cf65706abf428b534f4",
   "src/upgrades/blueprint.ts": "b45a6768ad3897865d604e8c3e33b9bf03502a7cd80e84ac447c62c856a88719",
   "src/upgrades/counterSupply.ts": "c933b7a5a4ddc6b92915b9740afe94fef091ec37a701eea4749cb0467bfff472",
   "src/upgrades/index.ts": "a94ef66e7a237dddf94fa8564548506617a5ebb97301b78efe7c8e0590acb1df",
@@ -35,7 +35,7 @@
   "src/standard/browse.ts": "196560a12740ac0b11a67bf30b50d41f0611325b3c8a4ced76e24f364149dba7",
   "src/standard/worker.ts": "3a7967caf932eed4765f9a61845b56991143faf5f197cd58f97b332809bb5034",
   "src/legacy/brew.ts": "ad1d1076a3be3ed1b9b875f1abdf8a5c37f20c886fed77adaeb06b4775712fb3",
-  "src/models/deck.ts": "ca18ab40fccc115166154b0bbee4ca51414f53778d656768e5c830737c63d05b",
+  "src/models/deck.ts": "f688d1ca8b8edb0dabb0f0e9a5b227e1b2eaca55647342141d2e9558a6b6493d",
   "src/models/collection.ts": "e42e16bda8f80a79d13570c005f12b27b9029717b81f995146ee1dea8dce868a",
   "src/models/card.ts": "b54b580d66605ab989a542b5740f278c28a18c03a5153bd72da8bd39aa90aa95",
   "wrangler.jsonc": "cf34951d2cf300b9955c446854d431b77bd9f456bd3e0f58fcbeb2a44d141bc5"
