@@ -31,7 +31,7 @@
   "src/decks/deckBrowse.ts": "4dd60603fcc534f2edc03ef2f07bb78170d8fe9ad8cf1acab8abd0a2c697a158",
   "src/decks/deckImport.ts": "3fcafb57257b590c6b8ff305ea8d4af30de23ff3e25edf6d3616e825ee7dadc6",
   "src/decks/deckText.ts": "e9fe4428a60056e004dc13b28a311c8ddf934a2902d97216d490a6c8959f9249",
-  "src/decks/decks.ts": "83c180b81eac20aca1e0860c57ff401e2261972a918cd2663ce22c9f47bb19d7",
+  "src/decks/decks.ts": "031bbd14a7fc002f3b3721ac0ae94746bbf95ff030dc7a194baca5958267c061",
   "src/decks/formats.ts": "6d0afdfbfe8736e0ecf6236ff8d60dde3f7fb79de39816a567a5b4dd745f041c",
   "src/decks/prepareDeckImport.ts": "7ebbb86dc891976c207a19de15d98cd430a9a3c30dbf0201cd28dc2309cb6a84",
   "src/decks/workspace.ts": "ab2558271718989b79536abaa11063fda347e6aa28d5c0ab6b0973a992e2dc0d",
