@@ -85,3 +85,11 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 - Report: `docs/COLLECTION-INTELLIGENCE-GRAPH.md`. Lattice explains 56.6% of non-keyword rules atoms; uncovered text is reported as unknown.
 - Tests: `tests/unit/collectionLattice.test.ts`, `tests/unit/graphSynthetic.test.ts`. Unit + prototype suite: 93 files, 1483 tests passing.
 - Not done: personal profile, graph upgrade prototype, held-out recovery experiment, Player/Architect assessments, final browser regression. Experimental outputs must not feed scoring or collection writes.
+
+## Checkpoint: authoritative backup, runtime guard, Sprint 6 demonstration
+
+- Authoritative backup (formatVersion 2, app 0.6.26) validated with the native parser and restored through the real dialog on desktop. Ten decks, quantities, allocations and commander identities persisted after reload. Unresolved-line count is zero in this file. The backup was not modified.
+- Crash fixed (71fffd7): decks with decklist lines that have no linked printing no longer blank the deck overview. Runtime regression tests/browser/unresolvedRuntime.spec.ts passes on all five viewports. Protection hash for src/decks/decks.ts refreshed once, with reason (1485e33).
+- Protection audit (2bb63cb, docs/PROTECTION-MANIFEST-AUDIT.md): the four pre-existing mismatches look stale, not accidental. Three refreshed hashes verified. No further refresh made.
+- Sprint 6 demonstration on the authoritative backup: aggregate results only in this repo. Full report is private and stored outside the repo. Headline: coverage 56.7% of atoms explained, leave-one-deck-out preference 6 of 10 (near chance, not a demonstrated preference), prototype upgrade overlap with production 0 to 1 of 10. Nothing from the experimental layer feeds scoring or collection writes.
+- Not yet run: lint; four agent reviews (Mechanist, Alchemist, Architect, Player).
