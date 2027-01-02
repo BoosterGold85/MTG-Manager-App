@@ -1,0 +1,474 @@
+{"pair_id":"heldout-0000","label":"yes","reason":"Casting Quandrix triggers cast-a-spell ability."}
+{"pair_id":"heldout-0003","label":"yes","reason":"Casting Quandrix triggers cast-a-spell ability."}
+{"pair_id":"heldout-0006","label":"yes","reason":"Quandrix is a creature spell; untaps Traxos."}
+{"pair_id":"heldout-0009","label":"yes","reason":"Casting Quandrix triggers cast-a-spell ability."}
+{"pair_id":"heldout-0012","label":"yes","reason":"Quandrix is a creature spell."}
+{"pair_id":"heldout-0015","label":"yes","reason":"Quandrix is a creature spell."}
+{"pair_id":"heldout-0018","label":"yes","reason":"Instant cast from hand gains triggered cascade."}
+{"pair_id":"heldout-0021","label":"yes","reason":"Instant cast from hand gains triggered cascade."}
+{"pair_id":"heldout-0024","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0027","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0030","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0033","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0036","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0039","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0042","label":"yes","reason":"Instant or sorcery from hand gains cascade."}
+{"pair_id":"heldout-0045","label":"yes","reason":"Cast from hand it cascades; flashback does not."}
+{"pair_id":"heldout-0048","label":"yes","reason":"Cascade trigger from creature spell can be copied."}
+{"pair_id":"heldout-0051","label":"yes","reason":"Can copy Quandrix's cascade trigger."}
+{"pair_id":"heldout-0054","label":"no","reason":"Quandrix abilities do not come from an enchantment source."}
+{"pair_id":"heldout-0057","label":"yes","reason":"Blocks same-colored cascade casts."}
+{"pair_id":"heldout-0060","label":"no","reason":"Quandrix unaffected; only Arabian Nights names are barred."}
+{"pair_id":"heldout-0063","label":"yes","reason":"Blocks noncreature cascade casts from exile."}
+{"pair_id":"heldout-0066","label":"yes","reason":"Conditionally stops noncreature spells Quandrix cascades."}
+{"pair_id":"heldout-0069","label":"yes","reason":"Forbids casting Quandrix, a creature spell."}
+{"pair_id":"heldout-0072","label":"no","reason":"Cast permission only; no listed relation."}
+{"pair_id":"heldout-0075","label":"no","reason":"Quandrix has no enters ability to reuse."}
+{"pair_id":"heldout-0078","label":"no","reason":"Recursion to hand; no listed relation."}
+{"pair_id":"heldout-0081","label":"no","reason":"No matching event or grant."}
+{"pair_id":"heldout-0084","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0087","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0090","label":"yes","reason":"Casting Bill, a creature, untaps Traxos."}
+{"pair_id":"heldout-0093","label":"yes","reason":"Casting Bill triggers populate."}
+{"pair_id":"heldout-0096","label":"yes","reason":"Casting Bill triggers the untap."}
+{"pair_id":"heldout-0099","label":"yes","reason":"Bill is a creature spell."}
+{"pair_id":"heldout-0102","label":"no","reason":"Affinity is cost reduction, not a trigger."}
+{"pair_id":"heldout-0105","label":"unclear","reason":"Second card's oracle text is empty."}
+{"pair_id":"heldout-0108","label":"yes","reason":"Casting Bill triggers token creation."}
+{"pair_id":"heldout-0111","label":"unclear","reason":"Bill's mana cost and Liberator's power unknown."}
+{"pair_id":"heldout-0114","label":"yes","reason":"Casting Bill triggers loot."}
+{"pair_id":"heldout-0117","label":"yes","reason":"Spot makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0120","label":"yes","reason":"Pan makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0123","label":"yes","reason":"Saga makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0126","label":"yes","reason":"Lita makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0129","label":"yes","reason":"Machine makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0132","label":"yes","reason":"Creates Food that Bill sacrifices."}
+{"pair_id":"heldout-0135","label":"yes","reason":"Creates Food that Bill sacrifices."}
+{"pair_id":"heldout-0138","label":"yes","reason":"Oven makes Food that Bill sacrifices."}
+{"pair_id":"heldout-0141","label":"yes","reason":"Creates Food that Bill sacrifices."}
+{"pair_id":"heldout-0144","label":"yes","reason":"Bill makes Food that Spot sacrifices."}
+{"pair_id":"heldout-0147","label":"unclear","reason":"Bill's color unknown; only Food abilities clearly colorless."}
+{"pair_id":"heldout-0150","label":"yes","reason":"Can copy Bill's enters trigger."}
+{"pair_id":"heldout-0153","label":"yes","reason":"Reanimating Bill retriggers his enters ability."}
+{"pair_id":"heldout-0156","label":"no","reason":"Life gain link is not a listed relation."}
+{"pair_id":"heldout-0159","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0162","label":"no","reason":"Restricts only noncreature spells; Bill is a creature."}
+{"pair_id":"heldout-0165","label":"no","reason":"No matching event."}
+{"pair_id":"heldout-0168","label":"no","reason":"No listed relation."}
+{"pair_id":"heldout-0171","label":"no","reason":"No matching event."}
+{"pair_id":"heldout-0174","label":"yes","reason":"Robot tokens entering give energy."}
+{"pair_id":"heldout-0177","label":"yes","reason":"Casting Mr. House triggers the untap."}
+{"pair_id":"heldout-0180","label":"unclear","reason":"Second card's oracle text is empty."}
+{"pair_id":"heldout-0183","label":"yes","reason":"Robot tokens entering trigger Saltskitter."}
+{"pair_id":"heldout-0186","label":"yes","reason":"Robot tokens entering trigger attachment."}
+{"pair_id":"heldout-0189","label":"yes","reason":"Casting Mr. House, a creature, untaps Traxos."}
+{"pair_id":"heldout-0192","label":"yes","reason":"Robot tokens entering trigger Death Match."}
+{"pair_id":"heldout-0195","label":"yes","reason":"Robot tokens entering trigger the pump."}
+{"pair_id":"heldout-0198","label":"yes","reason":"Robot tokens entering trigger the pump."}
+{"pair_id":"heldout-0201","label":"unclear","reason":"Tokens colorless; Mr. House's color not given."}
+{"pair_id":"heldout-0204","label":"yes","reason":"Robot tokens entering gain life."}
+{"pair_id":"heldout-0207","label":"yes","reason":"Robot tokens entering deal damage."}
+{"pair_id":"heldout-0210","label":"yes","reason":"Robot tokens entering add counters."}
+{"pair_id":"heldout-0213","label":"yes","reason":"Colorless Robot entering drains opponent."}
+{"pair_id":"heldout-0216","label":"yes","reason":"d20 results of 4+ trigger Mr. House."}
+{"pair_id":"heldout-0219","label":"yes","reason":"Mr. House's d6 rolls can produce sixes."}
+{"pair_id":"heldout-0222","label":"yes","reason":"Token entering triggers life loss."}
+{"pair_id":"heldout-0225","label":"yes","reason":"Robot tokens entering gain life."}
+{"pair_id":"heldout-0228","label":"yes","reason":"Casting Mr. House triggers granted demonstrate."}
+{"pair_id":"heldout-0231","label":"yes","reason":"Robot tokens entering add counters."}
+{"pair_id":"heldout-0234","label":"yes","reason":"Mr. House's Treasures pay Olivia's cost."}
+{"pair_id":"heldout-0237","label":"yes","reason":"Mr. House's Treasures pay Magda's cost."}
+{"pair_id":"heldout-0240","label":"yes","reason":"Mr. House's Treasures pay recursion cost."}
+{"pair_id":"heldout-0243","label":"yes","reason":"Can copy Mr. House's roll trigger."}
+{"pair_id":"heldout-0246","label":"unclear","reason":"Mr. House's color not given."}
+{"pair_id":"heldout-0249","label":"unclear","reason":"Needs assist payment; Mr. House's cost unknown."}
+{"pair_id":"heldout-0252","label":"no","reason":"No matching event."}
+{"pair_id":"heldout-0255","label":"no","reason":"No listed relation."}
+{"pair_id":"heldout-0258","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0261","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0264","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0267","label":"no","reason":"No listed relation."}
+{"pair_id":"heldout-0270","label":"unclear","reason":"Depends on snow mana being spent."}
+{"pair_id":"heldout-0273","label":"yes","reason":"Casting Wolverine, a creature, untaps Traxos."}
+{"pair_id":"heldout-0276","label":"yes","reason":"Casting Wolverine triggers cast-a-spell ability."}
+{"pair_id":"heldout-0279","label":"yes","reason":"Wolverine is a creature spell."}
+{"pair_id":"heldout-0282","label":"yes","reason":"Casting Wolverine triggers cast-a-spell ability."}
+{"pair_id":"heldout-0285","label":"yes","reason":"Casting Wolverine triggers Herd's return."}
+{"pair_id":"heldout-0288","label":"yes","reason":"Casting Wolverine gains life."}
+{"pair_id":"heldout-0291","label":"no","reason":"Wolverine's counters go only on himself, not Baloth."}
+{"pair_id":"heldout-0294","label":"yes","reason":"Casting Wolverine draws a card."}
+{"pair_id":"heldout-0297","label":"yes","reason":"Casting Wolverine adds a counter."}
+{"pair_id":"heldout-0300","label":"yes","reason":"Casting Wolverine draws a card."}
+{"pair_id":"heldout-0303","label":"yes","reason":"Casting Wolverine triggers loot."}
+{"pair_id":"heldout-0306","label":"yes","reason":"Casting Wolverine creates a token."}
+{"pair_id":"heldout-0309","label":"yes","reason":"Wolverine's +1/+1 counter triggers supply counter."}
+{"pair_id":"heldout-0312","label":"no","reason":"-1/-1 trigger; Wolverine makes +1/+1 counters."}
+{"pair_id":"heldout-0315","label":"yes","reason":"Casting Wolverine draws a card."}
+{"pair_id":"heldout-0318","label":"no","reason":"Wolverine is no artifact; proliferate is no listed relation."}
+{"pair_id":"heldout-0321","label":"no","reason":"No direct event match."}
+{"pair_id":"heldout-0324","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0327","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0330","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0333","label":"no","reason":"Only generic blocking interaction."}
+{"pair_id":"heldout-0336","label":"no","reason":"Mask's own damage; Wolverine doubling irrelevant."}
+{"pair_id":"heldout-0339","label":"yes","reason":"Casting Lumra triggers the pump."}
+{"pair_id":"heldout-0342","label":"yes","reason":"Casting Lumra gives energy."}
+{"pair_id":"heldout-0345","label":"yes","reason":"Casting Lumra can return Admirers from graveyard."}
+{"pair_id":"heldout-0348","label":"unclear","reason":"Lumra's mana cost and Liberator's power unknown."}
+{"pair_id":"heldout-0351","label":"yes","reason":"Casting Lumra draws a card."}
+{"pair_id":"heldout-0354","label":"yes","reason":"Casting Lumra draws a card."}
+{"pair_id":"heldout-0357","label":"unclear","reason":"Only if Lumra is second creature spell."}
+{"pair_id":"heldout-0360","label":"yes","reason":"Casting Lumra triggers a mode."}
+{"pair_id":"heldout-0363","label":"yes","reason":"Casting Lumra drains opponents."}
+{"pair_id":"heldout-0366","label":"yes","reason":"Casting Lumra adds counters."}
+{"pair_id":"heldout-0369","label":"yes","reason":"Can copy Lumra's enters trigger."}
+{"pair_id":"heldout-0372","label":"unclear","reason":"Lumra's legendary and commander status not given."}
+{"pair_id":"heldout-0375","label":"no","reason":"Mill is not discard; no link."}
+{"pair_id":"heldout-0378","label":"no","reason":"Land recursion is not a listed relation."}
+{"pair_id":"heldout-0381","label":"no","reason":"Land recursion is not a listed relation."}
+{"pair_id":"heldout-0384","label":"no","reason":"No matching event."}
+{"pair_id":"heldout-0387","label":"no","reason":"No interaction."}
+{"pair_id":"heldout-0390","label":"no","reason":"No listed relation."}
+{"pair_id":"heldout-0393","label":"no","reason":"No listed relation."}
+{"pair_id":"heldout-0396","label":"yes","reason":"Casting Kwain triggers populate."}
+{"pair_id":"heldout-0399","label":"yes","reason":"Kwain is a creature spell."}
+{"pair_id":"heldout-0402","label":"yes","reason":"Casting Kwain, a creature, untaps Traxos."}
+{"pair_id":"heldout-0405","label":"yes","reason":"Kwain's draw triggers Kraken."}
+{"pair_id":"heldout-0408","label":"yes","reason":"Casting Kwain triggers the untap."}
+{"pair_id":"heldout-0411","label":"yes","reason":"Casting Kwain triggers bounce."}
+{"pair_id":"heldout-0414","label":"yes","reason":"Casting Kwain triggers Horror."}
+{"pair_id":"heldout-0417","label":"yes","reason":"Kwain is a creature spell."}
+{"pair_id":"heldout-0420","label":"yes","reason":"Kwain's life gain adds loyalty."}
+{"pair_id":"heldout-0423","label":"yes","reason":"Casting Kwain triggers bounce."}
+{"pair_id":"heldout-0426","label":"yes","reason":"Kwain's life gain adds counter."}
+{"pair_id":"heldout-0429","label":"yes","reason":"Kwain's life gain creates Cat."}
+{"pair_id":"heldout-0432","label":"yes","reason":"Kwain's draw adds counter."}
+{"pair_id":"heldout-0435","label":"yes","reason":"Kwain's draw triggers mill."}
+{"pair_id":"heldout-0438","label":"yes","reason":"Kwain's draw adds counter."}
+{"pair_id":"heldout-0441","label":"yes","reason":"Activate on opponent's turn to make Tentacle."}
+{"pair_id":"heldout-0444","label":"yes","reason":"Forced draws can hit the named card."}
+{"pair_id":"heldout-0447","label":"yes","reason":"Casting Kwain triggers a draw."}
+{"pair_id":"heldout-0450","label":"yes","reason":"Kwain's draw pumps Trawler."}
+{"pair_id":"heldout-0453","label":"yes","reason":"Kwain's draw triggers Kraken."}
+{"pair_id":"heldout-0456","label":"no","reason":"Kwain does not specially rely on casting."}
+{"pair_id":"heldout-0459","label":"no","reason":"Neither card reacts to the other."}
+{"pair_id":"heldout-0462","label":"no","reason":"Only limits an opponent's life gain; no listed relation."}
+{"pair_id":"heldout-0465","label":"no","reason":"Both gain life; Kwain is no Spirit trigger source."}
+{"pair_id":"heldout-0468","label":"no","reason":"Kwain is not a kicked spell."}
+{"pair_id":"heldout-0471","label":"no","reason":"Shared life gain only; no trigger."}
+{"pair_id":"heldout-0001","label":"yes","reason":"Casting and cascade produce spell casts Emblem triggers on."}
+{"pair_id":"heldout-0004","label":"yes","reason":"Quandrix and cascaded creatures are creature spell casts."}
+{"pair_id":"heldout-0007","label":"unclear","reason":"Needs snow mana spent; not determined by texts."}
+{"pair_id":"heldout-0010","label":"yes","reason":"Casts, including cascade, trigger Husher's return."}
+{"pair_id":"heldout-0013","label":"yes","reason":"Each cascade cast triggers Tyrant's bounce."}
+{"pair_id":"heldout-0016","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0019","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0022","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0025","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0028","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0031","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0034","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0037","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0040","label":"yes","reason":"Normal hand cast gains cascade."}
+{"pair_id":"heldout-0043","label":"yes","reason":"Casting from hand gains cascade, yielding a free spell."}
+{"pair_id":"heldout-0046","label":"yes","reason":"Gogo can copy the cascade triggered ability."}
+{"pair_id":"heldout-0049","label":"unclear","reason":"Oracle text for a is empty."}
+{"pair_id":"heldout-0052","label":"yes","reason":"Resonator can copy the cascade trigger."}
+{"pair_id":"heldout-0055","label":"unclear","reason":"Legendary source and commander status not stated."}
+{"pair_id":"heldout-0058","label":"yes","reason":"Optional untap stops you casting until next turn."}
+{"pair_id":"heldout-0061","label":"yes","reason":"One-spell limit blocks casting the cascaded card."}
+{"pair_id":"heldout-0064","label":"unclear","reason":"Applies only if Quandrix's controller is the defender."}
+{"pair_id":"heldout-0067","label":"yes","reason":"Forbids creature spells, including Quandrix and cascade hits."}
+{"pair_id":"heldout-0070","label":"no","reason":"No matching event, resource or restriction."}
+{"pair_id":"heldout-0073","label":"no","reason":"Flash permission is none of the relation types."}
+{"pair_id":"heldout-0076","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0079","label":"unclear","reason":"Needs cascade to hit a planeswalker."}
+{"pair_id":"heldout-0082","label":"no","reason":"Harvest's triggers concern only itself."}
+{"pair_id":"heldout-0085","label":"no","reason":"Quandrix does not react to counters."}
+{"pair_id":"heldout-0088","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0091","label":"unclear","reason":"Bill's creature type not stated."}
+{"pair_id":"heldout-0094","label":"yes","reason":"Casting Bill triggers energy gain."}
+{"pair_id":"heldout-0097","label":"unclear","reason":"Bill's creature type not stated."}
+{"pair_id":"heldout-0100","label":"yes","reason":"Casting Bill triggers the untap."}
+{"pair_id":"heldout-0103","label":"unclear","reason":"Bill's color not stated."}
+{"pair_id":"heldout-0106","label":"yes","reason":"Casting Bill triggers life gain."}
+{"pair_id":"heldout-0109","label":"unclear","reason":"Bill's creature type not stated."}
+{"pair_id":"heldout-0112","label":"unclear","reason":"Bill's creature type not stated."}
+{"pair_id":"heldout-0115","label":"yes","reason":"Casting Bill makes a token once stationed 7+."}
+{"pair_id":"heldout-0118","label":"yes","reason":"Med Kit's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0121","label":"yes","reason":"Farmer's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0124","label":"yes","reason":"Replicator's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0127","label":"yes","reason":"Cart's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0130","label":"yes","reason":"Rosie's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0133","label":"yes","reason":"Pigeon's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0136","label":"yes","reason":"Provisions' Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0139","label":"yes","reason":"Second Breakfast's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0142","label":"yes","reason":"Momo's Food mode pays Bill's sacrifice."}
+{"pair_id":"heldout-0145","label":"yes","reason":"Astrid's Food pays Bill's sacrifice."}
+{"pair_id":"heldout-0148","label":"yes","reason":"Engine copies Bill's Food-creating enter trigger."}
+{"pair_id":"heldout-0151","label":"yes","reason":"Resonator copies Bill's enter trigger."}
+{"pair_id":"heldout-0154","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0157","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0160","label":"unclear","reason":"Re-entry needs opposing Wall to block creature Bill."}
+{"pair_id":"heldout-0163","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0166","label":"no","reason":"No listed relationship; damage assignment leaves power unchanged."}
+{"pair_id":"heldout-0169","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0172","label":"unclear","reason":"Robots are colorless; House's color not stated."}
+{"pair_id":"heldout-0175","label":"yes","reason":"Robot token entering triggers the attach."}
+{"pair_id":"heldout-0178","label":"yes","reason":"Casting House triggers populate, which can copy Robots."}
+{"pair_id":"heldout-0181","label":"yes","reason":"Robot token entering triggers Madame Null."}
+{"pair_id":"heldout-0184","label":"unclear","reason":"Robots nonlegendary; House's supertype not stated."}
+{"pair_id":"heldout-0187","label":"yes","reason":"Robot entering triggers Plague, though it shares no color."}
+{"pair_id":"heldout-0190","label":"no","reason":"Nothing makes spent mana less than mana value."}
+{"pair_id":"heldout-0193","label":"no","reason":"Robot tokens enter without oil counters."}
+{"pair_id":"heldout-0196","label":"yes","reason":"Casting House triggers the protection."}
+{"pair_id":"heldout-0199","label":"yes","reason":"Robot token entering triggers Sureshot."}
+{"pair_id":"heldout-0202","label":"unclear","reason":"Tokens aren't cast; House's creature type not stated."}
+{"pair_id":"heldout-0205","label":"yes","reason":"d20 roll of 4+ triggers House."}
+{"pair_id":"heldout-0208","label":"unclear","reason":"Tokens aren't cast; House's artifact type not stated."}
+{"pair_id":"heldout-0211","label":"unclear","reason":"Robot yields zero Monkeys; House's type not stated."}
+{"pair_id":"heldout-0214","label":"no","reason":"Squirrels only modify results; no roll or triggered ability."}
+{"pair_id":"heldout-0217","label":"unclear","reason":"House's creature type not stated."}
+{"pair_id":"heldout-0220","label":"yes","reason":"Robot entering triggers Carnival's black mana."}
+{"pair_id":"heldout-0223","label":"yes","reason":"Casting House triggers Leyline's optional damage."}
+{"pair_id":"heldout-0226","label":"unclear","reason":"House's creature type not stated."}
+{"pair_id":"heldout-0229","label":"yes","reason":"Death die roll of 4+ triggers House."}
+{"pair_id":"heldout-0232","label":"unclear","reason":"Oracle text for b is empty."}
+{"pair_id":"heldout-0235","label":"yes","reason":"House's Treasures pay Knave's sacrifice."}
+{"pair_id":"heldout-0238","label":"yes","reason":"House's Treasures pay Glóin's goad."}
+{"pair_id":"heldout-0241","label":"yes","reason":"House's Treasures pay Kellogg's five-Treasure cost."}
+{"pair_id":"heldout-0244","label":"yes","reason":"Kirol copies House's roll trigger."}
+{"pair_id":"heldout-0247","label":"unclear","reason":"Legendary and commander status not stated."}
+{"pair_id":"heldout-0250","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0253","label":"no","reason":"House produces no lands."}
+{"pair_id":"heldout-0256","label":"no","reason":"Removal and Illusion token match nothing listed."}
+{"pair_id":"heldout-0259","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0262","label":"no","reason":"House deals no damage and consumes none."}
+{"pair_id":"heldout-0265","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0268","label":"yes","reason":"Casting Wolverine triggers earthbend."}
+{"pair_id":"heldout-0271","label":"yes","reason":"Casting Wolverine triggers energy gain."}
+{"pair_id":"heldout-0274","label":"yes","reason":"Casting Wolverine triggers Mindmoil."}
+{"pair_id":"heldout-0277","label":"no","reason":"Each only cares about counters on itself."}
+{"pair_id":"heldout-0280","label":"unclear","reason":"Oracle text for b is empty."}
+{"pair_id":"heldout-0283","label":"yes","reason":"Wolverine's end-step counter triggers the draw."}
+{"pair_id":"heldout-0286","label":"unclear","reason":"Needs Treasure mana spent on Wolverine."}
+{"pair_id":"heldout-0289","label":"yes","reason":"Counter on Wolverine triggers Knight's own counter."}
+{"pair_id":"heldout-0292","label":"no","reason":"Wolverine is a creature; trigger needs noncreature."}
+{"pair_id":"heldout-0295","label":"yes","reason":"Casting Wolverine enables the paid draw."}
+{"pair_id":"heldout-0298","label":"unclear","reason":"Oracle text for b is empty."}
+{"pair_id":"heldout-0301","label":"yes","reason":"Creature cast lets Admirers return from graveyard."}
+{"pair_id":"heldout-0304","label":"no","reason":"Wolverine has no kicker."}
+{"pair_id":"heldout-0307","label":"unclear","reason":"Wolverine's mana cost not stated."}
+{"pair_id":"heldout-0310","label":"yes","reason":"Casting Wolverine triggers optional damage."}
+{"pair_id":"heldout-0313","label":"yes","reason":"Creature cast triggers additional +1/+1 counters."}
+{"pair_id":"heldout-0316","label":"no","reason":"Self-only doubling; damage trigger is yes/no."}
+{"pair_id":"heldout-0319","label":"no","reason":"Lure forces blocks; no direct listed relationship."}
+{"pair_id":"heldout-0322","label":"no","reason":"Damage is not dealt by Wolverine."}
+{"pair_id":"heldout-0325","label":"no","reason":"Global pump is none of the types."}
+{"pair_id":"heldout-0328","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0331","label":"no","reason":"Combat keywords are none of the types."}
+{"pair_id":"heldout-0334","label":"no","reason":"Neither consumes the other's events."}
+{"pair_id":"heldout-0337","label":"yes","reason":"Lumra creature cast untaps Traxos."}
+{"pair_id":"heldout-0340","label":"yes","reason":"Lumra creature cast triggers Monument."}
+{"pair_id":"heldout-0343","label":"yes","reason":"Casting Lumra triggers Amulet."}
+{"pair_id":"heldout-0346","label":"yes","reason":"Creature cast and returned lands trigger Bounty."}
+{"pair_id":"heldout-0349","label":"yes","reason":"Lumra creature cast draws a card."}
+{"pair_id":"heldout-0352","label":"no","reason":"Golem has no triggered ability; affinity is static."}
+{"pair_id":"heldout-0355","label":"yes","reason":"Lumra creature cast creates a Warrior."}
+{"pair_id":"heldout-0358","label":"unclear","reason":"Oracle text for b is empty."}
+{"pair_id":"heldout-0361","label":"unclear","reason":"Lumra's color not stated."}
+{"pair_id":"heldout-0364","label":"yes","reason":"Lumra creature cast gets Brewing's counters."}
+{"pair_id":"heldout-0367","label":"yes","reason":"Lumra creature cast enables loot."}
+{"pair_id":"heldout-0370","label":"yes","reason":"Resonator copies Lumra's enter trigger."}
+{"pair_id":"heldout-0373","label":"yes","reason":"Camera copies Lumra's enter trigger."}
+{"pair_id":"heldout-0376","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0379","label":"no","reason":"Crewing is none of the types."}
+{"pair_id":"heldout-0382","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0385","label":"unclear","reason":"Needs artifact lands among returned cards."}
+{"pair_id":"heldout-0388","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0391","label":"yes","reason":"Casting Lumra triggers Shrine, though X may be zero."}
+{"pair_id":"heldout-0394","label":"yes","reason":"Casting Kwain triggers Angel's untap."}
+{"pair_id":"heldout-0397","label":"yes","reason":"Kwain's life gain triggers surveil."}
+{"pair_id":"heldout-0400","label":"unclear","reason":"Kwain's creature type not stated."}
+{"pair_id":"heldout-0403","label":"unclear","reason":"Kwain's creature type not stated."}
+{"pair_id":"heldout-0406","label":"yes","reason":"Kwain's life gain gives energy."}
+{"pair_id":"heldout-0409","label":"yes","reason":"Casting Kwain triggers energy gain."}
+{"pair_id":"heldout-0412","label":"yes","reason":"Kwain's draw triggers Mirror."}
+{"pair_id":"heldout-0415","label":"unclear","reason":"Kwain's creature type not stated."}
+{"pair_id":"heldout-0418","label":"yes","reason":"Kwain's draw adds loyalty."}
+{"pair_id":"heldout-0421","label":"yes","reason":"Kwain's life gain triggers paid draw."}
+{"pair_id":"heldout-0424","label":"yes","reason":"Opponents drawing from Kwain triggers Sphinx."}
+{"pair_id":"heldout-0427","label":"yes","reason":"Casting Kwain triggers life gain."}
+{"pair_id":"heldout-0430","label":"yes","reason":"Kwain's draw adds a counter."}
+{"pair_id":"heldout-0433","label":"unclear","reason":"Kwain's creature type not stated."}
+{"pair_id":"heldout-0436","label":"yes","reason":"Kwain's life gain draws a card."}
+{"pair_id":"heldout-0439","label":"yes","reason":"Kwain's draw adds loyalty."}
+{"pair_id":"heldout-0442","label":"unclear","reason":"Kwain's creature type not stated."}
+{"pair_id":"heldout-0445","label":"yes","reason":"Kwain's draw adds a counter."}
+{"pair_id":"heldout-0448","label":"yes","reason":"Kwain's draw adds foreshadow counter."}
+{"pair_id":"heldout-0451","label":"yes","reason":"Kwain's life gain places a counter."}
+{"pair_id":"heldout-0454","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0457","label":"no","reason":"Kwain has no trigger reacting to draws."}
+{"pair_id":"heldout-0460","label":"no","reason":"No matching event or resource."}
+{"pair_id":"heldout-0463","label":"no","reason":"Untapping Kwain is none of the types."}
+{"pair_id":"heldout-0466","label":"no","reason":"Vigilance does not affect tap ability."}
+{"pair_id":"heldout-0469","label":"no","reason":"Kwain does not react to life gain."}
+{"pair_id":"heldout-0472","label":"unclear","reason":"Kwain's color not stated."}
+{"pair_id":"heldout-0002","label":"yes","reason":"Casting Quandrix triggers cast-a-spell ability"}
+{"pair_id":"heldout-0005","label":"yes","reason":"Casting Quandrix triggers Herd's return"}
+{"pair_id":"heldout-0008","label":"yes","reason":"Casting Quandrix triggers Manaplasm"}
+{"pair_id":"heldout-0011","label":"yes","reason":"Casting Quandrix triggers Tyrant"}
+{"pair_id":"heldout-0014","label":"yes","reason":"Casting Quandrix triggers proliferate"}
+{"pair_id":"heldout-0017","label":"yes","reason":"Instant/sorcery from hand gains cascade trigger"}
+{"pair_id":"heldout-0020","label":"yes","reason":"Instant/sorcery from hand gains cascade trigger"}
+{"pair_id":"heldout-0023","label":"unclear","reason":"Oracle text empty for Spring // Mind"}
+{"pair_id":"heldout-0026","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0029","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0032","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0035","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0038","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0041","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0044","label":"yes","reason":"Spell cast from hand gains cascade trigger"}
+{"pair_id":"heldout-0047","label":"yes","reason":"Camera can copy cascade triggered ability"}
+{"pair_id":"heldout-0050","label":"yes","reason":"Adric can copy cascade triggered ability"}
+{"pair_id":"heldout-0053","label":"unclear","reason":"Needs colorless source; colour not in text"}
+{"pair_id":"heldout-0056","label":"yes","reason":"Ferox forbids noncreature spells Quandrix empowers"}
+{"pair_id":"heldout-0059","label":"no","reason":"Cascade casts from exile, not library"}
+{"pair_id":"heldout-0062","label":"no","reason":"Jace restricts only casting itself"}
+{"pair_id":"heldout-0065","label":"yes","reason":"Conduit's no-more-spells clause can block cascade"}
+{"pair_id":"heldout-0068","label":"no","reason":"Cascade casts from exile, not library"}
+{"pair_id":"heldout-0071","label":"no","reason":"No triggered or matching interaction"}
+{"pair_id":"heldout-0074","label":"no","reason":"Elemental reacts only to its own entry"}
+{"pair_id":"heldout-0077","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0080","label":"no","reason":"No matching event"}
+{"pair_id":"heldout-0083","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0086","label":"no","reason":"Quandrix is not an Adventure spell"}
+{"pair_id":"heldout-0089","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0092","label":"yes","reason":"Casting Bill triggers Emblem"}
+{"pair_id":"heldout-0095","label":"yes","reason":"Casting Bill triggers Amulet"}
+{"pair_id":"heldout-0098","label":"yes","reason":"Casting Bill triggers Gandalf"}
+{"pair_id":"heldout-0101","label":"unclear","reason":"Bill's creature type not stated"}
+{"pair_id":"heldout-0104","label":"yes","reason":"Casting Bill triggers life gain"}
+{"pair_id":"heldout-0107","label":"yes","reason":"Casting Bill triggers level 3 counters"}
+{"pair_id":"heldout-0110","label":"unclear","reason":"Needs Bill as attacking commander"}
+{"pair_id":"heldout-0113","label":"unclear","reason":"Bill's creature type not stated"}
+{"pair_id":"heldout-0116","label":"unclear","reason":"Bill's creature type not stated"}
+{"pair_id":"heldout-0119","label":"yes","reason":"Collector makes Food Bill sacrifices"}
+{"pair_id":"heldout-0122","label":"yes","reason":"Cake's sticker ability makes Food for Bill"}
+{"pair_id":"heldout-0125","label":"unclear","reason":"Oracle text empty for Sidequest"}
+{"pair_id":"heldout-0128","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0131","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0134","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0137","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0140","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0143","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0146","label":"yes","reason":"Makes Food Bill sacrifices"}
+{"pair_id":"heldout-0149","label":"unclear","reason":"Bill's legendary and commander status not stated"}
+{"pair_id":"heldout-0152","label":"yes","reason":"Skybind blinking Bill retriggers enters ability"}
+{"pair_id":"heldout-0155","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0158","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0161","label":"no","reason":"No matching event or resource use"}
+{"pair_id":"heldout-0164","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0167","label":"no","reason":"Bill creates no combat damage event"}
+{"pair_id":"heldout-0170","label":"no","reason":"Bill casts no creature-targeting spell"}
+{"pair_id":"heldout-0173","label":"unclear","reason":"Tokens not cast; House's creature type unstated"}
+{"pair_id":"heldout-0176","label":"yes","reason":"Robot token entering triggers Valor"}
+{"pair_id":"heldout-0179","label":"yes","reason":"Robot entering triggers Scapegoat if suspected"}
+{"pair_id":"heldout-0182","label":"no","reason":"Tokens don't enter from graveyard"}
+{"pair_id":"heldout-0185","label":"yes","reason":"Robot entering untaps Guard"}
+{"pair_id":"heldout-0188","label":"unclear","reason":"Tokens nonlegendary; House's type unstated"}
+{"pair_id":"heldout-0191","label":"yes","reason":"Robot entering pumps Arni"}
+{"pair_id":"heldout-0194","label":"yes","reason":"Robot entering triggers Electropotence"}
+{"pair_id":"heldout-0197","label":"unclear","reason":"Tokens not cast; House's creature type unstated"}
+{"pair_id":"heldout-0200","label":"yes","reason":"Casting Mr. House triggers Battlemage"}
+{"pair_id":"heldout-0203","label":"yes","reason":"Die rolls trigger each other's abilities"}
+{"pair_id":"heldout-0206","label":"yes","reason":"Robot entering triggers Ferocidon damage"}
+{"pair_id":"heldout-0209","label":"unclear","reason":"Kim's power versus Robot not stated"}
+{"pair_id":"heldout-0212","label":"no","reason":"Tokens don't enter from graveyard"}
+{"pair_id":"heldout-0215","label":"yes","reason":"Robot entering triggers life gain"}
+{"pair_id":"heldout-0218","label":"unclear","reason":"Oracle text empty for Dazzling Theater"}
+{"pair_id":"heldout-0221","label":"yes","reason":"Robot entering triggers Raptor damage"}
+{"pair_id":"heldout-0224","label":"no","reason":"House produces no kicked spell"}
+{"pair_id":"heldout-0227","label":"yes","reason":"d12 roll triggers House on 4+"}
+{"pair_id":"heldout-0230","label":"yes","reason":"Robot entering triggers life gain"}
+{"pair_id":"heldout-0233","label":"yes","reason":"House makes Treasure Face-Breaker sacrifices"}
+{"pair_id":"heldout-0236","label":"yes","reason":"Treasures interchange; Heroes sacrifices them"}
+{"pair_id":"heldout-0239","label":"yes","reason":"House makes Treasure Magda sacrifices"}
+{"pair_id":"heldout-0242","label":"yes","reason":"Camera copies House's roll trigger"}
+{"pair_id":"heldout-0245","label":"yes","reason":"Engine copies House's roll trigger"}
+{"pair_id":"heldout-0248","label":"no","reason":"Voting is not die rolling"}
+{"pair_id":"heldout-0251","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0254","label":"no","reason":"No matching creature types or events"}
+{"pair_id":"heldout-0257","label":"no","reason":"End-step trigger; Treasure condition only incidental"}
+{"pair_id":"heldout-0260","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0263","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0266","label":"no","reason":"Nothing leaves graveyard; no matching event"}
+{"pair_id":"heldout-0269","label":"yes","reason":"Wolverine's +1/+1 counter triggers General"}
+{"pair_id":"heldout-0272","label":"yes","reason":"Wolverine's counter triggers All Will Be One"}
+{"pair_id":"heldout-0275","label":"yes","reason":"Casting Wolverine, a creature, triggers Onslaught"}
+{"pair_id":"heldout-0278","label":"no","reason":"Guardian needs counters on itself"}
+{"pair_id":"heldout-0281","label":"no","reason":"Wolverine uses +1/+1, not -1/-1 counters"}
+{"pair_id":"heldout-0284","label":"yes","reason":"Casting Wolverine triggers Manaplasm"}
+{"pair_id":"heldout-0287","label":"unclear","reason":"Mana spent versus Liberator power unknown"}
+{"pair_id":"heldout-0290","label":"yes","reason":"Casting Wolverine triggers Assault damage"}
+{"pair_id":"heldout-0293","label":"yes","reason":"Casting Wolverine triggers Elder"}
+{"pair_id":"heldout-0296","label":"no","reason":"Counter goes on your own creature"}
+{"pair_id":"heldout-0299","label":"yes","reason":"Casting Wolverine triggers card draw"}
+{"pair_id":"heldout-0302","label":"yes","reason":"Chosen colours can match Wolverine spell"}
+{"pair_id":"heldout-0305","label":"unclear","reason":"Wolverine's Human type not stated"}
+{"pair_id":"heldout-0308","label":"no","reason":"Wolverine uses no -1/-1 counters"}
+{"pair_id":"heldout-0311","label":"no","reason":"No trigger; Wolverine not shown as artifact"}
+{"pair_id":"heldout-0314","label":"yes","reason":"Casting Wolverine triggers mana and counter"}
+{"pair_id":"heldout-0317","label":"no","reason":"Wolverine is a creature spell, not noncreature"}
+{"pair_id":"heldout-0320","label":"no","reason":"Bolt's damage is not Wolverine's"}
+{"pair_id":"heldout-0323","label":"no","reason":"Damage source isn't Wolverine"}
+{"pair_id":"heldout-0326","label":"no","reason":"No matching relation type"}
+{"pair_id":"heldout-0329","label":"yes","reason":"Casting Wolverine triggers Tangleroot mana"}
+{"pair_id":"heldout-0332","label":"yes","reason":"Wolverine doubles Dagger's granted damage"}
+{"pair_id":"heldout-0335","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0338","label":"unclear","reason":"Requires snow mana; not in texts"}
+{"pair_id":"heldout-0341","label":"yes","reason":"Casting Lumra triggers Herd"}
+{"pair_id":"heldout-0344","label":"yes","reason":"Casting Lumra triggers Emblem"}
+{"pair_id":"heldout-0347","label":"yes","reason":"Casting Lumra triggers life gain"}
+{"pair_id":"heldout-0350","label":"yes","reason":"Casting Lumra, a creature, triggers Monument"}
+{"pair_id":"heldout-0353","label":"yes","reason":"Casting Lumra triggers draw"}
+{"pair_id":"heldout-0356","label":"yes","reason":"Casting Lumra triggers Bestiary"}
+{"pair_id":"heldout-0359","label":"yes","reason":"Creature cast and returned lands trigger it"}
+{"pair_id":"heldout-0362","label":"yes","reason":"Casting Lumra triggers counter"}
+{"pair_id":"heldout-0365","label":"yes","reason":"Casting Lumra triggers venture"}
+{"pair_id":"heldout-0368","label":"unclear","reason":"Lumra's enchantment type not stated"}
+{"pair_id":"heldout-0371","label":"unclear","reason":"Lumra's colour not stated"}
+{"pair_id":"heldout-0374","label":"no","reason":"Land recursion is not a listed type"}
+{"pair_id":"heldout-0377","label":"no","reason":"No matching relation type"}
+{"pair_id":"heldout-0380","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0383","label":"no","reason":"No matching event"}
+{"pair_id":"heldout-0386","label":"no","reason":"Lumra neither makes nor uses Food"}
+{"pair_id":"heldout-0389","label":"no","reason":"No trigger or listed relation"}
+{"pair_id":"heldout-0392","label":"yes","reason":"Lumra entering with 5+ power triggers Paleoloth"}
+{"pair_id":"heldout-0395","label":"yes","reason":"Casting Kwain triggers proliferate"}
+{"pair_id":"heldout-0398","label":"yes","reason":"Kwain's life gain triggers Grimoire draw"}
+{"pair_id":"heldout-0401","label":"yes","reason":"Casting Kwain triggers Gandalf"}
+{"pair_id":"heldout-0404","label":"yes","reason":"Kwain's life gain triggers Paragon"}
+{"pair_id":"heldout-0407","label":"yes","reason":"Casting Kwain triggers Amulet"}
+{"pair_id":"heldout-0410","label":"yes","reason":"Casting Kwain triggers Husher"}
+{"pair_id":"heldout-0413","label":"unclear","reason":"Oracle text empty for Ratchet"}
+{"pair_id":"heldout-0416","label":"yes","reason":"Casting Kwain triggers Emblem"}
+{"pair_id":"heldout-0419","label":"yes","reason":"Life gain triggers charge counter"}
+{"pair_id":"heldout-0422","label":"yes","reason":"Life gain untaps Paladin"}
+{"pair_id":"heldout-0425","label":"unclear","reason":"Kwain's creature type not stated"}
+{"pair_id":"heldout-0428","label":"unclear","reason":"Kwain's creature type not stated"}
+{"pair_id":"heldout-0431","label":"yes","reason":"Opponent drawing via Kwain triggers Possession"}
+{"pair_id":"heldout-0434","label":"yes","reason":"Life gain triggers Unicorn counter"}
+{"pair_id":"heldout-0437","label":"yes","reason":"Kwain draw triggers level 3 counter"}
+{"pair_id":"heldout-0440","label":"no","reason":"No trigger; no draw or life relation"}
+{"pair_id":"heldout-0443","label":"unclear","reason":"Oracle text empty for Inventive Iteration"}
+{"pair_id":"heldout-0446","label":"unclear","reason":"Kwain's creature type not stated"}
+{"pair_id":"heldout-0449","label":"yes","reason":"Ring holder's draws/life on their turn trigger"}
+{"pair_id":"heldout-0452","label":"yes","reason":"Life gain adds loyalty to Ajani"}
+{"pair_id":"heldout-0455","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0458","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0461","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0464","label":"no","reason":"Life total check is not a listed relation"}
+{"pair_id":"heldout-0467","label":"no","reason":"No matching interaction"}
+{"pair_id":"heldout-0470","label":"no","reason":"Kwain has no life-gain trigger"}
+{"pair_id":"heldout-0473","label":"unclear","reason":"Kwain's creature type not stated"}

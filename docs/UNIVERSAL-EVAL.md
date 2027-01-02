@@ -1,0 +1,63 @@
+# Universal resolver: held-out evaluation (experimental)
+
+Status: experimental. The held-out set is now **consumed** and may not be used for tuning. Future tuning must use
+the dev split or a new held-out set.
+
+## Frozen benchmark
+
+- `data/universal/eval/heldout-pairs.v1.jsonl` (474 pairs, sha256 `b82c6370e623428c5334546e87d3318b299ba7e3914a80b2a03fa17f18baf8d4`).
+  Drawn by `tools/universal/sample_pairs.py --split heldout` (seed 202) from the resolver's output at commit 9b23ba3.
+  It contains 354 proposed edges (30 per relation type per commander, where available) and 120 unproposed negatives
+  (pairs that share a word with the commander but that the resolver did not link).
+- `data/universal/eval/heldout-labels.v1.jsonl` (474 labels). Labels come from three blinded labelers. Each saw only
+  the pair and both oracle texts, not resolver output, and each labeled one batch of 158 pairs. Their written labels
+  were saved verbatim from their reports, and the counts match each summary.
+- Dev split (seed 101) was used for tuning and is not committed.
+
+Label quality caveat: labelers are model-based. They did not verify oracle text against rules or play, and they
+inferred card types where the pair file did not state them. Some reasons are terse. Treat the labels as an
+independent reading of the texts, not as rules adjudication.
+
+## Results (held-out, 474 pairs)
+
+| Measure | Value | 95% Wilson CI |
+|---|---|---|
+| Precision on proposed edges (yes / (yes+no)) | 91.4% (267 / 292) | 87.7–94.1% |
+| High-confidence precision (no unknown-dependent endpoint) | **89.6%** (155 / 173) | 84.2–93.3% |
+| Abstention (unclear share of proposed edges) | 17.5% (62 / 354) | n/a |
+| Missed relation among unproposed pairs | 5.3% (6 / 114 decided) | 2.4–11.0% |
+| Recall | **not measured** (needs gold set) | n/a |
+
+Per type (proposed edges):
+
+| Type | yes | no | unclear | precision |
+|---|---|---|---|---|
+| trigger_link | 90 | 6 | 17 | 93.8% |
+| payoff_link | 114 | 13 | 32 | 89.8% |
+| resource_conversion | 38 | 0 | 2 | 100% |
+| amplification | 16 | 2 | 10 | 88.9% |
+| prohibition | 9 | 4 | 1 | 69.2% |
+
+## Target status
+
+- **90% high-confidence precision: not met on point estimate** (89.6%). The interval includes 90%, so this is not
+  a demonstrated failure, but it is not a pass. Prohibition (69%) is the weakest type.
+- **25% functional registry coverage: met.** 195 of 531 registry entries are defined (36.7%) via 171 family rows.
+  Depth varies: many rows share family-level primitives.
+- **Recall, strategic relevance and independent review of the final implementation: not done.**
+
+## Deck comparison (aggregate only)
+
+Four independent owned-only Quandrix decks were validated: 100 cards, owned copies only, colour identity within G/U,
+commander-legal. Deck lists are private and are not committed. For each deck, the resolver covers only part of
+the card text: between 29 and 42 of 76–82 non-basic cards per deck contain event text the parser does not read.
+Internal resolver relations per deck: 54–129. The agents' claimed interactions (cascade from hand, Food payment,
+copy-triggered effects, convoke, basic landcycling) are largely outside what the resolver currently models. These
+differences are the backlog for parser and relation work.
+
+## Known limits
+
+- Parser reads about 54% of cards with no unparsed event-relevant text.
+- Cast origin, first-spell restrictions, counted costs beyond Food/Treasure/Clue, and copy-source limits are recorded
+  as conditions, not checked against game state.
+- Nothing is engine-verified. No result feeds scoring, ranking, deck changes or collection writes.
