@@ -1,0 +1,6313 @@
+{
+ "schema": "universal-functional-definitions/1",
+ "registry_entries": 531,
+ "defined": 29,
+ "unspecified": 511,
+ "defined_fraction_of_registry": 0.0546,
+ "entries": [
+  {
+   "id": "ability-word:actualize",
+   "label": "Actualize",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:adamant",
+   "label": "adamant",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:addendum",
+   "label": "addendum",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:alliance",
+   "label": "alliance",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:battalion",
+   "label": "battalion",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:battlefront",
+   "label": "battlefront",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:bloodrush",
+   "label": "bloodrush",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:celebration",
+   "label": "celebration",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:channel",
+   "label": "channel",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:chroma",
+   "label": "chroma",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:cohort",
+   "label": "cohort",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:constellation",
+   "label": "constellation",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:converge",
+   "label": "converge",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:corrupted",
+   "label": "Corrupted",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:council-s-dilemma",
+   "label": "council’s dilemma",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:coven",
+   "label": "coven",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:covercast",
+   "label": "Covercast",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:delirium",
+   "label": "delirium",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:descend",
+   "label": "Descend",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:descend-4",
+   "label": "descend 4",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:descend-8",
+   "label": "descend 8",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:disappear",
+   "label": "disappear",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:domain",
+   "label": "domain",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:eerie",
+   "label": "eerie",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:eminence",
+   "label": "eminence",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:enrage",
+   "label": "enrage",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:fateful-hour",
+   "label": "fateful hour",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:fathomless-descent",
+   "label": "fathomless descent",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:federation",
+   "label": "federation",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:ferocious",
+   "label": "ferocious",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:flurry",
+   "label": "flurry",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:formidable",
+   "label": "formidable",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:grandeur",
+   "label": "grandeur",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:hellbent",
+   "label": "hellbent",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:hero-s-reward",
+   "label": "Hero's Reward",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:heroic",
+   "label": "heroic",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:imprint",
+   "label": "imprint",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:infusion",
+   "label": "infusion",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:inspired",
+   "label": "inspired",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:join-forces",
+   "label": "join forces",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:kinfall",
+   "label": "Kinfall",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:kinship",
+   "label": "kinship",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:landfall",
+   "label": "Landfall",
+   "kind": "strategic-inference",
+   "status": "defined",
+   "rule_refs": [],
+   "consumed_events": [
+    "enter_battlefield_land"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [
+    "land you control"
+   ],
+   "zone_restrictions": [],
+   "timing": [
+    "on_enter_trigger"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "catalog-only",
+   "verification": "unverified",
+   "strategic_note": "Ability word: no rules meaning of its own. Defined by its trigger condition."
+  },
+  {
+   "id": "ability-word:landship",
+   "label": "Landship",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:legacy",
+   "label": "Legacy",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:lieutenant",
+   "label": "lieutenant",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:magecraft",
+   "label": "magecraft",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:metalcraft",
+   "label": "metalcraft",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:morbid",
+   "label": "morbid",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:opus",
+   "label": "opus",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:pack-tactics",
+   "label": "pack tactics",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:paradox",
+   "label": "paradox",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:parley",
+   "label": "parley",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:radiance",
+   "label": "radiance",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:raid",
+   "label": "raid",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:rally",
+   "label": "rally",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:renew",
+   "label": "renew",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:repartee",
+   "label": "repartee",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:revolt",
+   "label": "revolt",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:rulebreaker",
+   "label": "rulebreaker",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:secret-council",
+   "label": "secret council",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:seek-out",
+   "label": "seek out",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:spell-mastery",
+   "label": "spell mastery",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:start-your-engines",
+   "label": "Start your engines!",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:strange-new-worlds",
+   "label": "strange new worlds",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:strive",
+   "label": "strive",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:survival",
+   "label": "survival",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:sweep",
+   "label": "sweep",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:tempting-offer",
+   "label": "tempting offer",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:threshold",
+   "label": "threshold",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:underdog",
+   "label": "Underdog",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:undergrowth",
+   "label": "undergrowth",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:valiant",
+   "label": "valiant",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:vivid",
+   "label": "vivid",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:void",
+   "label": "void",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:will-of-the-council",
+   "label": "will of the council",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [
+    "207.2c"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "ability-word:will-of-the-planeswalkers",
+   "label": "Will of the Planeswalkers",
+   "kind": "ability-word",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:absorb",
+   "label": "Absorb",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.64"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:affinity",
+   "label": "Affinity",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.41"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:affinitycycling",
+   "label": "Affinitycycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:afflict",
+   "label": "Afflict",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.130"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:afterlife",
+   "label": "Afterlife",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.135"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:aftermath",
+   "label": "Aftermath",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.127"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:amplify",
+   "label": "Amplify",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.38"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:annihilator",
+   "label": "Annihilator",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.86"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:ascend",
+   "label": "Ascend",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.131"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:assist",
+   "label": "Assist",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.132"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:augment",
+   "label": "Augment",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:aura-swap",
+   "label": "Aura Swap",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.65"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:awaken",
+   "label": "Awaken",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.113"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:backup",
+   "label": "Backup",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.165"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:banding",
+   "label": "Banding",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.22"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:bargain",
+   "label": "Bargain",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.166"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:basic-landcycling",
+   "label": "Basic landcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:battle-cry",
+   "label": "Battle Cry",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.91"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:beam-me-up",
+   "label": "Beam me up",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.196"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:bestow",
+   "label": "Bestow",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.103"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:blitz",
+   "label": "Blitz",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.152"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:bloodthirst",
+   "label": "Bloodthirst",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.54"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:boast",
+   "label": "Boast",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.142"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:bushido",
+   "label": "Bushido",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.45"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:buyback",
+   "label": "Buyback",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.27"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:cascade",
+   "label": "Cascade",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.85a"
+   ],
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_without_paying"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [
+    "library->exile->cast"
+   ],
+   "timing": [
+    "on_cast_trigger"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "preconditions": [
+    "spell is cast"
+   ],
+   "state_changes": [
+    "exile cards until a nonland card costing less is exiled",
+    "cast it free"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "strategic_note": "Cascade hits are cheaper cards from the library; quality depends on pool and curve."
+  },
+  {
+   "id": "keyword-ability:casualty",
+   "label": "Casualty",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.153"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:champion",
+   "label": "Champion",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.72"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:changeling",
+   "label": "Changeling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.73"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:choose-a-background",
+   "label": "Choose a background",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:cipher",
+   "label": "Cipher",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.99"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:cleave",
+   "label": "Cleave",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.148"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:commander-ninjutsu",
+   "label": "Commander ninjutsu",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:companion",
+   "label": "Companion",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.139"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:compleated",
+   "label": "Compleated",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.150"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:conspire",
+   "label": "Conspire",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.78"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:convoke",
+   "label": "Convoke",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.51"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [
+    "creature"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "spell"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "tap creatures to pay"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-ability:craft",
+   "label": "Craft",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.167"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:crew",
+   "label": "Crew",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.122"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:cumulative-upkeep",
+   "label": "Cumulative Upkeep",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.24"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:cycling",
+   "label": "Cycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:dash",
+   "label": "Dash",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.109"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:daybound",
+   "label": "Daybound",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:daybound-and-nightbound",
+   "label": "Daybound and Nightbound",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.145"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:deathtouch",
+   "label": "Deathtouch",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.2"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:decayed",
+   "label": "Decayed",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.147"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:defender",
+   "label": "Defender",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.3"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:delve",
+   "label": "Delve",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.66"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:demonstrate",
+   "label": "Demonstrate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.144"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:desertwalk",
+   "label": "Desertwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:dethrone",
+   "label": "Dethrone",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.105"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:devoid",
+   "label": "Devoid",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.114"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:devour",
+   "label": "Devour",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.82"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:disguise",
+   "label": "Disguise",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.168"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:disturb",
+   "label": "Disturb",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.146"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:doctor-s-companion",
+   "label": "Doctor's companion",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:double-agenda",
+   "label": "Double agenda",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:double-strike",
+   "label": "Double Strike",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.4"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:double-team",
+   "label": "Double team",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:dredge",
+   "label": "Dredge",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.52"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:echo",
+   "label": "Echo",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.30"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:embalm",
+   "label": "Embalm",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.128"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:emerge",
+   "label": "Emerge",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.119"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:enchant",
+   "label": "Enchant",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.5"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:encore",
+   "label": "Encore",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.141"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:enlist",
+   "label": "Enlist",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.154"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:entwine",
+   "label": "Entwine",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.42"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:epic",
+   "label": "Epic",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.50"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:equip",
+   "label": "Equip",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.6"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:escalate",
+   "label": "Escalate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.120"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:escape",
+   "label": "Escape",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.138"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:eternalize",
+   "label": "Eternalize",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.129"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:evoke",
+   "label": "Evoke",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.74"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:evolve",
+   "label": "Evolve",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.100"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:exalted",
+   "label": "Exalted",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.83"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:exhaust",
+   "label": "Exhaust",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.177"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:exploit",
+   "label": "Exploit",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.110"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:extort",
+   "label": "Extort",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.101"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:fabricate",
+   "label": "Fabricate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.123"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:fading",
+   "label": "Fading",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.32"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:fear",
+   "label": "Fear",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.36"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:firebending",
+   "label": "Firebending",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.189"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:first-strike",
+   "label": "First Strike",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.7"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:flanking",
+   "label": "Flanking",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.25"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:flash",
+   "label": "Flash",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.8"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:flashback",
+   "label": "Flashback",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.34"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:flying",
+   "label": "Flying",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.9"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "creature"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "can be blocked only by flying or reach"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-ability:for-mirrodin",
+   "label": "For Mirrodin!",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.163"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:forecast",
+   "label": "Forecast",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.57"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:forestcycling",
+   "label": "Forestcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:forestwalk",
+   "label": "Forestwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:foretell",
+   "label": "Foretell",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.143"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:fortify",
+   "label": "Fortify",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.67"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:freerunning",
+   "label": "Freerunning",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.173"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:frenzy",
+   "label": "Frenzy",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.68"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:friends-forever",
+   "label": "Friends forever",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:fuse",
+   "label": "Fuse",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.102"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:gift",
+   "label": "Gift",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.174"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:graft",
+   "label": "Graft",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.58"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:gravestorm",
+   "label": "Gravestorm",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.69"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:halflingcycling",
+   "label": "Halflingcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:harmonize",
+   "label": "Harmonize",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.180"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:haste",
+   "label": "Haste",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.10"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:haunt",
+   "label": "Haunt",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.55"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:hexproof",
+   "label": "Hexproof",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.11"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:hexproof-from",
+   "label": "Hexproof from",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:hidden-agenda",
+   "label": "Hidden Agenda",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.106"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:hideaway",
+   "label": "Hideaway",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.75"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:horsemanship",
+   "label": "Horsemanship",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.31"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:impending",
+   "label": "Impending",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.176"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:improvise",
+   "label": "Improvise",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.126"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:increment",
+   "label": "Increment",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.191"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:indestructible",
+   "label": "Indestructible",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.12"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:infect",
+   "label": "Infect",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.90"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:ingest",
+   "label": "Ingest",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.115"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:intensity",
+   "label": "Intensity",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:intimidate",
+   "label": "Intimidate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.13"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:islandcycling",
+   "label": "Islandcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:islandwalk",
+   "label": "Islandwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:job-select",
+   "label": "Job Select",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.182"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:jump-start",
+   "label": "Jump-Start",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.133"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:kicker",
+   "label": "Kicker",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.33"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:landcycling",
+   "label": "Landcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:landwalk",
+   "label": "Landwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:legendary-landwalk",
+   "label": "Legendary landwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:level-up",
+   "label": "Level Up",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.87"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:lifelink",
+   "label": "Lifelink",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.15"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:living-metal",
+   "label": "Living Metal",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.161"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:living-weapon",
+   "label": "Living Weapon",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.92"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:madness",
+   "label": "Madness",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.35"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:max-speed",
+   "label": "Max Speed",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.178"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mayhem",
+   "label": "Mayhem",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.187"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:megamorph",
+   "label": "Megamorph",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:melee",
+   "label": "Melee",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.121"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:menace",
+   "label": "Menace",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.111"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mentor",
+   "label": "Mentor",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.134"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:miracle",
+   "label": "Miracle",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.94"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mobilize",
+   "label": "Mobilize",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.181"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:modular",
+   "label": "Modular",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.43"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:more-than-meets-the-eye",
+   "label": "More Than Meets the Eye",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.162"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:morph",
+   "label": "Morph",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.37"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mountaincycling",
+   "label": "Mountaincycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mountainwalk",
+   "label": "Mountainwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:multikicker",
+   "label": "Multikicker",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:mutate",
+   "label": "Mutate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.140"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:myriad",
+   "label": "Myriad",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.116"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:nightbound",
+   "label": "Nightbound",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:ninjutsu",
+   "label": "Ninjutsu",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.49"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:nonbasic-landwalk",
+   "label": "Nonbasic landwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:offering",
+   "label": "Offering",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.48"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:offspring",
+   "label": "Offspring",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.175"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:outlast",
+   "label": "Outlast",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.107"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:overload",
+   "label": "Overload",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.96"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:paradigm",
+   "label": "Paradigm",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.192"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:partner",
+   "label": "Partner",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.124"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:partner-with",
+   "label": "Partner with",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:persist",
+   "label": "Persist",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.79"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:phasing",
+   "label": "Phasing",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.26"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:plainscycling",
+   "label": "Plainscycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:plainswalk",
+   "label": "Plainswalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:plot",
+   "label": "Plot",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.170"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:poisonous",
+   "label": "Poisonous",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.70"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:power-up",
+   "label": "Power-up",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.193"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:protection",
+   "label": "Protection",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.16"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:prototype",
+   "label": "Prototype",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.160"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:provoke",
+   "label": "Provoke",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.39"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:prowess",
+   "label": "Prowess",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.108"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:prowl",
+   "label": "Prowl",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.76"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:rampage",
+   "label": "Rampage",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.23"
+   ],
+   "consumed_events": [
+    "become_blocked"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "creature"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "+N/+N for each blocker beyond the first"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-ability:ravenous",
+   "label": "Ravenous",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.156"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:reach",
+   "label": "Reach",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.17"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:read-ahead",
+   "label": "Read Ahead",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.155"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:rebound",
+   "label": "Rebound",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.88"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:reconfigure",
+   "label": "Reconfigure",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.151"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:recover",
+   "label": "Recover",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.59"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:reinforce",
+   "label": "Reinforce",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.77"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:renown",
+   "label": "Renown",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.112"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:replicate",
+   "label": "Replicate",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.56"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:retrace",
+   "label": "Retrace",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.81"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:riot",
+   "label": "Riot",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.136"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:ripple",
+   "label": "Ripple",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.60"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:saddle",
+   "label": "Saddle",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.171"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:scavenge",
+   "label": "Scavenge",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.97"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:shadow",
+   "label": "Shadow",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.28"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:shroud",
+   "label": "Shroud",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.18"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:skulk",
+   "label": "Skulk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.118"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:slivercycling",
+   "label": "Slivercycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:sneak",
+   "label": "Sneak",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.190"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:solved",
+   "label": "Solved",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.169"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:soulbond",
+   "label": "Soulbond",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.95"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:soulshift",
+   "label": "Soulshift",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.46"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:space-sculptor",
+   "label": "Space Sculptor",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.158"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:specialize",
+   "label": "Specialize",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:spectacle",
+   "label": "Spectacle",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.137"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:splice",
+   "label": "Splice",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.47"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:split-second",
+   "label": "Split Second",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.61"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:spree",
+   "label": "Spree",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.172"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:squad",
+   "label": "Squad",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.157"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:start-your-engines",
+   "label": "Start Your Engines!",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.179"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:station",
+   "label": "Station",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.184"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:storied",
+   "label": "Storied",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.195"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:storm",
+   "label": "Storm",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.40a"
+   ],
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "copy_spell"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [
+    "on_cast_trigger"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "copy once for each other spell cast this turn"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-ability:sunburst",
+   "label": "Sunburst",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.44"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:surge",
+   "label": "Surge",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.117"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:suspend",
+   "label": "Suspend",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.62"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:swampcycling",
+   "label": "Swampcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:swampwalk",
+   "label": "Swampwalk",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:teamwork",
+   "label": "Teamwork",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.194"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:tiered",
+   "label": "Tiered",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.183"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:toxic",
+   "label": "Toxic",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.164"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:training",
+   "label": "Training",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.149"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:trample",
+   "label": "Trample",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "702.19"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "creature"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "excess combat damage assigned to player or planeswalker"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-ability:transfigure",
+   "label": "Transfigure",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.71"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:transmute",
+   "label": "Transmute",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.53"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:tribute",
+   "label": "Tribute",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.104"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:typecycling",
+   "label": "Typecycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:umbra-armor",
+   "label": "Umbra Armor",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.89"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:undaunted",
+   "label": "Undaunted",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.125"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:undying",
+   "label": "Undying",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.93"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:unearth",
+   "label": "Unearth",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.84"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:unleash",
+   "label": "Unleash",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.98"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:vanishing",
+   "label": "Vanishing",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.63"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:vigilance",
+   "label": "Vigilance",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.20"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:visit",
+   "label": "Visit",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.159"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:ward",
+   "label": "Ward",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.21"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:warp",
+   "label": "Warp",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.185"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:web-slinging",
+   "label": "Web-slinging",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.188"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:wither",
+   "label": "Wither",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.80"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:wizardcycling",
+   "label": "Wizardcycling",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-ability:",
+   "label": "∞",
+   "kind": "keyword-ability",
+   "status": "unspecified",
+   "rule_refs": [
+    "702.186"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:abandon",
+   "label": "Abandon",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.33"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:activate",
+   "label": "Activate",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.2"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:adapt",
+   "label": "Adapt",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.46"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:airbend",
+   "label": "Airbend",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.65"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:amass",
+   "label": "Amass",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.47"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:assemble",
+   "label": "Assemble",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.45"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:assimilate",
+   "label": "Assimilate",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.72"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:attach",
+   "label": "Attach",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.3"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:behold",
+   "label": "Behold",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.4"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:blight",
+   "label": "Blight",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.68"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:bolster",
+   "label": "Bolster",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.39"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:cast",
+   "label": "Casting spells",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "601.2"
+   ],
+   "consumed_events": [
+    "cast_spell_origin"
+   ],
+   "produced_events": [
+    "cast_spell"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [
+    "hand",
+    "graveyard",
+    "exile",
+    "library"
+   ],
+   "timing": [
+    "sorcery-or-instant speed by type"
+   ],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:clash",
+   "label": "Clash",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.30"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:cloak",
+   "label": "Cloak",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.58"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:collect-evidence",
+   "label": "Collect Evidence",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.59"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:conjure",
+   "label": "Conjure",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:connive",
+   "label": "Connive",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.50"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:convert",
+   "label": "Convert",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.28"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:counter",
+   "label": "Counter",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.6"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:create",
+   "label": "Create",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.7"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:destroy",
+   "label": "Destroy",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.8"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:detain",
+   "label": "Detain",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.35"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:discard",
+   "label": "Discard",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.9"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:discover",
+   "label": "Discover",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.57"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:double",
+   "label": "Double",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.10"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:draft-from-a-spellbook",
+   "label": "Draft from a spellbook",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:earthbend",
+   "label": "Earthbend",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.66"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:empower-jace",
+   "label": "Empower Jace",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.71"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:endure",
+   "label": "Endure",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.63"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:exchange",
+   "label": "Exchange",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.12"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:exert",
+   "label": "Exert",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.43"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:exile",
+   "label": "Exile",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.13"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:explore",
+   "label": "Explore",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.40"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "reveal_top_card"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "land to hand, else +1/+1 counter"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:face-a-dilemma",
+   "label": "Face a dilemma",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:face-a-villainous-choice",
+   "label": "Face a Villainous Choice",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.55"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:fateseal",
+   "label": "Fateseal",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.29"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:fight",
+   "label": "Fight",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.14"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "damage_dealt"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "each creature deals damage equal to its power to the other"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:food",
+   "label": "Food",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "111.10"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [
+    "food"
+   ],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "token"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "Food token: sacrifice for life gain"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:forage",
+   "label": "Forage",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.61"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:goad",
+   "label": "Goad",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.15"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:harness",
+   "label": "Harness",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.64"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:heal",
+   "label": "Heal",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.69"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:heist",
+   "label": "Heist",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:incorporate",
+   "label": "Incorporate",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:incubate",
+   "label": "Incubate",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.53"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:investigate",
+   "label": "Investigate",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.36"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "create_token"
+   ],
+   "required_resources": [],
+   "produced_resources": [
+    "clue"
+   ],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:learn",
+   "label": "Learn",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.48"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:manifest",
+   "label": "Manifest",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.40"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:manifest-dread",
+   "label": "Manifest Dread",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.62"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:meld",
+   "label": "Meld",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.42"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:mill",
+   "label": "Mill",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.17"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "card_to_graveyard"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "put top cards of library into graveyard"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:monstrosity",
+   "label": "Monstrosity",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.37"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:open-an-attraction",
+   "label": "Open an Attraction",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.51"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:planeswalk",
+   "label": "Planeswalk",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.31"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:play",
+   "label": "Play",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.18"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:plot",
+   "label": "Plot",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:populate",
+   "label": "Populate",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.36"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:prepared",
+   "label": "Prepared",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:proliferate",
+   "label": "Proliferate",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.34"
+   ],
+   "consumed_events": [
+    "counter_present"
+   ],
+   "produced_events": [],
+   "required_resources": [
+    "counter"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "add one counter of each kind already there"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:recruit",
+   "label": "Recruit",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.70"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:regenerate",
+   "label": "Regenerate",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.19"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "regeneration_shield"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [
+    "activated"
+   ],
+   "card_types": [
+    "permanent"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "replace destruction with tap and removal"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:reveal",
+   "label": "Reveal",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.20"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:role-token",
+   "label": "Role token",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:roll-to-visit-your-attractions",
+   "label": "Roll to Visit Your Attractions",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.52"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:sacrifice",
+   "label": "Sacrifice",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "701.21"
+   ],
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "permanent moves to graveyard from battlefield"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:scry",
+   "label": "Scry",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.22"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:search",
+   "label": "Search",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.23"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:seek",
+   "label": "Seek",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:set-in-motion",
+   "label": "Set in Motion",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.32"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:shuffle",
+   "label": "Shuffle",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.24"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:support",
+   "label": "Support",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.41"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:surveil",
+   "label": "Surveil",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.25"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:suspect",
+   "label": "Suspect",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.60"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:tap",
+   "label": "Tap",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:tap-and-untap",
+   "label": "Tap and Untap",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.26"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:the-ring-tempts-you",
+   "label": "The Ring Tempts You",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.54"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:time-travel",
+   "label": "Time Travel",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.56"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:transform",
+   "label": "Transform",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.27"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:treasure",
+   "label": "Treasure",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "111.10"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [
+    "treasure"
+   ],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "token"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "Treasure token: sacrifice for one mana of any colour"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "keyword-action:triple",
+   "label": "Triple",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.11"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:untap",
+   "label": "Untap",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [],
+   "evidence": "catalog-only",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:venture-into-the-dungeon",
+   "label": "Venture into the Dungeon",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.49"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:vote",
+   "label": "Vote",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.38"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "keyword-action:waterbend",
+   "label": "Waterbend",
+   "kind": "keyword-action",
+   "status": "unspecified",
+   "rule_refs": [
+    "701.67"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:abilities",
+   "label": "Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "113"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:activating-activated-abilities",
+   "label": "Activating Activated Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "602"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:adventurer-cards",
+   "label": "Adventurer Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "716"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:alternating-teams-variant",
+   "label": "Alternating Teams Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "811"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:ante",
+   "label": "Ante",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "407"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:archenemy",
+   "label": "Archenemy",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "904"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:artifacts",
+   "label": "Artifacts",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "301"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:attack-left-and-attack-right-options",
+   "label": "Attack Left and Attack Right Options",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "803"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:attack-multiple-players-option",
+   "label": "Attack Multiple Players Option",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "802"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:attraction-cards",
+   "label": "Attraction Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "718"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:battlefield",
+   "label": "Battlefield",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "403"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:battles",
+   "label": "Battles",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "310"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:beginning-of-combat-step",
+   "label": "Beginning of Combat Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "507"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:beginning-phase",
+   "label": "Beginning Phase",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "501"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:cards",
+   "label": "Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "108"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:case-cards",
+   "label": "Case Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "720"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:casting-spells",
+   "label": "Casting Spells",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "601"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:class-cards",
+   "label": "Class Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "717"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:cleanup-step",
+   "label": "Cleanup Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "514"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:color-indicator",
+   "label": "Color Indicator",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "204"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:colors",
+   "label": "Colors",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "105"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:combat-damage-step",
+   "label": "Combat Damage Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "510"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:combat-phase",
+   "label": "Combat Phase",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "506"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:command",
+   "label": "Command",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "408"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:commander",
+   "label": "Commander",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "903"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:conspiracies",
+   "label": "Conspiracies",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "315"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:conspiracy-draft",
+   "label": "Conspiracy Draft",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "905"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:continuous-effects",
+   "label": "Continuous Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "611"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:controlling-another-player",
+   "label": "Controlling Another Player",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "724"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:copying-objects",
+   "label": "Copying objects",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "707.10"
+   ],
+   "consumed_events": [
+    "trigger_or_spell"
+   ],
+   "produced_events": [
+    "copy_ability",
+    "copy_spell"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "a copy of a spell is not cast (707.10); a copy of an ability is not activated"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "strategic_note": "Copy of a triggered ability multiplies the trigger; copy of a spell does not count as a cast."
+  },
+  {
+   "id": "rules-section:costs",
+   "label": "Costs",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "118"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:counters",
+   "label": "Counters",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "122"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [
+    "counter"
+   ],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "counters are placed, removed, and proliferated"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "rules-section:creatures",
+   "label": "Creatures",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "302"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:damage",
+   "label": "Damage",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "120"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:day-and-night",
+   "label": "Day and Night",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "732"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:declare-attackers-step",
+   "label": "Declare Attackers Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "508"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:declare-blockers-step",
+   "label": "Declare Blockers Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "509"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:defense",
+   "label": "Defense",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "210"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:deploy-creatures-option",
+   "label": "Deploy Creatures Option",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "804"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:double-faced-cards",
+   "label": "Double-Faced Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "712"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:draw-step",
+   "label": "Draw Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "504"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:drawing-a-card",
+   "label": "Drawing a Card",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "121"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:dungeons",
+   "label": "Dungeons",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "309"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:effects",
+   "label": "Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "609"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:emblems",
+   "label": "Emblems",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "114"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:emperor-variant",
+   "label": "Emperor Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "809"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:enchantments",
+   "label": "Enchantments",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "303"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:end-of-combat-step",
+   "label": "End of Combat Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "511"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:end-step",
+   "label": "End Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "513"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:ending-phase",
+   "label": "Ending Phase",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "512"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:ending-the-game",
+   "label": "Ending the Game",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "104"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:ending-turns-and-phases",
+   "label": "Ending Turns and Phases",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "725"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:exile",
+   "label": "Exile",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "406"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:expansion-symbol",
+   "label": "Expansion Symbol",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "206"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:face-down-spells-and-permanents",
+   "label": "Face-Down Spells and Permanents",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "708"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:flip-cards",
+   "label": "Flip Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "710"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:flipping-a-coin",
+   "label": "Flipping a Coin",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "705"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:free-for-all-variant",
+   "label": "Free-for-All Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "806"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:general",
+   "label": "General",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:grand-melee-variant",
+   "label": "Grand Melee Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "807"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:graveyard",
+   "label": "Graveyard",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "404"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:hand",
+   "label": "Hand",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "402"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:hand-modifier",
+   "label": "Hand Modifier",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "211"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:handling-illegal-actions",
+   "label": "Handling Illegal Actions",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "734"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:handling-static-abilities",
+   "label": "Handling Static Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "604"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:handling-triggered-abilities",
+   "label": "Handling Triggered Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "603"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:illustration",
+   "label": "Illustration",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "203"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:information-below-the-text-box",
+   "label": "Information Below the Text Box",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "213"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:instants",
+   "label": "Instants",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "304"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:interaction-of-continuous-effects",
+   "label": "Interaction of Continuous Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "613"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:interaction-of-replacement-and-or-prevention-effects",
+   "label": "Interaction of Replacement and/or Prevention Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "616"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:keyword-abilities",
+   "label": "Keyword Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "702"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:keyword-actions",
+   "label": "Keyword Actions",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "701"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:kindreds",
+   "label": "Kindreds",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "308"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:lands",
+   "label": "Lands",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "305"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:leveler-cards",
+   "label": "Leveler Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "711"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:library",
+   "label": "Library",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "401"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:life",
+   "label": "Life",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "119"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:life-modifier",
+   "label": "Life Modifier",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "212"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:limited-range-of-influence-option",
+   "label": "Limited Range of Influence Option",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "801"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:linked-abilities",
+   "label": "Linked Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "607"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:loyalty",
+   "label": "Loyalty",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "209"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:loyalty-abilities",
+   "label": "Loyalty Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "606"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:main-phase",
+   "label": "Main Phase",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "505"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:mana",
+   "label": "Mana",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "106"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:mana-abilities",
+   "label": "Mana Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "605"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:mana-cost-and-color",
+   "label": "Mana Cost and Color",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "202"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:meld-cards",
+   "label": "Meld Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "713"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:merging-with-permanents",
+   "label": "Merging with Permanents",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "731"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:name",
+   "label": "Name",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "201"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:numbers-and-symbols",
+   "label": "Numbers and Symbols",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "107"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:objects",
+   "label": "Objects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "109"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:omen-cards",
+   "label": "Omen Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "721"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:one-shot-effects",
+   "label": "One-Shot Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "610"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:permanents",
+   "label": "Permanents",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "110"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:phenomena",
+   "label": "Phenomena",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "312"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:planechase",
+   "label": "Planechase",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "901"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:planes",
+   "label": "Planes",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "311"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:planeswalkers",
+   "label": "Planeswalkers",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "306"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:players",
+   "label": "Players",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "102"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:power-toughness",
+   "label": "Power/Toughness",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "208"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:preparation-cards",
+   "label": "Preparation Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "723"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:prevention-effects",
+   "label": "Prevention Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "615"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:prototype-cards",
+   "label": "Prototype Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "719"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:rad-counters",
+   "label": "Rad Counters",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "729"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:replacement-effects",
+   "label": "Replacement Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "614"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:resolving-spells-and-abilities",
+   "label": "Resolving Spells and Abilities",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "608"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:restarting-the-game",
+   "label": "Restarting the Game",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "728"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:rolling-a-die",
+   "label": "Rolling a die",
+   "kind": "formal-rule",
+   "status": "defined",
+   "rule_refs": [
+    "706.1"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "die_roll"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "result is the rolled value"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "rules-section:saga-cards",
+   "label": "Saga Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "715"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:schemes",
+   "label": "Schemes",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "314"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:shared-team-turns-option",
+   "label": "Shared Team Turns Option",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "805"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:sorceries",
+   "label": "Sorceries",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "307"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:special-actions",
+   "label": "Special Actions",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "116"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:spells",
+   "label": "Spells",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "112"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:split-cards",
+   "label": "Split Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "709"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:stack",
+   "label": "Stack",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "405"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:starting-the-game",
+   "label": "Starting the Game",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "103"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:state-based-actions",
+   "label": "State-Based Actions",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "704"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:station-cards",
+   "label": "Station Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "722"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:stickers",
+   "label": "Stickers",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "123"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:subgames",
+   "label": "Subgames",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "730"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:substitute-cards",
+   "label": "Substitute Cards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "714"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:taking-shortcuts",
+   "label": "Taking Shortcuts",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "733"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:targets",
+   "label": "Targets",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "115"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:team-vs-team-variant",
+   "label": "Team vs. Team Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "808"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:text-box",
+   "label": "Text Box",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "207"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:text-changing-effects",
+   "label": "Text-Changing Effects",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "612"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:the-initiative",
+   "label": "The Initiative",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "727"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:the-magic-golden-rules",
+   "label": "The Magic Golden Rules",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "101"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:the-monarch",
+   "label": "The Monarch",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "726"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:timing-and-priority",
+   "label": "Timing and Priority",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "117"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:tokens",
+   "label": "Tokens",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "111"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:turn-based-actions",
+   "label": "Turn-Based Actions",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "703"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:two-headed-giant-variant",
+   "label": "Two-Headed Giant Variant",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "810"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:type-line",
+   "label": "Type Line",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "205"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:untap-step",
+   "label": "Untap Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "502"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:upkeep-step",
+   "label": "Upkeep Step",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "503"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:vanguard",
+   "label": "Vanguard",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "902"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "rules-section:vanguards",
+   "label": "Vanguards",
+   "kind": "rules-section",
+   "status": "unspecified",
+   "rule_refs": [
+    "313"
+   ],
+   "evidence": "formal-rule",
+   "note": "No functional definition yet. No functional claims are made."
+  },
+  {
+   "id": "op:create_token",
+   "label": "Create token",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "111.1"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "create_token"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [
+    "token enters the battlefield"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:gain_life",
+   "label": "Gain life",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "119.3"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "gain_life"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:draw_card",
+   "label": "Draw a card",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "121.1"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:double_damage",
+   "label": "Double damage",
+   "kind": "strategic-inference",
+   "status": "defined",
+   "rule_refs": [],
+   "consumed_events": [
+    "damage_dealt"
+   ],
+   "produced_events": [
+    "damage_dealt_modified"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "the damage event is doubled"
+   ],
+   "evidence": "catalog-only",
+   "verification": "unverified"
+  },
+  {
+   "id": "op:copy_triggered_ability",
+   "label": "Copy a triggered ability",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "707.10"
+   ],
+   "consumed_events": [
+    "trigger"
+   ],
+   "produced_events": [
+    "copy_ability"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "one extra trigger with the same source"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:cast_from_origin",
+   "label": "Cast from a non-hand origin",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "601.2"
+   ],
+   "consumed_events": [
+    "cast_spell_origin"
+   ],
+   "produced_events": [
+    "cast_spell"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [
+    "exile",
+    "graveyard",
+    "library"
+   ],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:enter_battlefield",
+   "label": "Enter the battlefield",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "603.6a"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "enter_battlefield"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [
+    "any"
+   ],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:return_from_graveyard",
+   "label": "Return from graveyard to battlefield",
+   "kind": "common-operation",
+   "status": "defined",
+   "rule_refs": [
+    "400.7"
+   ],
+   "consumed_events": [],
+   "produced_events": [
+    "enter_battlefield"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [
+    "graveyard->battlefield"
+   ],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  },
+  {
+   "id": "op:toughness_as_damage",
+   "label": "Assign combat damage equal to toughness",
+   "kind": "strategic-inference",
+   "status": "defined",
+   "rule_refs": [
+    "510.1"
+   ],
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": [],
+   "state_changes": [
+    "damage amount uses toughness instead of power"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text"
+  }
+ ]
+}

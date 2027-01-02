@@ -109,3 +109,11 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 - Owned-collection runs are private scratch only and are not described here.
 - Status: registry and global classification implemented; functional matrices, general conflict detection and the preference overlay not built. Details in docs/UNIVERSAL-STRATEGY.md.
 - Intro video baseline preserved: docs/demo/ (narration script and README); the MP4 is kept outside git.
+
+## Checkpoint: functional relationship resolver (public summary, experimental)
+
+- tools/universal/functional.py defines 29 of 531 registry entries (5.46%) plus 9 common operations; the other entries are marked unspecified and make no functional claim. Written to data/universal/functional.v1.json.
+- tools/universal/resolver.py: event-pattern clause extraction and sparse typed relations (trigger_link, payoff_link, resource_conversion, amplification, prohibition), with conditions and unknown-dependence flags. A relation needs a matching event, not a shared word. 24 synthetic tests pass (test_resolver.py); strategy tests still pass (26).
+- tools/universal/benchmark.py runs the same resolver over six commanders (Quandrix, Bill the Pony, Mr. House, Wolverine, Lumra, Kwain) with synthetic negative controls (0 edges, passed). Event-relevant parser coverage is about 54% of cards; unknown-dependent edges are flagged.
+- Independent review: two challenger reviews rejected precision (50%, then indicative 58–74%). Fixes applied; resolver is NOT accepted as precision-grade.
+- Not done: Architect and Player assessments, comparison to the cascade engine, and the prioritised unsupported-mechanics file. Report: docs/UNIVERSAL-RESOLVER.md. Experimental outputs do not feed scoring, ranking, decks or collection writes.
