@@ -100,3 +100,12 @@ Subset noncombat engine, not a universal Magic simulator. Broad continuous layer
 - Existing lattice run over all 39,415 Oracle identities: 60.5% with a dimension, 54.8% of atoms explained, 0 engine-verified. Public report: docs/UNIVERSAL-LATTICE.md.
 - Not built: typed relationship matrices across the registry, the per-mechanic functional property schema, and incremental update caching. These are open.
 - Personal benchmark results (collection overlay, concept decks, the recommended list) are stored outside the repository and are not committed.
+
+## Checkpoint: commander-independent strategy engine (public summary)
+
+- tools/universal/strategy.py (typed grants, cast triggers, cascade and copy-amplified pathways, coverage heuristics, 99-card drafts) and test_strategy.py (26 synthetic-fixture tests, passing).
+- Two review rounds rejected earlier versions. Round 1: amplifier over-matching (activated and opponent copiers), Attractions in drafts (CR 718.2), a cascade draft whose suppliers could not cascade, wrong rule citations, and weak controls. Round 2 (same file): class cards wrongly excluded, source-restricted copiers counted, adventure and prepare layouts mis-costed, cascade rules applied to every grant. Fixed; negative tests added.
+- Universe run for Quandrix, the Proof: one rules-cited grant (cascade); 1,425 suppliers (mana value 3+), 11 payoffs, 6 amplifiers. Storm not discovered. Coverage is heuristic, not validated against play.
+- Owned-collection runs are private scratch only and are not described here.
+- Status: registry and global classification implemented; functional matrices, general conflict detection and the preference overlay not built. Details in docs/UNIVERSAL-STRATEGY.md.
+- Intro video baseline preserved: docs/demo/ (narration script and README); the MP4 is kept outside git.
