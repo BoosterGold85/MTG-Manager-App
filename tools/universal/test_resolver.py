@@ -180,6 +180,36 @@ class V2PrimitiveTests(unittest.TestCase):
         self.assertEqual(edges_of(e, 'trigger_link', 'k', 'w') + edges_of(e, 'payoff_link', 'k', 'w'), [])
 
 
+class CounterPolarityTests(unittest.TestCase):
+    def test_plus_counters_do_not_trigger_minus_counter_watchers(self):
+        plus = c('p', 'Plus Maker', 'Put a +1/+1 counter on this creature.', type_line='Creature — Bear')
+        minus = c('m', 'Minus Watcher', 'Whenever one or more -1/-1 counters are put on a creature, draw a card.', type_line='Artifact')
+        _, e = run([plus, minus])
+        self.assertEqual(edges_of(e, 'trigger_link', 'p', 'm') + edges_of(e, 'payoff_link', 'p', 'm'), [])
+
+    def test_plus_counters_trigger_unscoped_counter_watchers(self):
+        plus = c('p', 'Plus Maker', 'Put a +1/+1 counter on this creature.', type_line='Creature — Bear')
+        any_w = c('a', 'Any Watcher', 'Whenever one or more counters are put on a creature you control, draw a card.', type_line='Creature — Bear')
+        _, e = run([plus, any_w])
+        self.assertEqual(len(edges_of(e, 'trigger_link', 'p', 'a') + edges_of(e, 'payoff_link', 'p', 'a')), 1)
+
+
+class TypedProhibitionTests(unittest.TestCase):
+    def test_creature_prohibition_does_not_touch_noncreature_casters(self):
+        stop = c('s', 'Creature Stop', 'Players can\'t cast creature spells.', type_line='Enchantment')
+        creature_caster = c('k', 'Caster', 'Whenever you cast a creature spell, draw a card.', type_line='Creature — Elf')
+        instant_caster = c('i', 'Spell Watch', 'Whenever you cast an instant spell, draw a card.', type_line='Creature — Elf')
+        _, e = run([stop, creature_caster, instant_caster])
+        self.assertEqual(len(edges_of(e, 'prohibition', 's', 'k')), 1)
+        self.assertEqual(edges_of(e, 'prohibition', 's', 'i'), [])
+
+    def test_noncreature_prohibition_does_not_touch_creature_casters(self):
+        stop = c('s', 'Noncreature Stop', 'Players can\'t cast noncreature spells.', type_line='Enchantment')
+        creature_caster = c('k', 'Caster', 'Whenever you cast a creature spell, draw a card.', type_line='Creature — Elf')
+        _, e = run([stop, creature_caster])
+        self.assertEqual(edges_of(e, 'prohibition', 's', 'k'), [])
+
+
 class ChainAndGroupTests(unittest.TestCase):
     def test_two_step_chain_food_to_life(self):
         maker = c('m', 'Maker', 'When this enters, create a Food token.', type_line='Creature — Horse')

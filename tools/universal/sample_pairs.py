@@ -28,10 +28,10 @@ def pool_for(cards, cmd):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--oracle', required=True)
-    ap.add_argument('--split', required=True, choices=['dev', 'heldout'])
+    ap.add_argument('--split', required=True, choices=['dev', 'heldout', 'heldout2'])
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
-    seed = {'dev': 101, 'heldout': 202}[a.split]
+    seed = {'dev': 101, 'heldout': 202, 'heldout2': 303}[a.split]
     rnd = random.Random(seed)
     cards = B.load(a.oracle)
     by_name = {c['name']: c for c in cards}

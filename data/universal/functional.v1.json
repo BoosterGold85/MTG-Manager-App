@@ -1,9 +1,10 @@
 {
  "schema": "universal-functional-definitions/1",
  "registry_entries": 531,
- "defined": 195,
+ "defined": 186,
  "unspecified": 345,
- "defined_fraction_of_registry": 0.3672,
+ "common_operations_defined": 9,
+ "defined_fraction_of_registry": 0.3503,
  "entries": [
   {
    "id": "ability-word:actualize",

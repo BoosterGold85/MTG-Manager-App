@@ -139,12 +139,14 @@ def build(registry_path, out_path, cr_path=None):
     for op in OPERATIONS:
         if op['id'] not in {x['id'] for x in entries}:
             entries.append(op)
-    defined = sum(1 for x in entries if x['status'] == 'defined')
+    registry_ids = {e['id'] for e in reg['entries']}
+    defined = sum(1 for x in entries if x['status'] == 'defined' and x['id'] in registry_ids)
     out = {
         'schema': SCHEMA,
         'registry_entries': len(reg['entries']),
         'defined': defined,
-        'unspecified': len(entries) - defined,
+        'unspecified': len(reg['entries']) - defined,
+        'common_operations_defined': sum(1 for x in OPERATIONS if x['status'] == 'defined' and x['id'] not in registry_ids),
         'defined_fraction_of_registry': round(defined / len(reg['entries']), 4),
         'entries': entries,
     }

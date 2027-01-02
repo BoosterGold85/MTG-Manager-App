@@ -31,6 +31,12 @@ TYPE_WORDS = ('creature', 'instant', 'sorcery', 'artifact', 'enchantment', 'plan
 EVENT_WORDS = re.compile(r"(?i)\b(whenever|when|at the beginning|cast|casts|enters?|create|draw|gains?|loses?|sacrifice|destroy|exile|return|mill|deals?|damage|roll|copy|counter|discard|fights?|regenerate|put|search|reveal|surveil|scry|investigate|explore|proliferate|double|prevent|can'?t|cannot|attacks?|blocks?|becomes?|transform|dies|die|leaves?|sacrifices|pay|costs? less|costs? more)\b")
 
 
+def _counter_polarity(text):
+    """'+1/+1' or '-1/-1' when the text names a polarity; '' when it does not (matches either)."""
+    m = re.search(r'([+-]\d+/[+-]\d+) counters?', text)
+    return m.group(1) if m else ''
+
+
 def _scope(text):
     t = text.lower()
     if re.search(r'\b(this creature|this permanent|this artifact|this enchantment|this land|it)\b', t) and 'you control' not in t:
@@ -134,7 +140,8 @@ def extract(card):
             if re.search(r'\bloses? (?:\w+ )?life\b', cond):
                 cons.append('life_loss'); clauses.append(('trigger', 'life_loss', s)); matched = True
             if re.search(r'\bcounters? (?:is|are) put\b|\bput (?:a|one|\w+) .*counters? on\b', cond):
-                cons.append('counter_placed'); clauses.append(('trigger', 'counter_placed', s)); matched = True
+                pol = _counter_polarity(cond)
+                cons.append('counter_placed' + (f':{pol}' if pol else '')); clauses.append(('trigger', cons[-1], s)); matched = True
             if re.search(r'\bbecomes blocked\b', cond):
                 cons.append('become_blocked'); clauses.append(('trigger', 'become_blocked', s)); matched = True
             if re.search(r'\bdies\b|\bleaves\b', cond):
@@ -163,7 +170,9 @@ def extract(card):
             clauses.append(('grant', cons[-1], s)); matched = True
         if re.search(r"\bcan'?t cast\b|\bcannot cast\b", effect):
             if not re.search(r'\bopponents?\b', low):
-                prohib.append('cast_spell'); clauses.append(('static', 'prohibits:cast_spell', s)); matched = True
+                ptypes = _prohibited_types(low)
+                prohib.append('cast_spell:' + '/'.join(sorted(ptypes)))
+                clauses.append(('static', 'prohibits:cast_spell:' + '/'.join(sorted(ptypes)), s)); matched = True
             else:
                 clauses.append(('static', 'prohibits:cast_spell:opponent_scoped_not_modelled', s)); matched = True
         if re.search(r'\b(?:put|return) (?:a |an |one |\w+ )?(?:basic )?(?:land|lands|land cards?)[^.]*onto the battlefield\b|\byou may play (?:a |an )?land\b|\bplay (?:a |an )?land\b', effect):
@@ -173,7 +182,8 @@ def extract(card):
         if re.search(r'\bloses? \w+ life\b', effect):
             prod.append('life_loss'); clauses.append(('effect', 'produces:life_loss', s)); matched = True
         if re.search(r'\bput (?:a|an|one|two|\w+) [+-]\d+/[+-]\d+ counters?\b|\bput (?:a|an|one|two) \+1/\+1 counters?\b', effect) or re.search(r'enters with (?:x |\w+ )?[+-]\d+/[+-]\d+ counters?', effect):
-            prod.append('counter_placed'); clauses.append(('effect', 'produces:counter_placed', s)); matched = True
+            pol = _counter_polarity(effect)
+            prod.append('counter_placed' + (f':{pol}' if pol else '')); clauses.append(('effect', 'produces:counter_placed', s)); matched = True
         gk = re.search(r'\b(?:gains?|have|has) (haste|flying|trample|vigilance|deathtouch|lifelink|menace|reach|first strike|hexproof|indestructible)\b', effect)
         if gk:
             prod.append('grant:' + gk.group(1)); clauses.append(('grant', 'produces:grant:' + gk.group(1), s)); matched = True
@@ -222,6 +232,12 @@ def _matches(prod_key, cons_key):
 
 def _matches_core(prod_key, cons_key):
     if prod_key == cons_key:
+        return True, None
+    if prod_key.startswith('counter_placed') and cons_key.startswith('counter_placed'):
+        pp = prod_key.split(':', 1)[1] if ':' in prod_key else ''
+        cp = cons_key.split(':', 1)[1] if ':' in cons_key else ''
+        if pp and cp and pp != cp:
+            return False, None  # +1/+1 counters do not trigger on -1/-1 counters
         return True, None
     if prod_key.startswith('amplify:damage@'):
         scope = prod_key.split('@', 1)[1]
@@ -305,12 +321,28 @@ def resolve(profiles):
                 if src != dst:
                     edges['resource_conversion'].append(_edge(src, dst, 'resource_conversion', res, f'pays:{res}', profiles, None))
     # prohibition: a card forbids cast_spell, another consumes a cast trigger
+    cast_keys = sorted(x for x in by_cons if x.startswith('cast_spell:'))
     for src, p in profiles.items():
-        if p['prohibits']:
-            for dst in sorted({k for x in by_cons if x.startswith('cast_spell:') for k in by_cons[x]}):
-                if src != dst:
-                    edges['prohibition'].append(_edge(src, dst, 'prohibition', 'prohibits:cast_spell', 'cast_spell', profiles, None))
+        for pk in p['prohibits']:
+            ptypes = set(pk.split(':', 1)[1].split('/'))
+            for ck in cast_keys:
+                ctypes = set(ck.split(':', 1)[1].split('@')[0].split(':')[0].split('/'))
+                if not ('any' in ptypes or 'any' in ctypes or ptypes & ctypes):
+                    continue
+                for dst in by_cons[ck]:
+                    if dst != src:
+                        edges['prohibition'].append(_edge(src, dst, 'prohibition', pk, ck, profiles, None))
     return edges
+
+
+NONCREATURE = {'instant', 'sorcery', 'artifact', 'enchantment', 'planeswalker'}
+
+
+def _prohibited_types(low):
+    if 'noncreature' in low:
+        return set(NONCREATURE)
+    found = set(_types_in(low))
+    return found or {'any'}
 
 
 def _edge(src, dst, typ, pk, ck, profiles, cond):

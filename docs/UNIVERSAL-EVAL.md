@@ -42,7 +42,7 @@ Per type (proposed edges):
 
 - **90% high-confidence precision: not met on point estimate** (89.6%). The interval includes 90%, so this is not
   a demonstrated failure, but it is not a pass. Prohibition (69%) is the weakest type.
-- **25% functional registry coverage: met.** 195 of 531 registry entries are defined (36.7%) via 171 family rows.
+- **25% functional registry coverage: met.** 186 of 531 registry entries are defined (35.0%) via 171 family rows. (An earlier count of 195 included nine common operations that are not registry entries; corrected.)
   Depth varies: many rows share family-level primitives.
 - **Recall, strategic relevance and independent review of the final implementation: not done.**
 
