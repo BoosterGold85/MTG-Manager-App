@@ -117,3 +117,19 @@ commander's whole pool), data/universal/eval/heldout3-labels.v1.jsonl (473 label
   - coverage depth: 23 `static_characteristic` family rows carry no events, so coverage counting them as modelled is
     overstated. Without them, functional coverage is 30.7% (arithmetic checked: 186 of 531 counts all family rows).
 - Not yet fixed: prohibition over-match and counter-polarity first-match. They are roadmap items, not silently patched.
+
+## Held-out4 (seed 505): valid evaluation with type lines, frozen rubric
+
+Files: data/universal/eval/heldout4-pairs.v1.jsonl (473 pairs: 233 proposed, 240 unproposed drawn uniformly from each
+commander's pool) and data/universal/eval/heldout4-labels.v1.jsonl (473 blind labels). Labeler inputs carried both cards'
+type lines and oracle text, and no candidate field. Generated after the held-out3 correction (fe33255).
+
+- **Precision on proposed pairs: 92.7%** (191 yes, 15 no, 27 unclear; 95% Wilson 88.3-95.5%). Abstention 11.6%.
+- By type (proposed): trigger 97.3% (72/74), payoff 94.9% (75/79), resource conversion 100% (23/23),
+  amplification 85.7% (18/21), prohibition 33.3% (3/9; too few to estimate well).
+- **Recall estimate: about 50%** (range 35-65%). Miss rate among uniform unproposed pairs 4.2% (9 yes of 215 decided;
+  CI 2.2-7.8%), scaled to 69,642 unproposed pairs, against about 2,915 true positives (92.7% of 3,144 incident edges).
+  The interval is wide because the miss-rate sample is small.
+- Held-out3 (73.2%) was invalid because of missing type lines, so the held-out4 figure is the valid one. The gap
+  between them shows how much the missing input depressed labels.
+- Prohibition is the weak type. Its precision is low and its resolver defects are recorded above.
