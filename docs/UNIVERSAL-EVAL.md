@@ -98,3 +98,22 @@ commander's whole pool), data/universal/eval/heldout3-labels.v1.jsonl (473 label
   missed relations, CI 641-3,429), against an estimated 2,301 true positives (precision 73.2% of 3,144 incident edges).
   The estimate is wide because the sample is small and the Quandrix pool dominates. It is not a complete recall measurement.
 - Held-out2 (seed 303) and held-out3 (seed 404) are both separate from the consumed seed-202 set.
+
+## Correction and independent review (supersedes the held-out3 figures above)
+
+- **Held-out3 precision (73.2%) and recall estimate (about 61%) are withdrawn as valid results.** The labeler inputs
+  omitted card type lines, so cast-type questions were answered without the types. Labels for type-dependent
+  pairs (for example payoff pairs with instant or sorcery conditions) are unreliable.
+- held-out2 (seed 303) labeler inputs included the resolver's candidate relation type, which weakens blinding.
+  The 57.8% original result and the 72.7% sensitivity figure are both affected and remain unverified.
+- The held-out4 set (seed 505, 473 pairs) was drawn with type lines and oracle text only, and no candidate field.
+  Its results, if reported, are the only figures to cite for precision and recall.
+- Independent review (read-only) confirmed these defects:
+  - prohibition over-match: a self-restriction ("you can't cast this spell during ...") yields a global
+    `cast_spell:any` prohibition (reproduced on a synthetic card);
+  - counter polarity: the first matching counter in a sentence decides the polarity, so mixed placements can drop or
+    invert an edge (reported by the reviewer, not re-verified here); a signed watcher check is not tested for the
+    reverse case;
+  - coverage depth: 23 `static_characteristic` family rows carry no events, so coverage counting them as modelled is
+    overstated. Without them, functional coverage is 30.7% (arithmetic checked: 186 of 531 counts all family rows).
+- Not yet fixed: prohibition over-match and counter-polarity first-match. They are roadmap items, not silently patched.
