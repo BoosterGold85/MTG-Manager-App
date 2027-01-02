@@ -83,3 +83,18 @@ Status: experimental. Preserves and does not overwrite the 57.8% result below.
     generally (commit 8ca0b7e) with two regression tests; it is one of the labeled "no" cases.
 - Not changed: no label was modified to improve the reported precision. Rubric-conformant labels for the new
   held-out3 set (seed 404) are generated separately, with the recall part drawn uniformly over each commander's pool.
+
+## Held-out3 (seed 404, frozen rubric docs/UNIVERSAL-EVAL-RUBRIC.md, labelled blind after the rubric was frozen)
+
+Files: data/universal/eval/heldout3-pairs.v1.jsonl (473 pairs; 233 proposed, 240 unproposed drawn uniformly from each
+commander's whole pool), data/universal/eval/heldout3-labels.v1.jsonl (473 labels, four blind batches).
+
+- **Precision on proposed pairs: 73.2%** (134 yes, 49 no, 50 unclear; 95% Wilson 66.4-79.1%). Abstention 21.5%.
+- High-confidence subset (non-unknown-dependent): 75.2% (CI 66.2-82.5%).
+- By type (proposed): trigger 72.5% (50/69 decided), payoff 70.8% (46/65), resource conversion 100% (22/22),
+  amplification 78.9% (15/19), prohibition 12.5% (1/8; too few decided to estimate).
+- **Recall estimate: about 61%** (range 40-78%). Method: miss rate among uniformly drawn unproposed pairs 2.15%
+  (5 yes of 233 decided; 95% CI 0.9-4.9%), scaled to 69,642 unproposed pairs across the six commanders (about 1,494
+  missed relations, CI 641-3,429), against an estimated 2,301 true positives (precision 73.2% of 3,144 incident edges).
+  The estimate is wide because the sample is small and the Quandrix pool dominates. It is not a complete recall measurement.
+- Held-out2 (seed 303) and held-out3 (seed 404) are both separate from the consumed seed-202 set.

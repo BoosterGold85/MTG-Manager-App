@@ -1,0 +1,473 @@
+{"pair_id": "heldout3-0000", "label": "no", "reason": "No draw, life or cast event links: 'gains 1 life' vs 'Counter target noncreature spell' ETB token."}
+{"pair_id": "heldout3-0004", "label": "no", "reason": "Kwain's draw and life gain share no event with Packbeast's ETB 'tap up to two target creatures'."}
+{"pair_id": "heldout3-0008", "label": "yes", "reason": "Veilstone's 'Whenever you cast a spell' fires on casting Wolverine, a nonland spell (conv 1)."}
+{"pair_id": "heldout3-0012", "label": "unclear", "reason": "Bushi Tenderfoot // Kenzo oracle text is empty; cannot verify."}
+{"pair_id": "heldout3-0016", "label": "no", "reason": "Robot token is colorless, so 'Whenever another white creature you control enters' is not met."}
+{"pair_id": "heldout3-0020", "label": "no", "reason": "Centaur Glade's token ability shares no event with Wolverine's damage doubling or counters."}
+{"pair_id": "heldout3-0024", "label": "no", "reason": "Mr. House's 'Whenever you roll a 4 or higher' and Merriment's upkeep token creation share no event."}
+{"pair_id": "heldout3-0028", "label": "unclear", "reason": "'Whenever you cast a creature spell' needs Wolverine's creature type, which is not stated in text."}
+{"pair_id": "heldout3-0032", "label": "unclear", "reason": "Traxos needs an artifact or creature spell cast; Bill the Pony's type is not stated."}
+{"pair_id": "heldout3-0036", "label": "yes", "reason": "'Copy target activated or triggered ability you control' can copy Quandrix's cascade trigger (conv 5)."}
+{"pair_id": "heldout3-0040", "label": "no", "reason": "Wolverine's self-source damage doubling and Lifestream's Blessing draw/life share no event."}
+{"pair_id": "heldout3-0044", "label": "unclear", "reason": "Prohibition depends on the printing set of Quandrix, which is not in the texts."}
+{"pair_id": "heldout3-0048", "label": "no", "reason": "Cascade is granted only to instant/sorcery cast from hand; Aerial Caravan exiles and plays, no cast trigger."}
+{"pair_id": "heldout3-0052", "label": "no", "reason": "Ember Shot's damage and draw are not linked to Wolverine's self-source doubling."}
+{"pair_id": "heldout3-0056", "label": "unclear", "reason": "Treasure Map // Treasure Cove oracle text is empty; cannot verify."}
+{"pair_id": "heldout3-0060", "label": "yes", "reason": "Veilstone's 'Whenever you cast a spell' fires on casting Quandrix, a spell (conv 1)."}
+{"pair_id": "heldout3-0064", "label": "unclear", "reason": "Ratchet, Field Medic // Ratchet, Rescue Racer oracle text is empty; cannot verify."}
+{"pair_id": "heldout3-0068", "label": "unclear", "reason": "Peregrine copies only from a legendary source; Lumra's legendary status is not stated."}
+{"pair_id": "heldout3-0072", "label": "no", "reason": "Conduit's 'cast' wording is a shared word; no cast-trigger or resource link to Quandrix."}
+{"pair_id": "heldout3-0076", "label": "no", "reason": "Heron-Blessed Geist's graveyard token ability shares no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0080", "label": "yes", "reason": "Spiked Pit Trap's 'roll a d20' is a roll matching Mr. House's 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0084", "label": "no", "reason": "Piranha Fly's flying and enters-tapped share no trigger, payoff or resource with Quandrix."}
+{"pair_id": "heldout3-0088", "label": "unclear", "reason": "Monument's 'Whenever you cast a creature spell' needs Wolverine's creature type, not stated."}
+{"pair_id": "heldout3-0092", "label": "yes", "reason": "Leader's Talent Level 3 'Whenever you cast a spell' fires on casting Bill the Pony (conv 1)."}
+{"pair_id": "heldout3-0096", "label": "yes", "reason": "Kwain's controller 'gains 1 life' when drawing; Nykthos Paragon: 'Whenever you gain life'."}
+{"pair_id": "heldout3-0100", "label": "unclear", "reason": "Quandrix's cascade applies only to instant/sorcery; Cosmium Confluence's card type is not stated."}
+{"pair_id": "heldout3-0104", "label": "yes", "reason": "Quandrix is a creature (Flying, trample); Monument: 'Whenever you cast a creature spell' fires on it."}
+{"pair_id": "heldout3-0108", "label": "no", "reason": "Coiling Rebirth's reanimation and token copy share no event with Mr. House's roll trigger."}
+{"pair_id": "heldout3-0112", "label": "no", "reason": "Teremko Griffin's banding shares no trigger, payoff or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0116", "label": "no", "reason": "News Helicopter's ETB token creation shares no event with Lumra's mill or land return."}
+{"pair_id": "heldout3-0120", "label": "yes", "reason": "'Whenever you cast an artifact or creature spell, untap Traxos'; Lumra is a creature (Reach, vigilance, P/T)."}
+{"pair_id": "heldout3-0124", "label": "unclear", "reason": "Skittering Horror's 'When you cast a creature spell' needs Mr. House's creature type, not stated."}
+{"pair_id": "heldout3-0128", "label": "yes", "reason": "Vengevine: 'Whenever you cast a spell, if it's the second creature spell'; Lumra's creature cast can be that spell."}
+{"pair_id": "heldout3-0132", "label": "unclear", "reason": "Echo copies only from a creature source; Quandrix's cascade source is a spell, so text does not settle it."}
+{"pair_id": "heldout3-0136", "label": "no", "reason": "Roil Cartographer's landfall and energy share no event or resource with Kwain's draw."}
+{"pair_id": "heldout3-0140", "label": "no", "reason": "Hellfire Mongrel's upkeep damage shares no event with Mr. House's rolls or tokens."}
+{"pair_id": "heldout3-0144", "label": "yes", "reason": "Bill's 'create two Food tokens' feeds Apothecary White's 'Tap X untapped Foods you control' cost (conv 4)."}
+{"pair_id": "heldout3-0148", "label": "yes", "reason": "Strionic Resonator's 'Copy target triggered ability you control' can copy Mr. House's 'Whenever you roll' trigger (conv 5)."}
+{"pair_id": "heldout3-0152", "label": "no", "reason": "Howling Golem's attack/block draw shares no event with Bill the Pony's Food or sacrifice."}
+{"pair_id": "heldout3-0156", "label": "unclear", "reason": "Quest counter trigger needs Mr. House's creature-spell cast; its card type is not stated."}
+{"pair_id": "heldout3-0160", "label": "no", "reason": "Amphin Pathmage's unblockable ability shares no event or resource with Quandrix."}
+{"pair_id": "heldout3-0164", "label": "no", "reason": "Martial Impetus's goad and attack bonus share no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0168", "label": "yes", "reason": "Veilstone's 'Whenever you cast a spell' fires on casting Bill the Pony, a spell (conv 1)."}
+{"pair_id": "heldout3-0172", "label": "yes", "reason": "Pick-a-Beeble's 'Roll a six-sided die' is a roll matching Mr. House's 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0176", "label": "yes", "reason": "Mr. House's Treasure on roll 6 or higher feeds Gilded Assault Cart's 'Sacrifice two Treasures' cost (conv 4)."}
+{"pair_id": "heldout3-0180", "label": "no", "reason": "Black Panther's damage redirection and power-up share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0184", "label": "unclear", "reason": "Quandrix's cascade applies only to instant/sorcery; Theft of Dreams' card type is not stated."}
+{"pair_id": "heldout3-0188", "label": "no", "reason": "Wrecking Ball Arm's equip cost and base P/T share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0192", "label": "unclear", "reason": "Quandrix's cascade applies only to instant/sorcery; Swirling Torrent's card type is not stated."}
+{"pair_id": "heldout3-0196", "label": "yes", "reason": "Zendikar Resurgent: 'Whenever you cast a creature spell, draw a card'; Lumra is a creature (Reach, vigilance, P/T)."}
+{"pair_id": "heldout3-0200", "label": "no", "reason": "Thunderhead Gunner's discard-to-draw shares no event with Mr. House's rolls or tokens."}
+{"pair_id": "heldout3-0204", "label": "yes", "reason": "Kwain: 'Each player may draw a card'; Psychic Corrosion: 'Whenever you draw a card'."}
+{"pair_id": "heldout3-0208", "label": "no", "reason": "Judge Unworthy's scry and damage share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0212", "label": "no", "reason": "Jaded Analyst's 'draw your second card' shares no draw event with Quandrix's cascade."}
+{"pair_id": "heldout3-0216", "label": "unclear", "reason": "Tablet of the Guilds' colour trigger needs Wolverine's colours, which are not stated in text."}
+{"pair_id": "heldout3-0220", "label": "yes", "reason": "Arixmethes: 'Whenever you cast a spell, you may remove a slumber counter'; Quandrix is a spell (conv 1)."}
+{"pair_id": "heldout3-0224", "label": "no", "reason": "Leonardo's Sneak and +1/+0 share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0228", "label": "yes", "reason": "Peter Parker's Camera copies any triggered ability you control, including Lumra's 'When Lumra enters' (conv 5)."}
+{"pair_id": "heldout3-0232", "label": "unclear", "reason": "Lifecrafter's Bestiary 'Whenever you cast a creature spell' needs Wolverine's creature type, not stated."}
+{"pair_id": "heldout3-0236", "label": "yes", "reason": "Quandrix creature cast (Flying, trample) triggers Equilibrium's 'Whenever you cast a creature spell'."}
+{"pair_id": "heldout3-0240", "label": "yes", "reason": "Kwain: 'Each player may draw a card'; Tolarian Kraken: 'Whenever you draw a card'."}
+{"pair_id": "heldout3-0244", "label": "no", "reason": "Together as One's converge damage and draw do not involve Wolverine's self-source damage doubling."}
+{"pair_id": "heldout3-0248", "label": "no", "reason": "Leatherhead's combat-damage trigger shares no event with Lumra's mill or land return."}
+{"pair_id": "heldout3-0252", "label": "yes", "reason": "Pristine Angel: 'Whenever you cast a spell, you may untap this creature'; Mr. House is a spell cast (conv 1)."}
+{"pair_id": "heldout3-0256", "label": "yes", "reason": "Aetherflux Conduit: 'Whenever you cast a spell, you get energy'; Bill the Pony is a spell cast (conv 1)."}
+{"pair_id": "heldout3-0260", "label": "no", "reason": "Ion Storm's counter-removal cost shares no counter or resource with Mr. House's abilities."}
+{"pair_id": "heldout3-0264", "label": "no", "reason": "Kwain's draw and life gain cast no spell, so Traxos's 'cast an artifact or creature spell' is not met."}
+{"pair_id": "heldout3-0268", "label": "yes", "reason": "Kwain: 'gains 1 life'; Dawn of Hope: 'Whenever you gain life, you may pay {2}. If you do, draw a card.'"}
+{"pair_id": "heldout3-0272", "label": "no", "reason": "Tempting Wurm's ETB shares no event or resource with Wolverine's abilities."}
+{"pair_id": "heldout3-0276", "label": "unclear", "reason": "Flickering Hound's 'Whenever you cast a creature spell' needs Bill the Pony's creature type, not stated."}
+{"pair_id": "heldout3-0280", "label": "no", "reason": "Estrid's Invocation enchantment copy shares no event or resource with Quandrix."}
+{"pair_id": "heldout3-0284", "label": "no", "reason": "Tormod's Cryptkeeper exiling a graveyard shares no trigger or resource with Lumra's mill."}
+{"pair_id": "heldout3-0288", "label": "unclear", "reason": "Zenith Chronicler's 'first multicolored spell' needs Wolverine's colours, which are not stated."}
+{"pair_id": "heldout3-0292", "label": "no", "reason": "Healing Salve's life gain and prevention share no event with Bill the Pony's Food."}
+{"pair_id": "heldout3-0296", "label": "no", "reason": "Balthier and Fran's vehicle buffs and extra combat share no event with Wolverine."}
+{"pair_id": "heldout3-0300", "label": "no", "reason": "Relief Captain's support counters share no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0304", "label": "no", "reason": "Rune of Protection's damage prevention and cycling share no event with Kwain."}
+{"pair_id": "heldout3-0308", "label": "yes", "reason": "Mr. House's Treasure on roll 6 or higher feeds Olivia's 'Sacrifice two Treasures' cost (conv 4)."}
+{"pair_id": "heldout3-0312", "label": "no", "reason": "Cid's Artificer buff and cycling share no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0316", "label": "yes", "reason": "Lumra is a creature (Reach, vigilance, P/T); Kefnet's Monument: 'Whenever you cast a creature spell'."}
+{"pair_id": "heldout3-0320", "label": "unclear", "reason": "Quandrix's cascade applies only to instant/sorcery; Sylvan Scrying's card type is not stated."}
+{"pair_id": "heldout3-0324", "label": "no", "reason": "Blessed Defiance's lifelink and death token share no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0328", "label": "yes", "reason": "Bill's Food tokens are artifacts ('They're artifacts'); Mycosynth Golem's affinity counts artifacts you control."}
+{"pair_id": "heldout3-0332", "label": "yes", "reason": "Sword of Hours' 'roll a d12' matches Mr. House's 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0336", "label": "no", "reason": "Kwain creates no artifacts, so Mycosynth Golem's artifact affinity is not affected."}
+{"pair_id": "heldout3-0340", "label": "unclear", "reason": "Abstruse Archaic copies only from a colorless source; Lumra's colour is not stated in text."}
+{"pair_id": "heldout3-0344", "label": "unclear", "reason": "Flurry needs a second spell each turn, and Wolverine's card type is not stated."}
+{"pair_id": "heldout3-0348", "label": "no", "reason": "Echoverse Fulcrum's ETB loot and destroy-all share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0352", "label": "no", "reason": "Forgotten Monument's Cave mana ability shares no event or resource with Quandrix."}
+{"pair_id": "heldout3-0356", "label": "yes", "reason": "Mr. House's Robot creature token enters; Anointer Priest: 'Whenever a creature token you control enters, you gain 1 life'."}
+{"pair_id": "heldout3-0360", "label": "no", "reason": "Q Continuum triggers only when it 'enters untapped'; Lumra returns lands tapped."}
+{"pair_id": "heldout3-0364", "label": "unclear", "reason": "Quandrix's cascade applies only to instant/sorcery; Search for Tomorrow's card type is not stated."}
+{"pair_id": "heldout3-0368", "label": "no", "reason": "Treetop Defense's reach grant shares no event or resource with Wolverine."}
+{"pair_id": "heldout3-0372", "label": "yes", "reason": "Kwain's 'gains 1 life' matches Attended Healer's 'Whenever you gain life for the first time each turn'."}
+{"pair_id": "heldout3-0376", "label": "yes", "reason": "Kwain: 'Each player may draw a card'; Clinquant Skymage: 'Whenever you draw a card, put a +1/+1 counter'."}
+{"pair_id": "heldout3-0380", "label": "no", "reason": "Cauldron of Souls' persist grant shares no event with Mr. House's rolls or tokens."}
+{"pair_id": "heldout3-0384", "label": "no", "reason": "Torch Gauntlet's equip +2/+0 shares no event or resource with Lumra."}
+{"pair_id": "heldout3-0388", "label": "yes", "reason": "Song of the Worldsoul: 'Whenever you cast a spell, populate'; Bill the Pony is a spell cast (conv 1)."}
+{"pair_id": "heldout3-0392", "label": "no", "reason": "Secret Identity's type-changing modes share no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0396", "label": "no", "reason": "Pulse of the Forge's damage and return share no event with Wolverine's self-source doubling."}
+{"pair_id": "heldout3-0400", "label": "yes", "reason": "City Pigeon's 'create a Food token' feeds Bill the Pony's 'Sacrifice a Food' cost (conv 4)."}
+{"pair_id": "heldout3-0404", "label": "yes", "reason": "Mr. House's Robot token enters; Airbender Ascension: 'Whenever a creature you control enters, put a quest counter'."}
+{"pair_id": "heldout3-0408", "label": "no", "reason": "Dazzling Reflection's life gain and prevention share no event with Bill the Pony's Food."}
+{"pair_id": "heldout3-0412", "label": "no", "reason": "Courier's Capsule draw-two sacrifice shares no event or resource with Quandrix."}
+{"pair_id": "heldout3-0416", "label": "no", "reason": "Finch Formation's offspring and flying share no trigger or resource with Kwain."}
+{"pair_id": "heldout3-0420", "label": "no", "reason": "Soulless Jailer forbids noncreature casts from graveyard or exile; Quandrix is a creature cast from hand."}
+{"pair_id": "heldout3-0424", "label": "no", "reason": "Retrieval Agent's '+1/-1' pump shares no event or resource with Kwain."}
+{"pair_id": "heldout3-0428", "label": "no", "reason": "Smash to Smithereens' artifact destruction shares no event with Wolverine's abilities."}
+{"pair_id": "heldout3-0432", "label": "no", "reason": "Aven Flock's flying and pump share no event or resource with Bill the Pony's Food."}
+{"pair_id": "heldout3-0436", "label": "unclear", "reason": "Mana Maze's colour prohibition depends on Quandrix's colours, which are not stated in text."}
+{"pair_id": "heldout3-0440", "label": "no", "reason": "Aven Mindcensor's search replacement shares no event with Bill the Pony's Food."}
+{"pair_id": "heldout3-0444", "label": "no", "reason": "Nutrient Block is not a Food; Bill the Pony's sacrifice cost needs a Food token."}
+{"pair_id": "heldout3-0448", "label": "no", "reason": "Gemstone Caverns' mana ability shares no event or resource with Kwain."}
+{"pair_id": "heldout3-0452", "label": "no", "reason": "Oblivion Sower's 'When you cast this spell' triggers only on itself; Wolverine's cast does not trigger it."}
+{"pair_id": "heldout3-0456", "label": "no", "reason": "Two Wolverine copies share only the name; self-source doubling relates only to the card itself."}
+{"pair_id": "heldout3-0460", "label": "unclear", "reason": "Peregrine Dynamo copies only from a legendary source; Mr. House's legendary status is not stated."}
+{"pair_id": "heldout3-0464", "label": "no", "reason": "Basking Broodscale's counter trigger is for 'this creature' only; Wolverine's counters are on Wolverine."}
+{"pair_id": "heldout3-0468", "label": "no", "reason": "Kitesail Cleric's kicker tap shares no event with Kwain's draw or life gain."}
+{"pair_id": "heldout3-0472", "label": "no", "reason": "Discover casts from exile, not hand; Quandrix's cascade applies only to instant/sorcery cast from hand."}
+{"pair_id": "heldout3-0001", "label": "no", "reason": "'mana of any type can be spent' shares only the word mana; no roll or Treasure event."}
+{"pair_id": "heldout3-0005", "label": "yes", "reason": "'return those cards to the battlefield tapped' re-fires 'When Bill the Pony enters'."}
+{"pair_id": "heldout3-0009", "label": "no", "reason": "'Sacrifice this artifact' makes no token, roll or Treasure event for Mr. House."}
+{"pair_id": "heldout3-0013", "label": "no", "reason": "'Discard a card' only fills graveyard; Lumra's trigger is 'When Lumra enters', not discard."}
+{"pair_id": "heldout3-0017", "label": "no", "reason": "'Reach' is a shared keyword only."}
+{"pair_id": "heldout3-0021", "label": "no", "reason": "Staff's '-2/-0' ability has no cast, cascade or Quandrix relation."}
+{"pair_id": "heldout3-0025", "label": "yes", "reason": "'Whenever you cast a spell, return target permanent' triggers on Quandrix's own cast (CR 601.2)."}
+{"pair_id": "heldout3-0029", "label": "yes", "reason": "'create two Food tokens' when leaving battlefield feeds Bill's 'Sacrifice a Food' cost."}
+{"pair_id": "heldout3-0033", "label": "yes", "reason": "Kwain's 'each player may draw a card' gives opponents a draw: 'Whenever an opponent draws a card'."}
+{"pair_id": "heldout3-0037", "label": "no", "reason": "Treasure Trove has no cast trigger; Quandrix produces no draw or cast relation."}
+{"pair_id": "heldout3-0041", "label": "yes", "reason": "'each player who drew a card this way gains 1 life' satisfies 'Whenever you gain life'."}
+{"pair_id": "heldout3-0045", "label": "yes", "reason": "'Whenever you cast a spell, proliferate' triggers on Quandrix's own cast (CR 601.2)."}
+{"pair_id": "heldout3-0049", "label": "yes", "reason": "'Whenever you cast a spell' triggers on Lumra's cast (CR 601.2)."}
+{"pair_id": "heldout3-0053", "label": "yes", "reason": "'Whenever you cast a creature spell, you may draw a card' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0057", "label": "yes", "reason": "Robot token 'create a 3/3 colorless Robot artifact creature token' enters; Sai: 'Whenever a creature you control enters'."}
+{"pair_id": "heldout3-0061", "label": "yes", "reason": "'Whenever you cast a spell, creatures you control get +1/+0' triggers on Bill's cast (CR 601.2)."}
+{"pair_id": "heldout3-0065", "label": "yes", "reason": "'Whenever you cast a creature spell' triggers on Quandrix's own cast (CR 601.2)."}
+{"pair_id": "heldout3-0069", "label": "unclear", "reason": "'-6: Until end of turn, whenever you cast a spell, copy it' depends on loyalty and activation absent from text."}
+{"pair_id": "heldout3-0073", "label": "no", "reason": "'Double all damage Wolverine would deal' is self-source; Anax needs a nontoken creature dying."}
+{"pair_id": "heldout3-0077", "label": "yes", "reason": "'Whenever you cast a spell, equipped creature gets +2/+2' triggers on Bill's cast."}
+{"pair_id": "heldout3-0081", "label": "yes", "reason": "'Copy target triggered ability you control' can copy 'When Bill the Pony enters' (amplification)."}
+{"pair_id": "heldout3-0085", "label": "no", "reason": "Mentor triggers on noncreature spells; Mr. House has no cast or noncreature spell."}
+{"pair_id": "heldout3-0089", "label": "no", "reason": "'Sacrifice this creature: Destroy X target lands' has no event or resource tie to Mr. House."}
+{"pair_id": "heldout3-0093", "label": "no", "reason": "Aetherflux energy comes from casts; Wolverine has no cast or energy event."}
+{"pair_id": "heldout3-0097", "label": "no", "reason": "'Flash' and 'Protection from red' share no event with Bill's Food or ETB."}
+{"pair_id": "heldout3-0101", "label": "no", "reason": "'Double all damage Wolverine would deal' covers only Wolverine's damage, not Rain of Embers."}
+{"pair_id": "heldout3-0105", "label": "yes", "reason": "'create a Treasure token' feeds Magda's 'Sacrifice five Treasures' cost."}
+{"pair_id": "heldout3-0109", "label": "no", "reason": "Victor's ETB control effect has no roll, Treasure or token event linked to Mr. House."}
+{"pair_id": "heldout3-0113", "label": "no", "reason": "'Flying' and 'If you would lose the game' share no event with Mr. House."}
+{"pair_id": "heldout3-0117", "label": "yes", "reason": "Mr. House's 'create that token and a Treasure token' feeds Knave's 'Sacrifice three Treasures: Draw a card.'"}
+{"pair_id": "heldout3-0121", "label": "no", "reason": "Mining counters and 'Add one mana' share no event with Bill's Food sacrifice."}
+{"pair_id": "heldout3-0125", "label": "yes", "reason": "Saga 'Create a Food token' feeds Bill's 'Sacrifice a Food' cost."}
+{"pair_id": "heldout3-0129", "label": "no", "reason": "'counter up to one target spell' is a counterspell, not a listed relation class."}
+{"pair_id": "heldout3-0133", "label": "no", "reason": "Choking Restraints has no draw, life or cast event tied to Kwain."}
+{"pair_id": "heldout3-0137", "label": "no", "reason": "'Prevent the next 1 damage' shares no event with Mr. House."}
+{"pair_id": "heldout3-0141", "label": "unclear", "reason": "'Search your library for up to two Forest cards' has no card type; Quandrix cascade needs instant or sorcery."}
+{"pair_id": "heldout3-0145", "label": "no", "reason": "Smashing Spree's '+3/+3 and gains trample' has no roll, token or Treasure link."}
+{"pair_id": "heldout3-0149", "label": "no", "reason": "Veilstone Amulet needs 'Whenever you cast a spell'; Kwain only draws and gains life."}
+{"pair_id": "heldout3-0153", "label": "no", "reason": "Harrier Strix is a creature with no cast trigger; shared 'Flying' only."}
+{"pair_id": "heldout3-0157", "label": "no", "reason": "'Untap target permanent' shares no cast, draw or life event with Kwain."}
+{"pair_id": "heldout3-0161", "label": "yes", "reason": "'Whenever you cast a creature spell, target creature ... doesn't untap' triggers on Bill's cast."}
+{"pair_id": "heldout3-0165", "label": "no", "reason": "Havengul Skaab's attack trigger and Kwain's draw share no event."}
+{"pair_id": "heldout3-0169", "label": "no", "reason": "Bouncer's activated bounce needs no cast or cascade event from Quandrix."}
+{"pair_id": "heldout3-0173", "label": "yes", "reason": "'Whenever you cast a creature spell, that creature enters with X additional +1/+1 counters' applies to Lumra's cast."}
+{"pair_id": "heldout3-0177", "label": "no", "reason": "'Whenever equipped creature attacks' and Equip share no event with Quandrix."}
+{"pair_id": "heldout3-0181", "label": "no", "reason": "Sigardian Priest's tap ability has no cast, draw or Food link to Bill."}
+{"pair_id": "heldout3-0185", "label": "no", "reason": "Denizen triggers on 'another black creature'; Robot tokens are colorless."}
+{"pair_id": "heldout3-0189", "label": "yes", "reason": "'When you cast a spell, return this creature to its owner's hand' triggers on Quandrix's cast."}
+{"pair_id": "heldout3-0193", "label": "no", "reason": "'Whenever this creature attacks' shares no event with Quandrix."}
+{"pair_id": "heldout3-0197", "label": "yes", "reason": "'Whenever you cast a spell, equipped creature gets +2/+2' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0201", "label": "unclear", "reason": "Oracle text for b is empty, so no relation can be assessed."}
+{"pair_id": "heldout3-0205", "label": "no", "reason": "Judge counts creatures 'with a +1/+1 counter on it'; Lumra's ETB places no counters."}
+{"pair_id": "heldout3-0209", "label": "yes", "reason": "'Whenever you cast a spell, this creature gets +X/+X' triggers on Quandrix's cast."}
+{"pair_id": "heldout3-0213", "label": "no", "reason": "Basilisk's 'Whenever this creature deals damage' concerns Basilisk, not Wolverine's doubled damage."}
+{"pair_id": "heldout3-0217", "label": "yes", "reason": "'Whenever you cast a creature spell, put a +1/+1 counter on this creature' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0221", "label": "yes", "reason": "'Whenever you cast a spell, you get ... {E}' triggers on Lumra's cast (CR 601.2)."}
+{"pair_id": "heldout3-0225", "label": "no", "reason": "Summoner's Grimoire's attack trigger and Equip react to no Lumra event."}
+{"pair_id": "heldout3-0229", "label": "unclear", "reason": "All Suns' Dawn's card type is not stated; Quandrix cascade needs instant or sorcery."}
+{"pair_id": "heldout3-0233", "label": "no", "reason": "'Whenever you activate an ability of an Elemental' shares no event with Wolverine."}
+{"pair_id": "heldout3-0237", "label": "no", "reason": "'Enchant creature ... has flying' shares no event with Bill."}
+{"pair_id": "heldout3-0241", "label": "no", "reason": "'Players can't cast spells from graveyards or libraries' does not overlap Quandrix's cast from hand."}
+{"pair_id": "heldout3-0245", "label": "unclear", "reason": "'if {S} ... was spent to cast it' depends on snow mana spent, which the texts cannot establish."}
+{"pair_id": "heldout3-0249", "label": "unclear", "reason": "Enchantment Alteration's card type is not stated; cascade applies only to instants and sorceries."}
+{"pair_id": "heldout3-0253", "label": "no", "reason": "Rising Populace needs a creature death; Bill's Food sacrifice is not a creature death."}
+{"pair_id": "heldout3-0257", "label": "no", "reason": "'Trample' only; no relation."}
+{"pair_id": "heldout3-0261", "label": "yes", "reason": "'Whenever you cast a creature spell, you may discard a card' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0265", "label": "yes", "reason": "'Whenever you cast a spell, return up to one target nonland permanent' triggers on Quandrix's cast."}
+{"pair_id": "heldout3-0269", "label": "no", "reason": "'Creatures you control get +X/+X' has no roll, token or Treasure link."}
+{"pair_id": "heldout3-0273", "label": "unclear", "reason": "Archaic copies from a 'colorless source'; Mr. House's colour is not given in the text."}
+{"pair_id": "heldout3-0277", "label": "no", "reason": "Samut's draw needs a creature that entered this turn; Wolverine doubles only its own damage."}
+{"pair_id": "heldout3-0281", "label": "unclear", "reason": "Oracle text for b is empty, so no relation can be assessed."}
+{"pair_id": "heldout3-0285", "label": "no", "reason": "'put a +1/+1 counter on each of up to two target creatures' has no Bill event."}
+{"pair_id": "heldout3-0289", "label": "no", "reason": "Key to the City's untap trigger is not a Kwain event."}
+{"pair_id": "heldout3-0293", "label": "no", "reason": "Station counters use the tapped creature's power; Lumra produces no resource or listed event."}
+{"pair_id": "heldout3-0297", "label": "no", "reason": "'You can't cast noncreature spells' does not overlap Quandrix, a creature spell."}
+{"pair_id": "heldout3-0301", "label": "unclear", "reason": "Boreal Outrider's condition 'if {S} ... was spent' is game state not in the texts."}
+{"pair_id": "heldout3-0305", "label": "no", "reason": "'Look at the top three cards of your library' shares no event with Wolverine."}
+{"pair_id": "heldout3-0309", "label": "no", "reason": "Conduit's energy comes from casts; Kwain's life gain is not energy."}
+{"pair_id": "heldout3-0313", "label": "no", "reason": "'Distribute two +1/+1 counters' shares no event with Wolverine."}
+{"pair_id": "heldout3-0317", "label": "no", "reason": "Cave Tiger's block trigger concerns Cave Tiger; Lumra has no interaction."}
+{"pair_id": "heldout3-0321", "label": "no", "reason": "Lifetap reacts to Forest tapping; Quandrix produces no Forest or tap event."}
+{"pair_id": "heldout3-0325", "label": "no", "reason": "Broken Bond's land put onto the battlefield triggers nothing on Lumra."}
+{"pair_id": "heldout3-0329", "label": "unclear", "reason": "Oracle text for b is empty, so no relation can be assessed."}
+{"pair_id": "heldout3-0333", "label": "yes", "reason": "'Copy target activated or triggered ability you control' can copy 'When Bill the Pony enters'."}
+{"pair_id": "heldout3-0337", "label": "yes", "reason": "'Whenever you cast a creature spell' triggers on Bill's cast (CR 601.2)."}
+{"pair_id": "heldout3-0341", "label": "yes", "reason": "Mr. House's 'a Treasure token' feeds Face-Breaker's 'Sacrifice a Treasure' cost."}
+{"pair_id": "heldout3-0345", "label": "no", "reason": "'Landfall' triggers on a land entering; Quandrix has no land event."}
+{"pair_id": "heldout3-0349", "label": "yes", "reason": "'create a Food token' feeds Bill's 'Sacrifice a Food' cost."}
+{"pair_id": "heldout3-0353", "label": "yes", "reason": "'Whenever you cast a creature spell, put X +1/+1 counters' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0357", "label": "yes", "reason": "'Roll a d10' is a roll; Mr. House triggers 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0361", "label": "yes", "reason": "Robot token 'create a 3/3 colorless Robot artifact creature token' enters; Tainted Aether: 'Whenever a creature enters'."}
+{"pair_id": "heldout3-0365", "label": "no", "reason": "'Hexproof' shares no event with Wolverine's abilities."}
+{"pair_id": "heldout3-0369", "label": "no", "reason": "Gore Vassal's sacrifice and -1/-1 counter react to no Kwain event."}
+{"pair_id": "heldout3-0373", "label": "yes", "reason": "'Whenever you cast a spell, you gain 1 life for each spell' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0377", "label": "yes", "reason": "'Whenever you cast a creature spell, each opponent loses 1 life' triggers on Bill's cast."}
+{"pair_id": "heldout3-0381", "label": "yes", "reason": "'Copy target activated or triggered ability you control' can copy Mr. House's 'Whenever you roll' trigger."}
+{"pair_id": "heldout3-0385", "label": "unclear", "reason": "Mascot Exhibition's card type is not in the text; cascade applies only to instants and sorceries."}
+{"pair_id": "heldout3-0389", "label": "no", "reason": "T'Pol's ETB stun has no Kwain event."}
+{"pair_id": "heldout3-0393", "label": "yes", "reason": "'Whenever another creature you control enters, you gain 1 life' triggers on the Robot token."}
+{"pair_id": "heldout3-0397", "label": "no", "reason": "Synthoids' ETB surveil has no Lumra event."}
+{"pair_id": "heldout3-0401", "label": "yes", "reason": "'Copy target ... triggered ability you control' can copy Quandrix's 'When you cast this spell' cascade."}
+{"pair_id": "heldout3-0405", "label": "no", "reason": "Bloodstone Goblin reacts to kicked spells; Mr. House has no kicker or cast event."}
+{"pair_id": "heldout3-0409", "label": "no", "reason": "'Vigilance' only; no relation."}
+{"pair_id": "heldout3-0413", "label": "yes", "reason": "'Whenever you cast a creature spell, create a 1/1 white Warrior' triggers on Lumra's cast."}
+{"pair_id": "heldout3-0417", "label": "yes", "reason": "'Whenever enchanted creature becomes tapped, you draw a card' triggers on Kwain's {T} if Betrayal enchants Kwain."}
+{"pair_id": "heldout3-0421", "label": "no", "reason": "Parley and end-step untap react to no Quandrix event."}
+{"pair_id": "heldout3-0425", "label": "no", "reason": "'Menace' only; no relation."}
+{"pair_id": "heldout3-0429", "label": "no", "reason": "Biting Tether is not an instant or sorcery; no Quandrix cast link."}
+{"pair_id": "heldout3-0433", "label": "unclear", "reason": "Oracle text for b is empty, so no relation can be assessed."}
+{"pair_id": "heldout3-0437", "label": "no", "reason": "Wall of Junk's block-bounce shares no event with Wolverine."}
+{"pair_id": "heldout3-0441", "label": "unclear", "reason": "'Legendary creature spells you cast have convoke'; Bill's legendary status is not in the text."}
+{"pair_id": "heldout3-0445", "label": "no", "reason": "Dreamscape Artist's ability shares no event with Quandrix."}
+{"pair_id": "heldout3-0449", "label": "no", "reason": "Heroic triggers on spells that target Hero; Quandrix's cast targets nothing."}
+{"pair_id": "heldout3-0453", "label": "no", "reason": "Prophet of Distortion's draw ability has no Quandrix event."}
+{"pair_id": "heldout3-0457", "label": "no", "reason": "Bell Borca's exile and upkeep triggers share no event with Mr. House."}
+{"pair_id": "heldout3-0461", "label": "yes", "reason": "'Copy target triggered ability you control' can copy Quandrix's 'When you cast this spell' cascade."}
+{"pair_id": "heldout3-0465", "label": "no", "reason": "Dazzling Ramparts' tap ability needs no Kwain event."}
+{"pair_id": "heldout3-0469", "label": "no", "reason": "Mystic Archaeologist's draw shares only the word 'draw' with Kwain."}
+{"pair_id": "heldout3-0002", "label": "no", "reason": "Silvan Reveler landfall needs a land entering; Quandrix cascade needs instant/sorcery cast. No event match."}
+{"pair_id": "heldout3-0006", "label": "no", "reason": "Unstable Molecule Suit equip/+2/+2 has no event linked to Lumra's land-count or ETB mill."}
+{"pair_id": "heldout3-0010", "label": "yes", "reason": "Rhonas's Monument 'Whenever you cast a creature spell' fires on casting Lumra, a creature spell (CR 601.2, 603.2)."}
+{"pair_id": "heldout3-0014", "label": "no", "reason": "Kwain's draw is not an event Wreck Remover reacts to; its ETB/attack triggers are not draws."}
+{"pair_id": "heldout3-0018", "label": "unclear", "reason": "Borg Vessel's 'Whenever you cast a spell' sits under '7+' level bracket; station counter state not in texts."}
+{"pair_id": "heldout3-0022", "label": "no", "reason": "Cloudreader Sphinx ETB 'scry 2' relates to no Quandrix cast or cascade event."}
+{"pair_id": "heldout3-0026", "label": "yes", "reason": "Herald of Ilharg 'Whenever you cast a creature spell' fires on casting Wolverine, a creature spell (CR 603.2)."}
+{"pair_id": "heldout3-0030", "label": "yes", "reason": "Lithoform 'Copy target activated or triggered ability you control' can copy Lumra's 'When Lumra enters' mill trigger."}
+{"pair_id": "heldout3-0034", "label": "yes", "reason": "Leonin Battlemage 'Whenever you cast a spell' fires on casting Kwain, a creature spell (CR 601.2, 603.2)."}
+{"pair_id": "heldout3-0038", "label": "no", "reason": "Bestow Greatness pump has no trigger or resource link to Lumra's land-count or ETB mill."}
+{"pair_id": "heldout3-0042", "label": "no", "reason": "Twitching Doll nest counters and Spider tokens have no event or resource link to Wolverine's damage doubling."}
+{"pair_id": "heldout3-0046", "label": "yes", "reason": "Blasting Station 'Whenever a creature enters' fires on Mr. House's 'create a 3/3 colorless Robot artifact creature token'."}
+{"pair_id": "heldout3-0050", "label": "unclear", "reason": "Dazzling Theater // Prop Room oracle text is empty in input; needed text missing (Convention 7)."}
+{"pair_id": "heldout3-0054", "label": "no", "reason": "Buried Treasure sacrifice and discover have no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0058", "label": "no", "reason": "Death to Our Enemies triggers on 'Whenever you cast a noncreature spell'; Wolverine is a creature spell."}
+{"pair_id": "heldout3-0062", "label": "yes", "reason": "Quest for the Holy Relic 'Whenever you cast a creature spell' fires on casting Kwain, a creature spell (CR 601.2)."}
+{"pair_id": "heldout3-0066", "label": "no", "reason": "Wanderbrine Trapper tap ability has no event or resource link to Bill the Pony's Food or ETB."}
+{"pair_id": "heldout3-0070", "label": "no", "reason": "Fountain of Ichor mana and animation have no event or resource link to Kwain."}
+{"pair_id": "heldout3-0074", "label": "no", "reason": "Harrier Griffin upkeep tap targets creatures; no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0078", "label": "no", "reason": "Unwinding Clock 'Untap all artifacts you control' is static; Food creation is not an event it reacts to."}
+{"pair_id": "heldout3-0082", "label": "no", "reason": "Vial of Dragonfire sacrifice damage has no event or resource link to Kwain."}
+{"pair_id": "heldout3-0086", "label": "no", "reason": "Winter Soldier 'enters tapped' is self-only; no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0090", "label": "no", "reason": "Penumbra Spider death trigger makes Spider tokens; no event link to Lumra's mill or land return."}
+{"pair_id": "heldout3-0094", "label": "yes", "reason": "Leyline of Lightning 'Whenever you cast a spell, you may pay {1}' fires on casting Wolverine, a creature spell."}
+{"pair_id": "heldout3-0098", "label": "no", "reason": "Expedition Raptor 'support 2' puts counters on other creatures; no cast or event link to Bill the Pony."}
+{"pair_id": "heldout3-0102", "label": "unclear", "reason": "Swab Goblin oracle text is empty in input; needed text missing (Convention 7)."}
+{"pair_id": "heldout3-0106", "label": "yes", "reason": "Peter Parker's Camera 'Copy target activated or triggered ability you control' can copy Mr. House's 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0110", "label": "unclear", "reason": "Dynamo copies only from 'another legendary source that's not a commander'; Quandrix commander status not in texts."}
+{"pair_id": "heldout3-0114", "label": "no", "reason": "Trendy Circus Pirate combat-damage token trigger has no event or resource link to Lumra."}
+{"pair_id": "heldout3-0118", "label": "no", "reason": "Ghoultree cost reduction depends on creature cards in graveyard; no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0122", "label": "no", "reason": "Tortoise Formation grants shroud; no cast, cascade or trigger link to Quandrix."}
+{"pair_id": "heldout3-0126", "label": "no", "reason": "Sands of Delirium mill ability has no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0130", "label": "no", "reason": "Devout Harpist destroys Auras; no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0134", "label": "yes", "reason": "Kwain lets the controller draw then 'gains 1 life'; Celestial Unicorn 'Whenever you gain life' then triggers."}
+{"pair_id": "heldout3-0138", "label": "unclear", "reason": "Flow of Knowledge type line not in texts; Quandrix cascade needs an instant or sorcery cast from hand."}
+{"pair_id": "heldout3-0142", "label": "no", "reason": "Summit Intimidator ETB triggers only on its own entering; no link to Mr. House's Robot tokens."}
+{"pair_id": "heldout3-0146", "label": "unclear", "reason": "Glóin historic-cast trigger needs Mr. House legendary status, which is not stated in its text."}
+{"pair_id": "heldout3-0150", "label": "no", "reason": "Ent-Draught Basin counter ability has no event or resource link to Kwain."}
+{"pair_id": "heldout3-0154", "label": "unclear", "reason": "Abstruse Archaic copies only from 'a colorless source'; Quandrix colour not stated in texts."}
+{"pair_id": "heldout3-0158", "label": "no", "reason": "Auriok Siege Sled block restrictions on artifact creatures have no event link to Quandrix."}
+{"pair_id": "heldout3-0162", "label": "no", "reason": "Bounty of the Hunt distributes counters to target creatures; no event or copy link to Lumra."}
+{"pair_id": "heldout3-0166", "label": "no", "reason": "Squirrel Sanctuary death-return needs a nontoken creature death; Lumra's mill is not a death event."}
+{"pair_id": "heldout3-0170", "label": "yes", "reason": "Kellogg 'Whenever Kellogg attacks, create a Treasure token'; Mr. House roll scales with 'mana from Treasures spent'."}
+{"pair_id": "heldout3-0174", "label": "no", "reason": "Myr Mindservant shuffle ability has no event or resource link to Quandrix."}
+{"pair_id": "heldout3-0178", "label": "yes", "reason": "Traxos 'Whenever you cast an artifact or creature spell, untap Traxos' fires on casting Quandrix, a creature (CR 603.2)."}
+{"pair_id": "heldout3-0182", "label": "no", "reason": "Befuddle -4/-0 and draw have no event or resource link to Kwain's draw ability."}
+{"pair_id": "heldout3-0186", "label": "no", "reason": "Weaver of Harmony copies only from 'an enchantment source'; Lumra is a creature with no enchantment link."}
+{"pair_id": "heldout3-0190", "label": "no", "reason": "Chimeric Sphere animation has no event or resource link to Mr. House."}
+{"pair_id": "heldout3-0194", "label": "unclear", "reason": "Liberator counter needs mana spent greater than Liberator's power; Bill mana cost and power not in texts."}
+{"pair_id": "heldout3-0198", "label": "yes", "reason": "Hullbreaker Horror 'Whenever you cast a spell, choose up to one' fires on casting Kwain, a creature spell."}
+{"pair_id": "heldout3-0202", "label": "yes", "reason": "Agate Instigator 'Whenever another creature you control enters' fires on Mr. House's Robot token creature entering."}
+{"pair_id": "heldout3-0206", "label": "no", "reason": "Rampaging Aetherhood energy from its own power has no event or resource link to Lumra."}
+{"pair_id": "heldout3-0210", "label": "yes", "reason": "Traxos 'Whenever you cast an artifact or creature spell, untap Traxos' fires on casting Wolverine, a creature spell."}
+{"pair_id": "heldout3-0214", "label": "no", "reason": "Deranged Outcast sacrifice-a-Human counter ability has no event or resource link to Quandrix."}
+{"pair_id": "heldout3-0218", "label": "no", "reason": "Explosive Growth pump has no trigger, copy or resource link to Lumra."}
+{"pair_id": "heldout3-0222", "label": "yes", "reason": "Kwain lets the controller draw; Dream Trawler 'Whenever you draw a card' then triggers."}
+{"pair_id": "heldout3-0226", "label": "no", "reason": "Sneaking Guide evasion ability has no event or resource link to Mr. House."}
+{"pair_id": "heldout3-0230", "label": "no", "reason": "Vulshok Battlegear equip and +3/+3 have no event or resource link to Lumra."}
+{"pair_id": "heldout3-0234", "label": "no", "reason": "Multiversal Passage land-type choice has no event or return link to Lumra's ETB land return."}
+{"pair_id": "heldout3-0238", "label": "no", "reason": "Molten Vortex discard-a-land damage is a cost-only link; Mr. House produces no discard or land event."}
+{"pair_id": "heldout3-0242", "label": "no", "reason": "Guidelight Optimizer mana is restricted to artifact spells; Quandrix is not an artifact spell."}
+{"pair_id": "heldout3-0246", "label": "yes", "reason": "Contemplation 'Whenever you cast a spell, you gain 1 life' fires on casting Bill the Pony, a creature spell."}
+{"pair_id": "heldout3-0250", "label": "yes", "reason": "Angel's Tomb 'Whenever a creature you control enters' fires on Mr. House's Robot token entering."}
+{"pair_id": "heldout3-0254", "label": "yes", "reason": "Wolverine end-step counter is a +1/+1 counter on a creature you control; Terrasymbiosis then 'may draw'."}
+{"pair_id": "heldout3-0258", "label": "yes", "reason": "Voidmage Husher 'Whenever you cast a spell, you may return this creature' fires on casting Kwain, a creature spell."}
+{"pair_id": "heldout3-0262", "label": "no", "reason": "Graven Abomination exile on attack has no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0266", "label": "no", "reason": "Noble Templar plainscycling has no event or resource link to Kwain."}
+{"pair_id": "heldout3-0270", "label": "yes", "reason": "Aetherflux Reservoir 'Whenever you cast a spell, you gain 1 life' fires on casting Bill the Pony, a creature spell."}
+{"pair_id": "heldout3-0274", "label": "yes", "reason": "Kwain lets the controller draw; Iron Man 'Whenever you draw a card, put a +1/+1 counter' then triggers."}
+{"pair_id": "heldout3-0278", "label": "unclear", "reason": "Oltec Matterweaver needs Mr. House to be a creature spell; its card type is not stated in texts."}
+{"pair_id": "heldout3-0282", "label": "no", "reason": "Lux Cannon charge and destroy abilities have no event or resource link to Quandrix."}
+{"pair_id": "heldout3-0286", "label": "yes", "reason": "Hullbreaker Horror 'Whenever you cast a spell, choose up to one' fires on casting Quandrix, a creature spell."}
+{"pair_id": "heldout3-0290", "label": "no", "reason": "Rampaging War Mammoth artifact destruction is on cycling; Mr. House has no cycling or discard event."}
+{"pair_id": "heldout3-0294", "label": "yes", "reason": "Leering Emblem 'Whenever you cast a spell, equipped creature gets +2/+2' fires on casting Wolverine, a creature spell."}
+{"pair_id": "heldout3-0298", "label": "no", "reason": "Belbe's Armor -X/+X has no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0302", "label": "no", "reason": "Minn triggers need your second draw or an Illusion dying; Quandrix produces neither."}
+{"pair_id": "heldout3-0306", "label": "no", "reason": "Hallar counts only kicked spells; Wolverine has no kicker text, so its cast cannot be kicked."}
+{"pair_id": "heldout3-0310", "label": "no", "reason": "Tar Fiend devour and discard have no event or resource link to Mr. House."}
+{"pair_id": "heldout3-0314", "label": "yes", "reason": "Kwain lets the controller draw; Ravenhill Flock 'Whenever you draw a card, put a +1/+1 counter' then triggers."}
+{"pair_id": "heldout3-0318", "label": "yes", "reason": "Voidmage Husher 'Whenever you cast a spell, you may return this creature' fires on casting Quandrix, a creature spell."}
+{"pair_id": "heldout3-0322", "label": "no", "reason": "Abzan Runemark aura pump has no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0326", "label": "no", "reason": "North Star mana-spend ability has no trigger, copy or resource link to Quandrix."}
+{"pair_id": "heldout3-0330", "label": "yes", "reason": "Wolverine end-step +1/+1 counter on a creature you control fires Stocking the Pantry 'Whenever you put one or more +1/+1 counters'."}
+{"pair_id": "heldout3-0334", "label": "yes", "reason": "Kwain lets the controller draw; Fasting 'When you draw a card, destroy this enchantment' then triggers."}
+{"pair_id": "heldout3-0338", "label": "yes", "reason": "Lithoform copies 'activated or triggered ability you control', including Quandrix's 'When you cast this spell' cascade trigger."}
+{"pair_id": "heldout3-0342", "label": "no", "reason": "Sundering Vitae convoke and artifact or enchantment destruction have no link to Quandrix events."}
+{"pair_id": "heldout3-0346", "label": "no", "reason": "Both cards return lands from graveyard, but no trigger, cost or event links them; shared word only."}
+{"pair_id": "heldout3-0350", "label": "no", "reason": "Lightshield Parry pump and cycling have no event or resource link to Kwain."}
+{"pair_id": "heldout3-0354", "label": "no", "reason": "Abjure counters a spell; it prohibits no spell type and Quandrix is not forbidden."}
+{"pair_id": "heldout3-0358", "label": "yes", "reason": "Battle of Bywater 'Food token for each creature you control' produces Food that Bill's 'Sacrifice a Food' cost consumes."}
+{"pair_id": "heldout3-0362", "label": "no", "reason": "Swirling Sandstorm threshold damage has no event or resource link to Mr. House."}
+{"pair_id": "heldout3-0366", "label": "yes", "reason": "Manaplasm 'Whenever you cast a spell, this creature gets +X/+X' fires on casting Lumra, a creature spell."}
+{"pair_id": "heldout3-0370", "label": "no", "reason": "Havenwood Battleground mana and sacrifice have no event or resource link to Lumra."}
+{"pair_id": "heldout3-0374", "label": "yes", "reason": "Jackalope Herd 'When you cast a spell, return this creature' fires on casting Wolverine, a creature spell."}
+{"pair_id": "heldout3-0378", "label": "yes", "reason": "Kwain lets the controller draw and gain 1 life; Minwu 'Whenever you gain life' then triggers."}
+{"pair_id": "heldout3-0382", "label": "no", "reason": "Hubris bounce and Auras have no event or resource link to Kwain."}
+{"pair_id": "heldout3-0386", "label": "no", "reason": "Rootwise Survivor survival trigger depends on its own tapped state; no link to Quandrix events."}
+{"pair_id": "heldout3-0390", "label": "no", "reason": "Eaten by Spiders destroys flying creatures; no event or resource link to Lumra."}
+{"pair_id": "heldout3-0394", "label": "no", "reason": "Hair-Strung Koto mill on tap has no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0398", "label": "no", "reason": "Wildwood Rebirth returns a creature card; no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0402", "label": "yes", "reason": "Communal Brewing 'Whenever you cast a creature spell' fires on casting Wolverine, a creature spell (CR 603.2)."}
+{"pair_id": "heldout3-0406", "label": "no", "reason": "Éowyn combat trigger and equip discount have no event or resource link to Kwain."}
+{"pair_id": "heldout3-0410", "label": "yes", "reason": "Jackalope Herd 'When you cast a spell, return this creature' fires on casting Lumra, a creature spell."}
+{"pair_id": "heldout3-0414", "label": "no", "reason": "Clockwork Steed counters and blocking rules have no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0418", "label": "yes", "reason": "Strionic Resonator 'Copy target triggered ability you control' can copy Lumra's 'When Lumra enters' trigger."}
+{"pair_id": "heldout3-0422", "label": "no", "reason": "Evolution Witness reacts only to counters on itself; Wolverine puts counters on Wolverine, not Witness."}
+{"pair_id": "heldout3-0426", "label": "no", "reason": "Triangle of War fight ability has no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0430", "label": "unclear", "reason": "Embersmith needs Mr. House to be an artifact spell; its card type is not stated in texts."}
+{"pair_id": "heldout3-0434", "label": "no", "reason": "Abundance draw replacement has no event or resource link to Wolverine."}
+{"pair_id": "heldout3-0438", "label": "yes", "reason": "Peter Parker's Camera copies 'a triggered ability you control'; Bill's 'When Bill the Pony enters' makes two Food."}
+{"pair_id": "heldout3-0442", "label": "no", "reason": "Infernal Darkness upkeep and land mana have no event or resource link to Mr. House."}
+{"pair_id": "heldout3-0446", "label": "no", "reason": "Hope of Ghirapur sacrifice restricts a player's noncreature casts; Quandrix is not a noncreature spell."}
+{"pair_id": "heldout3-0450", "label": "no", "reason": "Coin of Fate surveil and monarch effects have no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0454", "label": "yes", "reason": "God-Eternal Oketra 'Whenever you cast a creature spell' fires on casting Bill the Pony, a creature spell."}
+{"pair_id": "heldout3-0458", "label": "no", "reason": "Galvanic Alchemist soulbond untap has no event or resource link to Quandrix."}
+{"pair_id": "heldout3-0462", "label": "unclear", "reason": "Tablet of the Guilds needs chosen colours; Bill the Pony colour is not stated in texts."}
+{"pair_id": "heldout3-0466", "label": "yes", "reason": "Hazoret's Monument 'Whenever you cast a creature spell' fires on casting Bill the Pony, a creature spell."}
+{"pair_id": "heldout3-0470", "label": "no", "reason": "Custodian of the Trove defender and tapped entry have no event or resource link to Bill the Pony."}
+{"pair_id": "heldout3-0003", "label": "no", "reason": "Manaplasm triggers on 'Whenever you cast a spell'; Wolverine text has no cast or spell event."}
+{"pair_id": "heldout3-0007", "label": "no", "reason": "Pristine Angel reacts to 'Whenever you cast a spell'; Bill the Pony text produces no cast event."}
+{"pair_id": "heldout3-0011", "label": "yes", "reason": "Heroes for Hire 'create three Treasure tokens'; Mr. House '{4}, {T}' cost can be paid with Treasure mana."}
+{"pair_id": "heldout3-0015", "label": "yes", "reason": "Kwain 'Each player may draw a card'; Ominous Seas 'Whenever you draw a card'."}
+{"pair_id": "heldout3-0019", "label": "no", "reason": "The Irencrag makes generic {C}; no Treasure or roll-event link to Mr. House."}
+{"pair_id": "heldout3-0023", "label": "yes", "reason": "Replicator 'create a tapped token that's a copy of target token' copies Food; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0027", "label": "no", "reason": "Descent of the Dragons destroys creatures; Wolverine's damage doubling and counter text never link to it."}
+{"pair_id": "heldout3-0031", "label": "unclear", "reason": "Time of Need's card type is not stated; Quandrix cascade applies only to instant and sorcery spells."}
+{"pair_id": "heldout3-0035", "label": "no", "reason": "Sacellum Godspeaker reveals creature cards from hand; Lumra text has no matching event."}
+{"pair_id": "heldout3-0039", "label": "unclear", "reason": "Lumra 'return all land cards from your graveyard'; Channeler's X counts Forests, depending on graveyard state."}
+{"pair_id": "heldout3-0043", "label": "no", "reason": "Echo {R} is a payment on Goblin Patrol; Wolverine text has no echo or upkeep link."}
+{"pair_id": "heldout3-0047", "label": "no", "reason": "Outrage Shaman counts red mana symbols; Mr. House text has no shared event."}
+{"pair_id": "heldout3-0051", "label": "yes", "reason": "Vault 101 'create a 1/1 white Human Soldier creature token and a Food token'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0055", "label": "yes", "reason": "Mr. House 'create a 3/3 colorless Robot artifact creature token'; Ronin Warclub 'Whenever a creature you control enters'."}
+{"pair_id": "heldout3-0059", "label": "no", "reason": "Aggressive Mammoth grants trample to other creatures; Lumra has no trample or combat link."}
+{"pair_id": "heldout3-0063", "label": "no", "reason": "Lupine Prototype attack and block restriction has no link to Quandrix cascade."}
+{"pair_id": "heldout3-0067", "label": "no", "reason": "Cemetery Gate has defender and protection; Mr. House roll and Robot text has no event link."}
+{"pair_id": "heldout3-0071", "label": "yes", "reason": "Component Pouch 'Roll a d20'; Mr. House 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0075", "label": "no", "reason": "Kefnet's Monument reacts to 'Whenever you cast a creature spell'; Kwain has no cast event."}
+{"pair_id": "heldout3-0079", "label": "unclear", "reason": "Birgi // Harnfel oracle text is empty in the input, so the relation cannot be labelled."}
+{"pair_id": "heldout3-0083", "label": "no", "reason": "Freyalise's Radiance has cumulative upkeep and snow untap; no Quandrix cast or cascade link."}
+{"pair_id": "heldout3-0087", "label": "no", "reason": "Mirror of Life Trapping needs 'if it was cast'; Mr. House Robot tokens are not cast."}
+{"pair_id": "heldout3-0091", "label": "yes", "reason": "Kwain 'Each player may draw a card'; Data, New Life 'Whenever you draw a card'."}
+{"pair_id": "heldout3-0095", "label": "yes", "reason": "Kirol 'Copy target triggered ability you control'; Mr. House 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0099", "label": "no", "reason": "Captivating Cave mana and counter abilities share no draw event with Kwain."}
+{"pair_id": "heldout3-0103", "label": "no", "reason": "Clear the Land puts lands onto the battlefield; no draw or Wolverine damage link."}
+{"pair_id": "heldout3-0107", "label": "unclear", "reason": "Virtue of Knowledge // Vantress Visions oracle text is empty in the input; cannot label."}
+{"pair_id": "heldout3-0111", "label": "no", "reason": "Dewdrop Cure returns creatures from graveyard; Kwain draw and life text does not match."}
+{"pair_id": "heldout3-0115", "label": "yes", "reason": "Bill 'create two Food tokens' are artifacts; Memnarch 'draw a card for each artifact you control' on attack."}
+{"pair_id": "heldout3-0119", "label": "no", "reason": "Lumbering Megasloth cost reduction by counters; Quandrix text has no counter or cast link."}
+{"pair_id": "heldout3-0123", "label": "yes", "reason": "Sierra 'Whenever you sacrifice a Food'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0127", "label": "no", "reason": "Ring of the Lucii taps for colorless mana; Lumra has no matching event."}
+{"pair_id": "heldout3-0131", "label": "no", "reason": "Proud Pack-Rhino proliferates counters; Kwain draw and life text does not match."}
+{"pair_id": "heldout3-0135", "label": "no", "reason": "Doom Reigns Supreme triggers on 'Whenever a Villain you control enters'; Robot tokens are not Villains."}
+{"pair_id": "heldout3-0139", "label": "no", "reason": "Hammerhead Tyrant 'Whenever you cast a spell'; Kwain text has no cast event."}
+{"pair_id": "heldout3-0143", "label": "no", "reason": "Afterlife Insurance triggers on creature death, not creation; no Robot death link is stated."}
+{"pair_id": "heldout3-0147", "label": "yes", "reason": "Cogwork Assembler 'Create a token that's a copy of target artifact'; Bill 'Sacrifice a Food' (Food is an artifact)."}
+{"pair_id": "heldout3-0151", "label": "no", "reason": "Turntimber Sower triggers on lands put into graveyard; Quandrix has no such event."}
+{"pair_id": "heldout3-0155", "label": "no", "reason": "Liberator triggers on spells cast relative to its power; Lumra has no link."}
+{"pair_id": "heldout3-0159", "label": "no", "reason": "Charitable Levy 'Whenever a player casts a noncreature spell'; Bill has no cast event."}
+{"pair_id": "heldout3-0163", "label": "no", "reason": "Lifecrafter's Bestiary 'Whenever you cast a creature spell'; Lumra has no cast or draw event."}
+{"pair_id": "heldout3-0167", "label": "no", "reason": "Weaver of Harmony copies abilities 'from an enchantment source'; Quandrix is not an enchantment."}
+{"pair_id": "heldout3-0171", "label": "no", "reason": "Demon's Horn 'Whenever a player casts a black spell'; Lumra has no black spell or cast event."}
+{"pair_id": "heldout3-0175", "label": "yes", "reason": "Orc Sureshot 'Whenever another creature you control enters'; Mr. House 'create a 3/3 colorless Robot artifact creature token'."}
+{"pair_id": "heldout3-0179", "label": "no", "reason": "Quest for the Holy Relic 'Whenever you cast a creature spell'; Bill has no cast event."}
+{"pair_id": "heldout3-0183", "label": "unclear", "reason": "Bill the Pony colour is not stated; Abstruse Archaic copies only from a colorless source."}
+{"pair_id": "heldout3-0187", "label": "no", "reason": "Root Greevil destroys enchantments; Lumra has no enchantment or destruction link."}
+{"pair_id": "heldout3-0191", "label": "no", "reason": "Starport Security taps creatures; Bill Food sacrifice and damage text does not link."}
+{"pair_id": "heldout3-0195", "label": "yes", "reason": "Earth Kingdom General 'Whenever you put one or more +1/+1 counters on a creature'; Wolverine 'put a +1/+1 counter on him'."}
+{"pair_id": "heldout3-0199", "label": "no", "reason": "Thrashing Brontodon destroys artifact or enchantment; Lumra has no such event."}
+{"pair_id": "heldout3-0203", "label": "no", "reason": "Blink Dog phasing is not an enter event, so Bill 'When Bill the Pony enters' does not fire."}
+{"pair_id": "heldout3-0207", "label": "no", "reason": "Toph triggers on 'Whenever you cast a spell'; Wolverine has no cast or counter link to it."}
+{"pair_id": "heldout3-0211", "label": "no", "reason": "Darksteel Plate grants indestructible; Wolverine damage doubling and counters never link."}
+{"pair_id": "heldout3-0215", "label": "no", "reason": "Temple Acolyte 'When this creature enters, you gain 3 life'; no life-gain trigger from Kwain."}
+{"pair_id": "heldout3-0219", "label": "no", "reason": "Onslaught 'Whenever you cast a creature spell'; Wolverine has no cast event."}
+{"pair_id": "heldout3-0223", "label": "unclear", "reason": "Golden Guardian // Gold-Forge Garrison oracle text is empty in the input; cannot label."}
+{"pair_id": "heldout3-0227", "label": "yes", "reason": "Kwain 'each player who drew a card this way gains 1 life'; Leonardo 'Whenever you gain life'."}
+{"pair_id": "heldout3-0231", "label": "no", "reason": "Self-Assembler searches on enter; Mr. House roll and Robot text does not match."}
+{"pair_id": "heldout3-0235", "label": "no", "reason": "Unstable Molecule Suit equip and buff text has no Quandrix cast or cascade link."}
+{"pair_id": "heldout3-0239", "label": "no", "reason": "Goblin Lyre damage by creature count; Quandrix text has no damage or creature-count link."}
+{"pair_id": "heldout3-0243", "label": "no", "reason": "The Ten Rings sets hand size and draws at end step; Wolverine has no draw or hand link."}
+{"pair_id": "heldout3-0247", "label": "no", "reason": "Aetherflux Reservoir 'Whenever you cast a spell'; Wolverine has no cast event."}
+{"pair_id": "heldout3-0251", "label": "no", "reason": "Ashnod's Battle Gear tapped-artifact effects; Quandrix text has no tapped or artifact link."}
+{"pair_id": "heldout3-0255", "label": "no", "reason": "Rabid Wombat counts Auras attached; Quandrix text has no Aura link."}
+{"pair_id": "heldout3-0259", "label": "unclear", "reason": "Wedding Ring draw trigger needs an opponent's turn; Kwain activation timing is not in the texts."}
+{"pair_id": "heldout3-0263", "label": "yes", "reason": "Magda 'Sacrifice three Treasures'; Mr. House 'you rolled 6 or higher, instead create that token and a Treasure token'."}
+{"pair_id": "heldout3-0267", "label": "no", "reason": "Oracle of Mul Daya plays lands from library; Lumra mills and returns from graveyard only."}
+{"pair_id": "heldout3-0271", "label": "yes", "reason": "Nuka-Cola Vending Machine 'Whenever you sacrifice a Food'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0275", "label": "no", "reason": "Leonin Battlemage 'Whenever you cast a spell'; Bill text has no cast or Food link."}
+{"pair_id": "heldout3-0279", "label": "no", "reason": "Geistcatcher's Rig deals damage to flying creatures on enter; Lumra has no matching event."}
+{"pair_id": "heldout3-0283", "label": "no", "reason": "Mycosynth Golem affinity for artifacts; Lumra text has no artifact or cost link."}
+{"pair_id": "heldout3-0287", "label": "no", "reason": "Tidespout Tyrant 'Whenever you cast a spell'; Kwain text has no cast event."}
+{"pair_id": "heldout3-0291", "label": "no", "reason": "Flowstone Infusion gives +2/-2; Mr. House text has no combat or toughness link."}
+{"pair_id": "heldout3-0295", "label": "no", "reason": "Rhonas's Monument 'Whenever you cast a creature spell'; Bill has no cast event."}
+{"pair_id": "heldout3-0299", "label": "no", "reason": "Masked Admirers 'Whenever you cast a creature spell'; Lumra has no cast or draw event."}
+{"pair_id": "heldout3-0303", "label": "yes", "reason": "Peter Parker's Camera 'copy target activated or triggered ability you control'; Quandrix 'When you cast this spell' cascade."}
+{"pair_id": "heldout3-0307", "label": "no", "reason": "Timetwister draws seven; Kwain has no draw trigger, so no consumer reacts."}
+{"pair_id": "heldout3-0311", "label": "yes", "reason": "Mr. House 'create a 3/3 colorless Robot artifact creature token'; Madame Null 'Whenever another creature you control enters'."}
+{"pair_id": "heldout3-0315", "label": "no", "reason": "Weathered Runestone forbids casting from graveyards or libraries; Quandrix is cast from hand."}
+{"pair_id": "heldout3-0319", "label": "no", "reason": "Solitary Camel lifelink depends on Desert; Mr. House text has no Desert link."}
+{"pair_id": "heldout3-0323", "label": "yes", "reason": "Velukan Dragon 'roll a six-sided die'; Mr. House 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0327", "label": "no", "reason": "Worry Beads mills at upkeep; Lumra mill is ETB only and no trigger or cost links them."}
+{"pair_id": "heldout3-0331", "label": "no", "reason": "Placid Rottentail graveyard exile and counters do not relate to Wolverine text."}
+{"pair_id": "heldout3-0335", "label": "no", "reason": "The Stasis Coffin grants protection from everything; Kwain draw text does not link."}
+{"pair_id": "heldout3-0339", "label": "no", "reason": "Cover of Winter prevents combat damage with age counters; Mr. House text has no link."}
+{"pair_id": "heldout3-0343", "label": "yes", "reason": "Bumbleflower's Sharepot 'When this artifact enters, create a Food token'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0347", "label": "yes", "reason": "Food Coma 'Create a Food token'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0351", "label": "no", "reason": "Tel-Jilad Justice 'Destroy target artifact'; Lumra text has no artifact destruction link."}
+{"pair_id": "heldout3-0355", "label": "yes", "reason": "Quandrix 'When you cast this spell' is a cast event (CR 601.2); Leering Emblem 'Whenever you cast a spell'."}
+{"pair_id": "heldout3-0359", "label": "no", "reason": "Champions of the Perfect 'Whenever you cast a creature spell'; Wolverine has no cast event."}
+{"pair_id": "heldout3-0363", "label": "no", "reason": "Silverquill Lecturer demonstrate on creature spells; Bill has no creature cast event."}
+{"pair_id": "heldout3-0367", "label": "no", "reason": "Smuggler's Copter draws on attack or block; Wolverine damage doubling has no link."}
+{"pair_id": "heldout3-0371", "label": "no", "reason": "God-Eternal Oketra 'Whenever you cast a creature spell'; Mr. House creates tokens, not casts."}
+{"pair_id": "heldout3-0375", "label": "no", "reason": "Unflinching Hortimancer 'Whenever you gain life'; Mr. House text has no life gain."}
+{"pair_id": "heldout3-0379", "label": "no", "reason": "Leaves from the Vine mills three and adds counters; Lumra text has no matching event."}
+{"pair_id": "heldout3-0383", "label": "unclear", "reason": "Sidequest: Catch a Fish // Cooking Campsite oracle text is empty in the input; cannot label."}
+{"pair_id": "heldout3-0387", "label": "no", "reason": "Promising Duskmage draws if it had a +1/+1 counter; Mr. House places no counters."}
+{"pair_id": "heldout3-0391", "label": "no", "reason": "Quirion Beastcaller 'Whenever you cast a creature spell'; Wolverine has no cast event."}
+{"pair_id": "heldout3-0395", "label": "yes", "reason": "Arcane Laboratory 'Each player can't cast more than one spell each turn'; Quandrix is a spell (CR 601.2)."}
+{"pair_id": "heldout3-0399", "label": "no", "reason": "Hauntwoods Shrieker manifests dread on attack; Lumra has no attack or manifest link."}
+{"pair_id": "heldout3-0403", "label": "yes", "reason": "Thunderwave 'Roll a d20'; Mr. House 'Whenever you roll a 4 or higher'."}
+{"pair_id": "heldout3-0407", "label": "no", "reason": "Proud Pack-Rhino proliferates counters; Bill Food tokens carry no counters."}
+{"pair_id": "heldout3-0411", "label": "no", "reason": "Chandra Nalaar damage is not Wolverine's; Wolverine doubling applies only to its own damage."}
+{"pair_id": "heldout3-0415", "label": "yes", "reason": "Bag End Banquet 'When this artifact enters, create three Food tokens'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0419", "label": "yes", "reason": "All Will Be One 'Whenever you put one or more counters on a permanent'; Wolverine 'put a +1/+1 counter on him'."}
+{"pair_id": "heldout3-0423", "label": "no", "reason": "Heavy Mattock gives +1/+1 and Human bonus; Quandrix cascade text has no link."}
+{"pair_id": "heldout3-0427", "label": "no", "reason": "Deathmist Raptor triggers on a permanent turned face up; Wolverine has no such event."}
+{"pair_id": "heldout3-0431", "label": "no", "reason": "Southern Air Temple counts Shrines; Kwain draw and life text has no Shrine link."}
+{"pair_id": "heldout3-0435", "label": "no", "reason": "Gastal Thrillseeker speed triggers on opponent life loss; Mr. House text has no life loss."}
+{"pair_id": "heldout3-0439", "label": "no", "reason": "Unyaro Griffin counters a red instant or sorcery; Mr. House text has no red spell."}
+{"pair_id": "heldout3-0443", "label": "yes", "reason": "Brion Stoutarm 'Sacrifice another creature'; Mr. House 'create a 3/3 colorless Robot artifact creature token'."}
+{"pair_id": "heldout3-0447", "label": "no", "reason": "The Peregrine Dynamo copies from 'another legendary source'; Bill the Pony is not legendary."}
+{"pair_id": "heldout3-0451", "label": "no", "reason": "Growth-Chamber Guardian triggers on counters put on itself; Wolverine counters go on Wolverine."}
+{"pair_id": "heldout3-0455", "label": "yes", "reason": "Cat Collector 'When this creature enters, create a Food token'; Bill 'Sacrifice a Food'."}
+{"pair_id": "heldout3-0459", "label": "no", "reason": "Prickly Pair creates a Mercenary on enter; Mr. House text has no enter-trigger link."}
+{"pair_id": "heldout3-0463", "label": "no", "reason": "Phantasmal Image copies a creature on entry; Quandrix has no enter or cast relation."}
+{"pair_id": "heldout3-0467", "label": "no", "reason": "Illusionist's Bracers copies activated abilities only; rubric amplification needs a triggered ability copy."}
+{"pair_id": "heldout3-0471", "label": "unclear", "reason": "Ojer Kaslem // Temple of Cultivation oracle text is empty in the input; cannot label."}
