@@ -61,3 +61,25 @@ differences are the backlog for parser and relation work.
 - Cast origin, first-spell restrictions, counted costs beyond Food/Treasure/Clue, and copy-source limits are recorded
   as conditions, not checked against game state.
 - Nothing is engine-verified. No result feeds scoring, ranking, deck changes or collection writes.
+
+## Precision investigation: fresh held-out (seed 303) versus earlier high-confidence 89.6%
+
+Status: experimental. Preserves and does not overwrite the 57.8% result below.
+
+- Fresh held-out2 (seed 303, 474 pairs; 354 proposed), labeled blind by three agents before the rubric was frozen:
+  proposed precision **57.8%** (178 yes, 130 no; 95% Wilson 52.2-63.2%), abstention 13.0%.
+- Of the 130 "no" labels on proposed pairs, 51 were trigger links where the labeler answered "no" because the source card
+  itself produced no cast event. The frozen rubric (`docs/UNIVERSAL-EVAL-RUBRIC.md`, commit b6b68c9, sha256 3e0ab73a...)
+  states that a card's own cast counts as a cast event (CR 601.2, 603.2). Those labels used an unstated convention.
+- Blind re-adjudication of those 51 pairs against the rubric, by a separate agent that did not see the earlier labels:
+  35 yes, 1 no, 15 unclear. This is a **sensitivity scenario on a consumed set**, not an unbiased evaluation:
+  proposed precision becomes **72.7%** (213 yes, 80 no; 95% Wilson 67.3-77.5%).
+- Classification of the discrepancy:
+  - labeling convention (self-cast): 51 pairs, fixed in the rubric;
+  - sampling: the earlier 89.6% high-confidence figure came from the consumed first held-out set (seed 202), whose
+    labels were also produced by a different labeling pass; the fresh set draws from the same population, so the
+    difference is not explained by the sample alone;
+  - resolver defect: counter polarity. A +1/+1 counter placement was linked to a watcher of -1/-1 counters. Fixed
+    generally (commit 8ca0b7e) with two regression tests; it is one of the labeled "no" cases.
+- Not changed: no label was modified to improve the reported precision. Rubric-conformant labels for the new
+  held-out3 set (seed 404) are generated separately, with the recall part drawn uniformly over each commander's pool.
