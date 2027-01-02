@@ -148,6 +148,38 @@ class RelationTests(unittest.TestCase):
         self.assertTrue(hit[0]['unknown_dependent'])
 
 
+class V2PrimitiveTests(unittest.TestCase):
+    def test_counted_cost_is_recorded(self):
+        p = R.extract(c('a', 'Big Eater', 'Sacrifice two Foods: Draw a card.', type_line='Creature — Bear'))
+        self.assertIn('food', p['pays'])
+        self.assertTrue(any('x2' in k for k, _, _ in [(x[1], 0, 0) for x in p['clauses']]))
+
+    def test_self_damage_doubling_makes_no_cross_card_edge(self):
+        wolverine = c('w', 'Wolverine', 'Double all damage Wolverine would deal.', type_line='Creature — Mutant')
+        trig = c('t', 'Pinger', 'Whenever a creature you control deals damage, draw a card.', type_line='Creature — Bear')
+        trig_self = c('s', 'Self Pinger', 'Whenever this creature deals combat damage to a player, draw a card.', type_line='Creature — Bear')
+        _, e = run([wolverine, trig, trig_self])
+        self.assertEqual(edges_of(e, 'amplification', 'w', 't'), [])
+        self.assertEqual(edges_of(e, 'amplification', 'w', 's'), [])
+        loops = edges_of(e, 'amplification', 'w', 'w')
+        self.assertEqual(len(loops), 1)
+        self.assertEqual(loops[0]['scope'], 'self_loop')
+
+    def test_you_control_amplifier_matches_only_you_control_consumers(self):
+        amp = c('a', 'Echo Lord', 'Double all damage sources you control would deal.', type_line='Enchantment')
+        yours = c('y', 'Yours', 'Whenever a creature you control deals damage, draw a card.', type_line='Creature — Bear')
+        anyone = c('n', 'Anyone', 'Whenever a creature deals damage, draw a card.', type_line='Creature — Bear')
+        _, e = run([amp, yours, anyone])
+        self.assertEqual(len(edges_of(e, 'amplification', 'a', 'y')), 1)
+        self.assertEqual(edges_of(e, 'amplification', 'a', 'n'), [])
+
+    def test_nontoken_trigger_ignores_token_producers(self):
+        tokens = c('k', 'Token Maker', 'Create a 2/2 black Zombie creature token.', type_line='Sorcery')
+        watch = c('w', 'Watcher', 'Whenever a nontoken creature you control enters, draw a card.', type_line='Creature — Bear')
+        _, e = run([tokens, watch])
+        self.assertEqual(edges_of(e, 'trigger_link', 'k', 'w') + edges_of(e, 'payoff_link', 'k', 'w'), [])
+
+
 class ChainAndGroupTests(unittest.TestCase):
     def test_two_step_chain_food_to_life(self):
         maker = c('m', 'Maker', 'When this enters, create a Food token.', type_line='Creature — Horse')

@@ -31,6 +31,30 @@ TYPE_WORDS = ('creature', 'instant', 'sorcery', 'artifact', 'enchantment', 'plan
 EVENT_WORDS = re.compile(r"(?i)\b(whenever|when|at the beginning|cast|casts|enters?|create|draw|gains?|loses?|sacrifice|destroy|exile|return|mill|deals?|damage|roll|copy|counter|discard|fights?|regenerate|put|search|reveal|surveil|scry|investigate|explore|proliferate|double|prevent|can'?t|cannot|attacks?|blocks?|becomes?|transform|dies|die|leaves?|sacrifices|pay|costs? less|costs? more)\b")
 
 
+def _scope(text):
+    t = text.lower()
+    if re.search(r'\b(this creature|this permanent|this artifact|this enchantment|this land|it)\b', t) and 'you control' not in t:
+        return 'self'
+    if re.search(r'\byou control\b', t):
+        return 'you_control'
+    return ''
+
+
+def _amp_scope(text, name=''):
+    """Scope of a damage-doubling effect from its subject: you control, the card itself, or any source."""
+    t = text.lower()
+    m = re.search(r'double all damage (.+?) would deal', t)
+    if not m:
+        return 'any'
+    subject = m.group(1).strip()
+    if 'you control' in subject:
+        return 'you_control'
+    stem = (name or '').split(',')[0].split(' // ')[0].strip().lower()
+    if subject in ('this creature', 'it', 'this permanent') or (stem and subject.startswith(stem)):
+        return 'self'
+    return 'any'
+
+
 def sentences(text):
     text = re.sub(r'\([^)]*\)', '', text or '')  # reminder text restates rules; it never creates clauses
     return [s.strip().rstrip('.') for s in re.split(r'\n+|(?<=\.)\s+', text) if s.strip()]
@@ -58,8 +82,10 @@ def extract(card):
         is_cost = bool(re.match(r'^(\{|sacrifice|tap|pay|discard|exile|remove)', head.strip()) or '{' in head)
         cost_part, effect = (head, low.split(':', 1)[1]) if is_cost else ('', low)
         # costs of activated abilities
-        for m in re.finditer(r'sacrifice (?:a|an|this|another) (food|treasure|clue)', cost_part):
-            pays.append(m.group(1)); clauses.append(('cost', f'pays:{m.group(1)}', s)); matched = True
+        for m in re.finditer(r'sacrifice (a|an|this|another|one|two|three|four|five|\d+) (food|treasure|clue)s?\b', cost_part):
+            pays.append(m.group(2))
+            n = NUM.get(m.group(1), None)
+            clauses.append(('cost', f'pays:{m.group(2)}' + (f' x{n}' if n and n > 1 else ''), s)); matched = True
         # trigger conditions
         t = re.match(r'^(whenever|when|at the beginning of|if) (.*?),\s+(.*)$', low)
         if t and re.search(r'\bwould\b', t.group(2)):
@@ -90,6 +116,8 @@ def extract(card):
                 else:
                     sub = (em.group(2) or '').strip().rstrip('s').capitalize()
                     key = f'enter:subtype:{sub}' if sub else 'enter:any'
+                if re.search(r'\bnontoken\b', cond):
+                    key += '@nontoken'
                 cons.append(key); clauses.append(('trigger', key, s)); matched = True
             rm = re.search(r'you roll (?:a |an )?(\d+)(?: or higher| or more)?', cond)
             if rm:
@@ -97,7 +125,8 @@ def extract(card):
             if re.search(r'\byou roll (?:a |an )?(?:d\d+|\w+-sided)', cond):
                 cons.append('die_roll_any'); clauses.append(('trigger', 'die_roll_any', s)); matched = True
             if re.search(r'\bdeals?\b.*\bdamage\b|\bdamage\b.*\bdealt\b', cond):
-                cons.append('damage_dealt'); clauses.append(('trigger', 'damage_dealt', s)); matched = True
+                scope = _scope(cond)
+                cons.append('damage_dealt' + (f'@{scope}' if scope else '')); clauses.append(('trigger', cons[-1], s)); matched = True
             if re.search(r'\bdraws? (?:a|an|one|two|\w+) cards?\b', cond):
                 cons.append('draw_card'); clauses.append(('trigger', 'draw_card', s)); matched = True
             if re.search(r'\bgains? life\b|\bgain life\b', cond):
@@ -123,7 +152,8 @@ def extract(card):
         if re.search(r'\broll (?:a|an) (?:six-sided |d\d+ |\w+-sided )?die\b|\broll (?:a|an) d\d+\b', effect):
             prod.append('die_roll'); clauses.append(('effect', 'produces:die_roll', s)); matched = True
         if re.search(r'\bdouble all damage\b|\bdouble (?:the )?damage\b', effect):
-            clauses.append(('effect', 'amplifies:damage:self_source_only', s)); matched = True
+            scope = _amp_scope(effect, card.get('name'))
+            prod.append('amplify:damage@' + scope); clauses.append(('effect', f'amplifies:damage@{scope}', s)); matched = True
         if re.search(r'\bcopy target (?:activated or )?triggered ability\b', effect):
             prod.append('amplify:trigger'); clauses.append(('effect', 'amplifies:trigger', s)); matched = True
         gm = re.match(r'^(.+?) spells? you cast (?:from your hand )?(?:have|has|gain|gains) ([a-z][a-z \-]*)$', low)
@@ -193,6 +223,22 @@ def _matches(prod_key, cons_key):
 def _matches_core(prod_key, cons_key):
     if prod_key == cons_key:
         return True, None
+    if prod_key.startswith('amplify:damage@'):
+        scope = prod_key.split('@', 1)[1]
+        if scope == 'self':
+            return False, None  # intra-card only; see resolve()
+        if cons_key.startswith('damage_dealt'):
+            cscope = cons_key.split('@', 1)[1] if '@' in cons_key else ''
+            if scope == 'any' and cscope != 'self':
+                return True, None
+            if scope == 'you_control' and cscope == 'you_control':
+                return True, None
+        return False, None
+    if cons_key.endswith('@nontoken'):
+        base = cons_key[:-len('@nontoken')]
+        if prod_key == 'token:creature':
+            return False, None
+        return _matches_core(prod_key, base)
     if cons_key.endswith(':first'):
         return (_matches_core(prod_key, cons_key[:-len(':first')])[0]), 'first-spell-each-turn restriction not modelled'
     if cons_key.startswith('cast_spell:') and prod_key.startswith('cast_spell:'):
@@ -202,7 +248,7 @@ def _matches_core(prod_key, cons_key):
         return False, None
     if cons_key.startswith('enter:subtype:') and prod_key.startswith('token:'):
         return False, 'unknown token subtype'
-    if prod_key == 'amplify:trigger' and cons_key.split(':')[0] in ('cast_spell', 'enter', 'roll', 'damage_dealt', 'gain_life', 'die_or_leave', 'become_blocked'):
+    if prod_key == 'amplify:trigger' and cons_key.split(':')[0].split('@')[0] in ('cast_spell', 'enter', 'roll', 'damage_dealt', 'gain_life', 'die_or_leave', 'become_blocked'):
         return True, None
     if cons_key == 'enter:creature' and prod_key == 'token:creature':
         return True, None
@@ -247,6 +293,11 @@ def resolve(profiles):
                         payoff = any(not k.startswith('cast_spell') for k in profiles[dst]['produced'])
                         typ = 'payoff_link' if payoff else 'trigger_link'
                         edges[typ].append(_edge(src, dst, typ, pk, ck, profiles, cond))
+    # intra-card self-amplification (e.g. 'double all damage this creature would deal')
+    for cid, p in profiles.items():
+        if 'amplify:damage@self' in p['produced']:
+            edges['amplification'].append(dict(_edge(cid, cid, 'amplification', 'amplify:damage@self', 'damage_dealt@self', profiles, None),
+                                               scope='self_loop'))
     # resource conversion: produced resource is paid by a cost
     for res in RESOURCES:
         for src in by_prod.get(f'produces:{res}', []) + [c for c in by_prod.get(res, [])]:

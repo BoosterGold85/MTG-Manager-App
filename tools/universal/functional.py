@@ -102,10 +102,31 @@ OPERATIONS = [
        consumed_events=['combat_damage'], state_changes=['damage amount uses toughness instead of power']),
 ]
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import families as _families  # noqa: E402
+
 DEFINED_BY_ID = {d['id']: d for d in DEFINED + OPERATIONS}
+# Family rows fill in definitions that the hand-authored list does not already cover.
+_FAMILY_ROWS_BUILT = False
 
 
-def build(registry_path, out_path):
+def _merge_families(registry_path, cr_path):
+    global _FAMILY_ROWS_BUILT
+    reg = json.load(open(registry_path, encoding='utf-8'))
+    ids = {e['id'] for e in reg['entries']}
+    labels = {e['id']: e['label'] for e in reg['entries']}
+    fam = _families.defined_rows(ids, labels, cr_path)
+    for rid, row in fam.items():
+        DEFINED_BY_ID.setdefault(rid, row)
+    _FAMILY_ROWS_BUILT = True
+
+
+
+def build(registry_path, out_path, cr_path=None):
+    if cr_path is None:
+        cr_path = os.path.join(os.path.dirname(__file__), '..', '..', 'research', 'universal', 'cr.txt')
+    _merge_families(registry_path, cr_path)
     reg = json.load(open(registry_path, encoding='utf-8'))
     entries = []
     for e in reg['entries']:
@@ -136,6 +157,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--registry', default=os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'universal', 'registry.v1.json'))
     ap.add_argument('--out', default=os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'universal', 'functional.v1.json'))
+    ap.add_argument('--cr', required=True, help='Comprehensive Rules text file (scratch; not committed)')
     a = ap.parse_args()
-    r = build(a.registry, a.out)
+    r = build(a.registry, a.out, a.cr)
     print(json.dumps({k: v for k, v in r.items() if k != 'entries'}, indent=1))

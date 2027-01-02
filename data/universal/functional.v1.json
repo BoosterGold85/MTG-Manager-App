@@ -1,9 +1,9 @@
 {
  "schema": "universal-functional-definitions/1",
  "registry_entries": 531,
- "defined": 29,
- "unspecified": 511,
- "defined_fraction_of_registry": 0.0546,
+ "defined": 195,
+ "unspecified": 345,
+ "defined_fraction_of_registry": 0.3672,
  "entries": [
   {
    "id": "ability-word:actualize",
@@ -862,54 +862,160 @@
    "id": "keyword-ability:affinity",
    "label": "Affinity",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cost_reduction",
    "rule_refs": [
     "702.41"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cost_reduced"
+   ],
+   "required_resources": [
+    "generic mana"
+   ],
+   "state_changes": [
+    "reduces generic cost of the spell"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:affinitycycling",
    "label": "Affinitycycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:afflict",
    "label": "Afflict",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.130"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:afterlife",
    "label": "Afterlife",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "death_or_leave_trigger",
    "rule_refs": [
     "702.135"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "die_or_leave"
+   ],
+   "produced_events": [
+    "zone_change"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield->graveyard"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:aftermath",
    "label": "Aftermath",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.127"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:amplify",
@@ -948,12 +1054,31 @@
    "id": "keyword-ability:assist",
    "label": "Assist",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cost_reduction",
    "rule_refs": [
     "702.132"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cost_reduced"
+   ],
+   "required_resources": [
+    "generic mana"
+   ],
+   "state_changes": [
+    "reduces generic cost of the spell"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:augment",
@@ -979,23 +1104,65 @@
    "id": "keyword-ability:awaken",
    "label": "Awaken",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.113"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:backup",
    "label": "Backup",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.165"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:banding",
@@ -1012,32 +1179,99 @@
    "id": "keyword-ability:bargain",
    "label": "Bargain",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "sacrifice_payment",
    "rule_refs": [
     "702.166"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent to sacrifice"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "state_changes": [
+    "sacrifice used as cost or on-entry effect"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:basic-landcycling",
    "label": "Basic landcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:battle-cry",
    "label": "Battle Cry",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.91"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:beam-me-up",
@@ -1054,34 +1288,97 @@
    "id": "keyword-ability:bestow",
    "label": "Bestow",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.103"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:blitz",
    "label": "Blitz",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.152"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:bloodthirst",
    "label": "Bloodthirst",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.54"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:boast",
@@ -1098,23 +1395,65 @@
    "id": "keyword-ability:bushido",
    "label": "Bushido",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.45"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:buyback",
    "label": "Buyback",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.27"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:cascade",
@@ -1157,12 +1496,33 @@
    "id": "keyword-ability:casualty",
    "label": "Casualty",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "sacrifice_payment",
    "rule_refs": [
     "702.153"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent to sacrifice"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "state_changes": [
+    "sacrifice used as cost or on-entry effect"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:champion",
@@ -1179,12 +1539,29 @@
    "id": "keyword-ability:changeling",
    "label": "Changeling",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.73"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:choose-a-background",
@@ -1199,23 +1576,61 @@
    "id": "keyword-ability:cipher",
    "label": "Cipher",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.99"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:cleave",
    "label": "Cleave",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.148"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:commander-ninjutsu",
@@ -1230,34 +1645,87 @@
    "id": "keyword-ability:companion",
    "label": "Companion",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.139"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:compleated",
    "label": "Compleated",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.150"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:conspire",
    "label": "Conspire",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "copy",
    "rule_refs": [
     "702.78"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "copy_created"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "creates copies that are not cast"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:convoke",
@@ -1301,54 +1769,151 @@
    "id": "keyword-ability:crew",
    "label": "Crew",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.122"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:cumulative-upkeep",
    "label": "Cumulative Upkeep",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.24"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:cycling",
    "label": "Cycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cycling",
    "rule_refs": [
     "702.29"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:dash",
    "label": "Dash",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.109"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:daybound",
    "label": "Daybound",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "static_characteristic",
+   "rule_refs": [
+    "702.145"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:daybound-and-nightbound",
@@ -1365,45 +1930,126 @@
    "id": "keyword-ability:deathtouch",
    "label": "Deathtouch",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.2"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:decayed",
    "label": "Decayed",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "token_creation",
    "rule_refs": [
     "702.147"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "create_token"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "creates a token or tokens"
+   ],
+   "consumed_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:defender",
    "label": "Defender",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "blocking_modifier",
    "rule_refs": [
     "702.3"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "changes which creatures may block"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "strategic_note": "prevents attacking",
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:delve",
    "label": "Delve",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cost_reduction",
    "rule_refs": [
     "702.66"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cost_reduced"
+   ],
+   "required_resources": [
+    "generic mana"
+   ],
+   "state_changes": [
+    "reduces generic cost of the spell"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:demonstrate",
@@ -1420,10 +2066,31 @@
    "id": "keyword-ability:desertwalk",
    "label": "Desertwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:dethrone",
@@ -1440,45 +2107,126 @@
    "id": "keyword-ability:devoid",
    "label": "Devoid",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.114"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:devour",
    "label": "Devour",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "sacrifice_payment",
    "rule_refs": [
     "702.82"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent to sacrifice"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "state_changes": [
+    "sacrifice used as cost or on-entry effect"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:disguise",
    "label": "Disguise",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.168"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:disturb",
    "label": "Disturb",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.146"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:doctor-s-companion",
@@ -1502,12 +2250,33 @@
    "id": "keyword-ability:double-strike",
    "label": "Double Strike",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.4"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:double-team",
@@ -1522,177 +2291,501 @@
    "id": "keyword-ability:dredge",
    "label": "Dredge",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.52"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:echo",
    "label": "Echo",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.30"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:embalm",
    "label": "Embalm",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.128"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:emerge",
    "label": "Emerge",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.119"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:enchant",
    "label": "Enchant",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.5"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:encore",
    "label": "Encore",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.141"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:enlist",
    "label": "Enlist",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.154"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:entwine",
    "label": "Entwine",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.42"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:epic",
    "label": "Epic",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.50"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:equip",
    "label": "Equip",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.6"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:escalate",
    "label": "Escalate",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.120"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:escape",
    "label": "Escape",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.138"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:eternalize",
    "label": "Eternalize",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.129"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:evoke",
    "label": "Evoke",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.74"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:evolve",
    "label": "Evolve",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.100"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:exalted",
    "label": "Exalted",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.83"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:exhaust",
@@ -1709,12 +2802,33 @@
    "id": "keyword-ability:exploit",
    "label": "Exploit",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "sacrifice_payment",
    "rule_refs": [
     "702.110"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent to sacrifice"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "state_changes": [
+    "sacrifice used as cost or on-entry effect"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:extort",
@@ -1731,34 +2845,97 @@
    "id": "keyword-ability:fabricate",
    "label": "Fabricate",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.123"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:fading",
    "label": "Fading",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.32"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:fear",
    "label": "Fear",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.36"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:firebending",
@@ -1775,45 +2952,125 @@
    "id": "keyword-ability:first-strike",
    "label": "First Strike",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.7"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:flanking",
    "label": "Flanking",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.25"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:flash",
    "label": "Flash",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.8"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:flashback",
    "label": "Flashback",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.34"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:flying",
@@ -1866,52 +3123,157 @@
    "id": "keyword-ability:forestcycling",
    "label": "Forestcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:forestwalk",
    "label": "Forestwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:foretell",
    "label": "Foretell",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.143"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:fortify",
    "label": "Fortify",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.67"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:freerunning",
    "label": "Freerunning",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.173"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:frenzy",
@@ -1937,107 +3299,310 @@
    "id": "keyword-ability:fuse",
    "label": "Fuse",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.102"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:gift",
    "label": "Gift",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.174"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:graft",
    "label": "Graft",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.58"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:gravestorm",
    "label": "Gravestorm",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "copy",
    "rule_refs": [
     "702.69"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "copy_created"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "creates copies that are not cast"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:halflingcycling",
    "label": "Halflingcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:harmonize",
    "label": "Harmonize",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.180"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:haste",
    "label": "Haste",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.10"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:haunt",
    "label": "Haunt",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.55"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:hexproof",
    "label": "Hexproof",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "protection_targeting",
    "rule_refs": [
     "702.11"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "targeting"
+   ],
+   "state_changes": [
+    "restricts targeting or damage or destruction"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:hexproof-from",
    "label": "Hexproof from",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "protection_targeting",
+   "rule_refs": [
+    "702.11"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "targeting"
+   ],
+   "state_changes": [
+    "restricts targeting or damage or destruction"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:hidden-agenda",
@@ -2054,89 +3619,256 @@
    "id": "keyword-ability:hideaway",
    "label": "Hideaway",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.75"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:horsemanship",
    "label": "Horsemanship",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.31"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:impending",
    "label": "Impending",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.176"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:improvise",
    "label": "Improvise",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cost_reduction",
    "rule_refs": [
     "702.126"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cost_reduced"
+   ],
+   "required_resources": [
+    "generic mana"
+   ],
+   "state_changes": [
+    "reduces generic cost of the spell"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:increment",
    "label": "Increment",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.191"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:indestructible",
    "label": "Indestructible",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "damage_survival",
    "rule_refs": [
     "702.12"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "destruction_or_lethal_damage"
+   ],
+   "produced_events": [
+    "replacement_shield"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "replaces destruction or lethal damage"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:infect",
    "label": "Infect",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.90"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:ingest",
    "label": "Ingest",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.115"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:intensity",
@@ -2151,30 +3883,97 @@
    "id": "keyword-ability:intimidate",
    "label": "Intimidate",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.13"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:islandcycling",
    "label": "Islandcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:islandwalk",
    "label": "Islandwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:job-select",
@@ -2191,74 +3990,224 @@
    "id": "keyword-ability:jump-start",
    "label": "Jump-Start",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.133"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:kicker",
    "label": "Kicker",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.33"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:landcycling",
    "label": "Landcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:landwalk",
    "label": "Landwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "landwalk",
    "rule_refs": [
     "702.14"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:legendary-landwalk",
    "label": "Legendary landwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:level-up",
    "label": "Level Up",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.87"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:lifelink",
    "label": "Lifelink",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.15"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:living-metal",
@@ -2275,23 +4224,63 @@
    "id": "keyword-ability:living-weapon",
    "label": "Living Weapon",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "token_creation",
    "rule_refs": [
     "702.92"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "create_token"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "creates a token or tokens"
+   ],
+   "consumed_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:madness",
    "label": "Madness",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.35"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:max-speed",
@@ -2308,65 +4297,193 @@
    "id": "keyword-ability:mayhem",
    "label": "Mayhem",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.187"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:megamorph",
    "label": "Megamorph",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cast_alternative",
+   "rule_refs": [
+    "702.37"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:melee",
    "label": "Melee",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.121"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:menace",
    "label": "Menace",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.111"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:mentor",
    "label": "Mentor",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.134"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:miracle",
    "label": "Miracle",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.94"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:mobilize",
@@ -2383,12 +4500,33 @@
    "id": "keyword-ability:modular",
    "label": "Modular",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.43"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:more-than-meets-the-eye",
@@ -2405,101 +4543,310 @@
    "id": "keyword-ability:morph",
    "label": "Morph",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.37"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:mountaincycling",
    "label": "Mountaincycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:mountainwalk",
    "label": "Mountainwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:multikicker",
    "label": "Multikicker",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cast_cost_modifier",
+   "rule_refs": [
+    "702.33"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:mutate",
    "label": "Mutate",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.140"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:myriad",
    "label": "Myriad",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "token_creation",
    "rule_refs": [
     "702.116"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "create_token"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "creates a token or tokens"
+   ],
+   "consumed_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:nightbound",
    "label": "Nightbound",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "static_characteristic",
+   "rule_refs": [
+    "702.145"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:ninjutsu",
    "label": "Ninjutsu",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.49"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "strategic_note": "activated from hand on unblocked attacker",
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:nonbasic-landwalk",
    "label": "Nonbasic landwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:offering",
    "label": "Offering",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "sacrifice_payment",
    "rule_refs": [
     "702.48"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "sacrifice_request"
+   ],
+   "produced_events": [
+    "die_or_leave"
+   ],
+   "required_resources": [
+    "permanent to sacrifice"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "state_changes": [
+    "sacrifice used as cost or on-entry effect"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:offspring",
@@ -2516,23 +4863,65 @@
    "id": "keyword-ability:outlast",
    "label": "Outlast",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.107"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:overload",
    "label": "Overload",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.96"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:paradigm",
@@ -2549,12 +4938,29 @@
    "id": "keyword-ability:partner",
    "label": "Partner",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.124"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:partner-with",
@@ -2569,63 +4975,189 @@
    "id": "keyword-ability:persist",
    "label": "Persist",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "damage_survival",
    "rule_refs": [
     "702.79"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "destruction_or_lethal_damage"
+   ],
+   "produced_events": [
+    "replacement_shield"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "replaces destruction or lethal damage"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:phasing",
    "label": "Phasing",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.26"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:plainscycling",
    "label": "Plainscycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:plainswalk",
    "label": "Plainswalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:plot",
    "label": "Plot",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.170"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:poisonous",
    "label": "Poisonous",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.70"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:power-up",
@@ -2642,45 +5174,128 @@
    "id": "keyword-ability:protection",
    "label": "Protection",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "protection_targeting",
    "rule_refs": [
     "702.16"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "targeting"
+   ],
+   "state_changes": [
+    "restricts targeting or damage or destruction"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:prototype",
    "label": "Prototype",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.160"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:provoke",
    "label": "Provoke",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.39"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:prowess",
    "label": "Prowess",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.108"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "strategic_note": "cast-triggered stat change",
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:prowl",
@@ -2724,23 +5339,65 @@
    "id": "keyword-ability:ravenous",
    "label": "Ravenous",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.156"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:reach",
    "label": "Reach",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "blocking_modifier",
    "rule_refs": [
     "702.17"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "changes which creatures may block"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:read-ahead",
@@ -2757,34 +5414,95 @@
    "id": "keyword-ability:rebound",
    "label": "Rebound",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.88"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:reconfigure",
    "label": "Reconfigure",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.151"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:recover",
    "label": "Recover",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.59"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:reinforce",
@@ -2801,34 +5519,96 @@
    "id": "keyword-ability:renown",
    "label": "Renown",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.112"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:replicate",
    "label": "Replicate",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "copy",
    "rule_refs": [
     "702.56"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "copy_created"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "creates copies that are not cast"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:retrace",
    "label": "Retrace",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.81"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:riot",
@@ -2845,12 +5625,34 @@
    "id": "keyword-ability:ripple",
    "label": "Ripple",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.60"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "strategic_note": "casts from the top of library without paying its cost",
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:saddle",
@@ -2867,65 +5669,194 @@
    "id": "keyword-ability:scavenge",
    "label": "Scavenge",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.97"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:shadow",
    "label": "Shadow",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.28"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:shroud",
    "label": "Shroud",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "protection_targeting",
    "rule_refs": [
     "702.18"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "targeting"
+   ],
+   "state_changes": [
+    "restricts targeting or damage or destruction"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:skulk",
    "label": "Skulk",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "evasion",
    "rule_refs": [
     "702.118"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "restricts which creatures may block this creature"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare blockers step"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:slivercycling",
    "label": "Slivercycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:sneak",
    "label": "Sneak",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.190"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:solved",
@@ -2984,23 +5915,65 @@
    "id": "keyword-ability:spectacle",
    "label": "Spectacle",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.137"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:splice",
    "label": "Splice",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.47"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:split-second",
@@ -3017,23 +5990,65 @@
    "id": "keyword-ability:spree",
    "label": "Spree",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.172"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:squad",
    "label": "Squad",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_cost_modifier",
    "rule_refs": [
     "702.157"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_option"
+   ],
+   "required_resources": [
+    "additional mana or cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "cast cost or effect changed by an option the caster chooses"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:start-your-engines",
@@ -3114,41 +6129,129 @@
    "id": "keyword-ability:surge",
    "label": "Surge",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.117"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:suspend",
    "label": "Suspend",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.62"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:swampcycling",
    "label": "Swampcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:swampwalk",
    "label": "Swampwalk",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "landwalk",
+   "rule_refs": [
+    "702.14"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "declare_blockers"
+   ],
+   "state_changes": [
+    "unblockable while defending player controls a matching land"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:teamwork",
@@ -3176,23 +6279,65 @@
    "id": "keyword-ability:toxic",
    "label": "Toxic",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.164"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:training",
    "label": "Training",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_trigger",
    "rule_refs": [
     "702.149"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "attack_or_block"
+   ],
+   "produced_events": [
+    "stat_change_until_eot"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "declare attackers or blockers step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:trample",
@@ -3223,23 +6368,58 @@
    "id": "keyword-ability:transfigure",
    "label": "Transfigure",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.71"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:transmute",
    "label": "Transmute",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "static_characteristic",
    "rule_refs": [
     "702.53"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "changes a characteristic or rule for this object"
+   ],
+   "strategic_note": "tutor by discarding; not cycling",
+   "consumed_events": [],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:tribute",
@@ -3256,54 +6436,162 @@
    "id": "keyword-ability:typecycling",
    "label": "Typecycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:umbra-armor",
    "label": "Umbra Armor",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "damage_survival",
    "rule_refs": [
     "702.89"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "destruction_or_lethal_damage"
+   ],
+   "produced_events": [
+    "replacement_shield"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "replaces destruction or lethal damage"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:undaunted",
    "label": "Undaunted",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cost_reduction",
    "rule_refs": [
     "702.125"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cost_reduced"
+   ],
+   "required_resources": [
+    "generic mana"
+   ],
+   "state_changes": [
+    "reduces generic cost of the spell"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "card_types": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:undying",
    "label": "Undying",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "damage_survival",
    "rule_refs": [
     "702.93"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "destruction_or_lethal_damage"
+   ],
+   "produced_events": [
+    "replacement_shield"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "replaces destruction or lethal damage"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:unearth",
    "label": "Unearth",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "zone_recursion",
    "rule_refs": [
     "702.84"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "zone_change"
+   ],
+   "produced_events": [
+    "enter_battlefield",
+    "cast_from_graveyard"
+   ],
+   "zone_restrictions": [
+    "graveyard->battlefield or graveyard->stack"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "state_changes": [
+    "card returns from graveyard or exile"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:unleash",
@@ -3320,23 +6608,66 @@
    "id": "keyword-ability:vanishing",
    "label": "Vanishing",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "counter_placement",
    "rule_refs": [
     "702.63"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "produced_events": [
+    "counter_placed"
+   ],
+   "required_resources": [
+    "counter"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "state_changes": [
+    "adds +1/+1 or other counters"
+   ],
+   "consumed_events": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:vigilance",
    "label": "Vigilance",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.20"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "strategic_note": "attacking does not tap",
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:visit",
@@ -3353,54 +6684,161 @@
    "id": "keyword-ability:ward",
    "label": "Ward",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "protection_targeting",
    "rule_refs": [
     "702.21"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "targeting"
+   ],
+   "state_changes": [
+    "restricts targeting or damage or destruction"
+   ],
+   "card_types": [
+    "any"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "produced_events": [],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:warp",
    "label": "Warp",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.185"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:web-slinging",
    "label": "Web-slinging",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "cast_alternative",
    "rule_refs": [
     "702.188"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "cast_spell"
+   ],
+   "produced_events": [
+    "cast_with_alternative_cost"
+   ],
+   "required_resources": [
+    "alternative cost"
+   ],
+   "card_types": [
+    "spell"
+   ],
+   "state_changes": [
+    "spell may be cast for an alternative cost or from another zone"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "zone_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:wither",
    "label": "Wither",
    "kind": "keyword-ability",
-   "status": "unspecified",
+   "status": "defined",
+   "family": "combat_damage",
    "rule_refs": [
     "702.80"
    ],
-   "evidence": "formal-rule",
-   "note": "No functional definition yet. No functional claims are made."
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "combat_damage"
+   ],
+   "produced_events": [
+    "damage_modified"
+   ],
+   "card_types": [
+    "creature"
+   ],
+   "zone_restrictions": [
+    "battlefield"
+   ],
+   "timing": [
+    "combat damage step"
+   ],
+   "required_resources": [],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "preconditions": [],
+   "state_changes": []
   },
   {
    "id": "keyword-ability:wizardcycling",
    "label": "Wizardcycling",
    "kind": "keyword-ability",
-   "status": "unspecified",
-   "rule_refs": [],
-   "evidence": "catalog-only",
-   "note": "No functional definition yet. No functional claims are made."
+   "status": "defined",
+   "family": "cycling",
+   "rule_refs": [
+    "702.29"
+   ],
+   "evidence": "rules-cited",
+   "verification": "formal-rule-text",
+   "consumed_events": [
+    "discard_request"
+   ],
+   "produced_events": [
+    "draw_card"
+   ],
+   "required_resources": [
+    "cycling cost"
+   ],
+   "zone_restrictions": [
+    "hand->graveyard"
+   ],
+   "card_types": [
+    "card in hand"
+   ],
+   "state_changes": [
+    "card discarded to draw a card"
+   ],
+   "produced_resources": [],
+   "source_restrictions": [],
+   "timing": [],
+   "preconditions": []
   },
   {
    "id": "keyword-ability:",
